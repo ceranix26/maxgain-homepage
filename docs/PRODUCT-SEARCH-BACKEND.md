@@ -1,23 +1,23 @@
 # MAXGAIN 제품검색 백엔드 — 상태와 문서 목차
 
-마지막 공개 읽기 확인: **2026-11-28 01:25~01:30 KST**. 대상은 GitHub `ceranix26/maxgain-homepage`의 `main` `dbdf160b1a6aeccdba6171505e996ac670dc1cf2`와 `www.maxgain.co.kr` 정적 응답이다. 아래 HTTP 결과는 Codespace의 기본 `curl` GET에서 확인했다. 같은 Codespace의 기본 Python `urllib`는 모든 경로에서 HTTP 403을 받았으므로, 403을 방문자 전체 장애나 조건검색 파일의 상태와 혼동하지 않는다. 이 확인에는 실제 방문자 브라우저 클릭 시험과 Hub DB·서버 로그 조회가 포함되지 않는다.
+마지막 공개 읽기 확인: **2026-11-28 19:51 KST**. 대상은 GitHub `ceranix26/maxgain-homepage`의 `main` `350d44498aa78a26d402bb070e6dcd368c236957`와 `www.maxgain.co.kr` 정적 응답이다. 아래 HTTP 결과는 Codespace의 기본 `curl` GET에서 확인했다. 01:25 KST의 별도 비교에서는 같은 Codespace의 기본 Python `urllib`가 모든 경로에서 HTTP 403을 받았다. Python 결과를 이번에 다시 시험하지 않았으며, 이를 방문자 전체 장애나 조건검색 파일의 상태와 혼동하지 않는다. 이 확인에는 실제 방문자 브라우저 클릭 시험과 Hub DB·서버 로그 조회가 포함되지 않는다.
 
 ## 어디에서 무엇을 읽는가
 
 | 데이터·기능 | 운영 경로와 현재 확인 | 판정 |
 |---|---|---|
-| 제품검색 페이지 | `/product-search.html` → `/product-search`, HTTP 200 | 정적 페이지 제공 확인. 이번 브라우저 조작 미검증 |
-| 재고 | `data/inventory-status.json`, HTTP 200, SHA `99d576423b583b041487f73ffd0019a0f3d197aeaed4ddd50b172b6f73bdee07`, `baseDate=20261127`, 정확 PN 13,166건 | Hub 수집 후 정적 JSON 게시. 브라우저가 ERP를 직접 조회하지 않음 |
+| 제품검색 페이지 | `/product-search`, HTTP 200, SHA `f6d2e5f86feb7185b4f724b7c60869fbd21a79aeeeadb5dd18560a0923f64795` | 정적 페이지 제공 확인. 이번 브라우저 조작 미검증 |
+| 재고 | `data/inventory-status.json`, HTTP 200, SHA `88d54d300684d75404b067be368a01e8b677b952354f3b3a47c0fe36646ec714`, `baseDate=20261128`, 정확 PN 13,166건 | Hub 수집 후 정적 JSON 게시. 공개 바이트 SHA가 `main`의 같은 파일과 일치. 브라우저가 ERP를 직접 조회하지 않음 |
 | 승인 규격 표시 | `data/catalog-display-specs.v1.json`, HTTP 200, SHA `7cf8df785d110a31aeaa7455ae890ce9e8a9acbababf7c80cbe6ed49dfa121b0` | Walsin 정확 PN 2건: 1003의 4필드, 1004의 12필드. 공개 파일의 승인 상태 구조 검증됨 |
 | 규격 조건검색 | `data/catalog-facet-index.v1.json`, HTTP 404 | 현재 공개 산출물 부재. UI 소비기는 경로를 요청하고 404에서는 품번검색 안내로 돌아감. Hub의 현재 승인·공차 계약 및 trusted publisher 확인 필요 |
 | legacy 제품·제조사·별칭·이미지 | `data/product-specs.json`, `product-manufacturers.json`, `product-aliases.json`, `product-image-index.json`과 로컬 WebP | 정적 자료. legacy 후보를 Hub 공식 승인이나 ERP 품목 연결로 자동 승격하지 않음 |
 
-재고·표시 JSON은 코드에서 로드하는 공개 산출물이다. 이 표의 SHA는 **11월 28일 해당 시각의 응답**이며 이후 갱신을 보증하지 않는다. 재고는 매일 08:00 KST 수집, 08:15/08:45 게시 일정으로 운영해 왔으나 이번 확인에서는 서버 내부 cron/pending을 재조회하지 않았다. GitHub의 옛 ECOUNT workflow는 11월 27일 읽기 결과 `disabled_manually`/실행 0건이었다. 제조사·Mouser·이미지 수집 스크립트와 Action의 현재 활성·최근 성공 여부는 이 확인에 포함되지 않는다. 외부 API를 직접 호출하는 코드가 저장소에 남아 있는 것과 **지금 실행 중인 것**을 구분한다.
+재고·표시 JSON은 코드에서 로드하는 공개 산출물이다. 이 표의 SHA는 **11월 28일 해당 시각의 응답**이며 이후 갱신을 보증하지 않는다. 이번 `main`의 `350d444`는 08:15:05 KST에 Hub 명의로 `data/inventory-status.json` 한 파일만 갱신했고 공개 SHA와 일치했다. 서버 내부 cron/pending/정리 로그는 이번에 조회하지 않았다. GitHub API에서 옛 ECOUNT workflow는 `disabled_manually`, 이미지 workflow는 `active`였다. 이미지 workflow의 가장 최근 실행 기록은 2026-10-29 17:37 KST 성공이며 11월 28일 새 실행은 확인되지 않았다. 현재 main의 specs에는 원격 이미지 URL 참조 0건이지만, 이미지 workflow의 직접 외부 GET 경로는 활성 구성으로 남아 있다. 제조사·Mouser 직접수집 스크립트의 현재 실행 여부는 미확인이다. 외부 API를 직접 호출하는 코드가 저장소에 남아 있는 것과 **지금 실행 중인 것**을 구분한다.
 
 ## 현재 운영, 격리 후보, 남은 연결
 
-1. **운영:** 품번검색 페이지·정적 재고·legacy 상세·승인 규격 표시(2품번). 11월 27일 공개 재고 한 주기 게시를 외부 응답과 Git 커밋에서 확인했으나 내부 실패 복구 상태는 별도 관측 대상이다.
-2. **격리 후보:** `/workspaces/maxgain-cutover-recovery`의 `codex/hub-cutover-recovery-20261128`는 원격 `main`에서 분리한 로컬 브랜치다. [복구 기록](../scripts/hub-migration/RECOVERY-MANIFEST.md)에 감사 브랜치 출처, 새로 재구성한 검증 도구, 실제 시험과 private 백업을 구분했다. 이 브랜치의 코드는 운영·공개에 반영되지 않았다.
+1. **운영:** 품번검색 페이지·정적 재고·legacy 상세·승인 규격 표시(2품번). 11월 28일 공개 재고 한 주기 게시를 공개 바이트 SHA와 Git 커밋에서 확인했으나 내부 실패 복구 상태는 별도 관측 대상이다.
+2. **격리 후보:** `/workspaces/maxgain-cutover-recovery`의 `codex/hub-cutover-recovery-20261128`는 별도 원격 보존 브랜치다. [복구 기록](../scripts/hub-migration/RECOVERY-MANIFEST.md)에 감사 브랜치 출처, 새로 재구성한 검증 도구, 실제 시험과 private 백업을 구분했다. 이 브랜치의 코드는 `main` 운영·공개에 반영되지 않았다. 격리 브랜치의 로컬 정적 재고는 11월 27일 snapshot으로, **오늘 공개 재고의 11월 28일 SHA와 다르다**. 실제 게시 전 검사는 오늘 공개 바이트와 Hub가 고정한 SHA를 새로 전달해 실행해야 한다.
 3. **미완료:** 조건검색용 승인 facet 산출물과 Hub trusted 게시기 결합. Hub에서 `tolerance_percent=±1%`가 승인됐다는 이전 운영 READ 기록과 별개로, `tolerance_bounds_percent`의 게시 해석과 현행 revision/review chain을 발행 시 검증해야 한다. 기존 승인을 다시 요청하거나 미승인 값을 승인으로 바꾸지 않는다.
 4. **이미지 후속:** Hub의 실제 제품이미지 core 합성 후보 6파일을 private에서 SHA 교차 검증했지만, 실운영 이미지 수집·검토·게시 경로로 승격된 것은 아니다. 옛 이미지 Action과 Hub 수집 경로의 운영 절체도 미확인이다.
 
@@ -31,6 +31,12 @@
 - 과거 [프로젝트 기록](PROJECT-STATE.md)의 폐기된 “New Copilot Chat Start Prompt” 실행문만 제거했다. 10월 Johanson/Walsin 수집 수치·원문 판정·실패·검토 기록은 역사 자료로 남겼다.
 - `.private-backups/public-search-dbdf160`의 정상본 바이트 백업과 `.private-backups/hub-image-synthetic`의 합성 fixture는 **삭제하지 않았다**. 둘 다 Git 제외 경로이며 원본/업무 DB·원장·기존 dirty 작업도 정리 대상이 아니다.
 - 현재 Git 추적 변경에 재생성 캐시나 임시 로그는 없었다. 출처를 확인할 수 없는 파일을 불필요하다고 추정해 삭제하지 않았다.
+
+## 사람 판단과 기술 대기 분리 — 2026-11-28
+
+**지금 즉시 요청할 사람 판단: 0건.** Walsin 두 품번의 기존 `±1%` 승인을 반복 요청하지 않는다. 규격 조건검색 404는 Hub의 현행 승인 투영·trusted 게시기와 홈페이지 후보 검사/발행 절차가 남은 기술 작업이다. 새 실제 이미지가 없어도 이미지 API/게시·복구의 합성·격리 기술 검증을 진행할 수 있다.
+
+후일 새로운 실제 규격·이미지 후보가 검토 화면에 올라오면 그 **정확한 원문·품번·revision·공개 영향**을 제시해 승인/보류를 묻는다. 현재는 해당 새 후보가 없어 사용자 선택 번호를 만들지 않는다. 공개 브라우저 클릭 검증과 Hub 서버 내부 로그 미확인도 사람 승인 요청이 아니라 검증 대기다.
 
 ## 문서 지도
 

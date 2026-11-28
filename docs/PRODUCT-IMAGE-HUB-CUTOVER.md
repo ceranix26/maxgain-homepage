@@ -4,7 +4,7 @@
 
 ## 현재 확인과 아직 모르는 것
 
-- `.github/workflows/sync-product-images.yml`은 `main`의 `data/product-specs.json` push와 수동 실행으로 시작하고, 원격 이미지 URL이 있으면 `scripts/sync-product-images.mjs`를 실행해 직접 외부 GET한 뒤 제품 WebP·specs·index를 다시 `main`에 push하도록 작성돼 있다. 저장소 코드 확인이며 **현재 GitHub workflow 활성 여부·진행 중 run은 이 문서 작성 시 재조회하지 않았다**.
+- `.github/workflows/sync-product-images.yml`은 `main`의 `data/product-specs.json` push와 수동 실행으로 시작하고, 원격 이미지 URL이 있으면 `scripts/sync-product-images.mjs`를 실행해 직접 외부 GET한 뒤 제품 WebP·specs·index를 다시 `main`에 push하도록 작성돼 있다. 2026-11-28 KST GitHub API 재확인에서는 workflow가 `active`, 가장 최근 실행은 2026-10-29 17:37 KST `success/completed`였다. 진행 중 run 전체를 이번에 검사하지 않았으므로 절체 직전에 다시 확인해야 한다.
 - 현재 공개 입력에는 원격 이미지 URL 0건과 로컬 WebP 참조 1건이 있었다. 새 원격 URL이 들어오면 옛 Action 직접 경로가 다시 작동할 수 있으므로, 0건만 보고 절체 완료로 판정하지 않는다.
 - Hub 제품이미지 core는 원본/가공 SHA와 exact PN·회사/환경을 가진 합성 6파일 후보를 생성한다. 홈페이지 검증기는 해당 합성 묶음의 바이트 SHA·경로·미승인 상태를 확인했다. 실제 API/DB 검토 승인, 안전한 게시기, 실제 제조사 이미지의 권리·출처 검토는 별개다.
 
