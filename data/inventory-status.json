@@ -1,6 +1,6 @@
 {
-  "updatedAt": "2026-11-29T23:00:04.310032Z",
-  "baseDate": "20261130",
+  "updatedAt": "2026-11-30T23:00:03.382010Z",
+  "baseDate": "20261201",
   "source": "ECOUNT",
   "totalPartNumbers": 13166,
   "items": {
@@ -140,9 +140,9 @@
       "stockLevel": "재고 없음"
     },
     "0201N150F500CT": {
-      "status": "in-stock",
-      "label": "재고 있음",
-      "stockLevel": "1,000+"
+      "status": "out-of-stock",
+      "label": "재고 없음",
+      "stockLevel": "재고 없음"
     },
     "0201N150J500CT": {
       "status": "out-of-stock",
@@ -150,9 +150,9 @@
       "stockLevel": "재고 없음"
     },
     "0201N180F500CT": {
-      "status": "in-stock",
-      "label": "재고 있음",
-      "stockLevel": "1,000+"
+      "status": "out-of-stock",
+      "label": "재고 없음",
+      "stockLevel": "재고 없음"
     },
     "0201N1R2C500CT": {
       "status": "out-of-stock",
@@ -165,19 +165,19 @@
       "stockLevel": "재고 없음"
     },
     "0201N200F500CT": {
-      "status": "in-stock",
-      "label": "재고 있음",
-      "stockLevel": "1,000+"
+      "status": "out-of-stock",
+      "label": "재고 없음",
+      "stockLevel": "재고 없음"
     },
     "0201N220F500CT": {
-      "status": "in-stock",
-      "label": "재고 있음",
-      "stockLevel": "1,000+"
+      "status": "out-of-stock",
+      "label": "재고 없음",
+      "stockLevel": "재고 없음"
     },
     "0201N270F500CT": {
-      "status": "in-stock",
-      "label": "재고 있음",
-      "stockLevel": "1,000+"
+      "status": "out-of-stock",
+      "label": "재고 없음",
+      "stockLevel": "재고 없음"
     },
     "0201N4R7C500CT": {
       "status": "out-of-stock",
@@ -885,9 +885,9 @@
       "stockLevel": "재고 없음"
     },
     "0603B102K500CT": {
-      "status": "in-stock",
-      "label": "재고 있음",
-      "stockLevel": "1,000+"
+      "status": "out-of-stock",
+      "label": "재고 없음",
+      "stockLevel": "재고 없음"
     },
     "0603B103K101CT": {
       "status": "out-of-stock",
@@ -900,9 +900,9 @@
       "stockLevel": "재고 없음"
     },
     "0603B103K500CT": {
-      "status": "in-stock",
-      "label": "재고 있음",
-      "stockLevel": "1,000+"
+      "status": "out-of-stock",
+      "label": "재고 없음",
+      "stockLevel": "재고 없음"
     },
     "0603B104J500CT": {
       "status": "in-stock",
@@ -1170,9 +1170,9 @@
       "stockLevel": "1,000+"
     },
     "0603N120J500CT": {
-      "status": "in-stock",
-      "label": "재고 있음",
-      "stockLevel": "1,000+"
+      "status": "out-of-stock",
+      "label": "재고 없음",
+      "stockLevel": "재고 없음"
     },
     "0603N120J500LT": {
       "status": "out-of-stock",
@@ -1220,9 +1220,9 @@
       "stockLevel": "재고 없음"
     },
     "0603N180J500CT": {
-      "status": "in-stock",
-      "label": "재고 있음",
-      "stockLevel": "1,000+"
+      "status": "out-of-stock",
+      "label": "재고 없음",
+      "stockLevel": "재고 없음"
     },
     "0603N180J500LT": {
       "status": "out-of-stock",
@@ -1230,9 +1230,9 @@
       "stockLevel": "재고 없음"
     },
     "0603N1R0C500CT": {
-      "status": "in-stock",
-      "label": "재고 있음",
-      "stockLevel": "1,000+"
+      "status": "out-of-stock",
+      "label": "재고 없음",
+      "stockLevel": "재고 없음"
     },
     "0603N1R0C500LT": {
       "status": "out-of-stock",
@@ -1470,9 +1470,9 @@
       "stockLevel": "재고 없음"
     },
     "0603N5R0C500CT": {
-      "status": "in-stock",
-      "label": "재고 있음",
-      "stockLevel": "1,000+"
+      "status": "out-of-stock",
+      "label": "재고 없음",
+      "stockLevel": "재고 없음"
     },
     "0603N5R0D500CT": {
       "status": "out-of-stock",
@@ -1800,9 +1800,9 @@
       "stockLevel": "재고 없음"
     },
     "0805B104K101CT": {
-      "status": "in-stock",
-      "label": "재고 있음",
-      "stockLevel": "1,000+"
+      "status": "out-of-stock",
+      "label": "재고 없음",
+      "stockLevel": "재고 없음"
     },
     "0805B104K500CT": {
       "status": "in-stock",
@@ -2565,9 +2565,9 @@
       "stockLevel": "재고 없음"
     },
     "0900AT43A0070001E": {
-      "status": "out-of-stock",
-      "label": "재고 없음",
-      "stockLevel": "재고 없음"
+      "status": "in-stock",
+      "label": "재고 있음",
+      "stockLevel": "1,000+"
     },
     "0900BL15C050E": {
       "status": "out-of-stock",
@@ -4435,9 +4435,9 @@
       "stockLevel": "재고 없음"
     },
     "1608KL-05W-B39-L02": {
-      "status": "in-stock",
-      "label": "재고 있음",
-      "stockLevel": "소량"
+      "status": "out-of-stock",
+      "label": "재고 없음",
+      "stockLevel": "재고 없음"
     },
     "1608R12JT": {
       "status": "out-of-stock",
@@ -4672,7 +4672,7 @@
     "1N4148WS": {
       "status": "in-stock",
       "label": "재고 있음",
-      "stockLevel": "1,000+"
+      "stockLevel": "100+"
     },
     "1N4148WT": {
       "status": "out-of-stock",
@@ -8365,9 +8365,9 @@
       "stockLevel": "재고 없음"
     },
     "3SK195": {
-      "status": "in-stock",
-      "label": "재고 있음",
-      "stockLevel": "1,000+"
+      "status": "out-of-stock",
+      "label": "재고 없음",
+      "stockLevel": "재고 없음"
     },
     "3SK199": {
       "status": "out-of-stock",
@@ -12510,9 +12510,9 @@
       "stockLevel": "재고 없음"
     },
     "AL02-R82 K": {
-      "status": "in-stock",
-      "label": "재고 있음",
-      "stockLevel": "1,000+"
+      "status": "out-of-stock",
+      "label": "재고 없음",
+      "stockLevel": "재고 없음"
     },
     "AL02GT10N": {
       "status": "out-of-stock",
@@ -14815,9 +14815,9 @@
       "stockLevel": "재고 없음"
     },
     "BEAD AXIAL 3560": {
-      "status": "in-stock",
-      "label": "재고 있음",
-      "stockLevel": "1,000+"
+      "status": "out-of-stock",
+      "label": "재고 없음",
+      "stockLevel": "재고 없음"
     },
     "BEAD AXIAL 3565": {
       "status": "out-of-stock",
@@ -15050,9 +15050,9 @@
       "stockLevel": "재고 없음"
     },
     "BI-SJPFH-01F": {
-      "status": "in-stock",
-      "label": "재고 있음",
-      "stockLevel": "1,000+"
+      "status": "out-of-stock",
+      "label": "재고 없음",
+      "stockLevel": "재고 없음"
     },
     "BIG8": {
       "status": "out-of-stock",
@@ -17785,9 +17785,9 @@
       "stockLevel": "500+"
     },
     "CEP125NP-0R6NC-D": {
-      "status": "in-stock",
-      "label": "재고 있음",
-      "stockLevel": "500+"
+      "status": "out-of-stock",
+      "label": "재고 없음",
+      "stockLevel": "재고 없음"
     },
     "CEP125NP-100MC": {
       "status": "in-stock",
@@ -18655,9 +18655,9 @@
       "stockLevel": "1,000+"
     },
     "CL10A475KP8NNNC": {
-      "status": "in-stock",
-      "label": "재고 있음",
-      "stockLevel": "1,000+"
+      "status": "out-of-stock",
+      "label": "재고 없음",
+      "stockLevel": "재고 없음"
     },
     "CL10A475KQ8NNNC": {
       "status": "out-of-stock",
@@ -19315,9 +19315,9 @@
       "stockLevel": "재고 없음"
     },
     "CL21B106KAYQNNE": {
-      "status": "in-stock",
-      "label": "재고 있음",
-      "stockLevel": "1,000+"
+      "status": "out-of-stock",
+      "label": "재고 없음",
+      "stockLevel": "재고 없음"
     },
     "CL21B106KOQNFNE": {
       "status": "out-of-stock",
@@ -19745,9 +19745,9 @@
       "stockLevel": "1,000+"
     },
     "CL31B473KBCNNNC": {
-      "status": "in-stock",
-      "label": "재고 있음",
-      "stockLevel": "1,000+"
+      "status": "out-of-stock",
+      "label": "재고 없음",
+      "stockLevel": "재고 없음"
     },
     "CL31B474KBHNNNE": {
       "status": "in-stock",
@@ -27995,9 +27995,9 @@
       "stockLevel": "재고 없음"
     },
     "EKB3A102K08FK5N": {
-      "status": "in-stock",
-      "label": "재고 있음",
-      "stockLevel": "1,000+"
+      "status": "out-of-stock",
+      "label": "재고 없음",
+      "stockLevel": "재고 없음"
     },
     "EKB3A221K06FK5N": {
       "status": "in-stock",
@@ -28210,9 +28210,9 @@
       "stockLevel": "재고 없음"
     },
     "EMCT101G100M1GV001T": {
-      "status": "in-stock",
-      "label": "재고 있음",
-      "stockLevel": "1,000+"
+      "status": "out-of-stock",
+      "label": "재고 없음",
+      "stockLevel": "재고 없음"
     },
     "EMCT101W103M1GV001E": {
       "status": "out-of-stock",
@@ -30040,9 +30040,9 @@
       "stockLevel": "재고 없음"
     },
     "FR7806D": {
-      "status": "in-stock",
-      "label": "재고 있음",
-      "stockLevel": "1,000+"
+      "status": "out-of-stock",
+      "label": "재고 없음",
+      "stockLevel": "재고 없음"
     },
     "FR7806DD": {
       "status": "out-of-stock",
@@ -30810,14 +30810,14 @@
       "stockLevel": "소량"
     },
     "GF063PB101": {
-      "status": "in-stock",
-      "label": "재고 있음",
-      "stockLevel": "500+"
+      "status": "out-of-stock",
+      "label": "재고 없음",
+      "stockLevel": "재고 없음"
     },
     "GF063PB103": {
       "status": "in-stock",
       "label": "재고 있음",
-      "stockLevel": "1,000+"
+      "stockLevel": "소량"
     },
     "GF063PB501": {
       "status": "out-of-stock",
@@ -33580,9 +33580,9 @@
       "stockLevel": "100+"
     },
     "IL358DT": {
-      "status": "in-stock",
-      "label": "재고 있음",
-      "stockLevel": "1,000+"
+      "status": "out-of-stock",
+      "label": "재고 없음",
+      "stockLevel": "재고 없음"
     },
     "IL485(80-8)": {
       "status": "out-of-stock",
@@ -33675,9 +33675,9 @@
       "stockLevel": "재고 없음"
     },
     "INCA S/W": {
-      "status": "in-stock",
-      "label": "재고 있음",
-      "stockLevel": "1,000+"
+      "status": "out-of-stock",
+      "label": "재고 없음",
+      "stockLevel": "재고 없음"
     },
     "IND 0201": {
       "status": "out-of-stock",
@@ -42515,14 +42515,14 @@
       "stockLevel": "재고 없음"
     },
     "MV 6.3TP 16 VC 220 (M)": {
-      "status": "in-stock",
-      "label": "재고 있음",
-      "stockLevel": "1,000+"
+      "status": "out-of-stock",
+      "label": "재고 없음",
+      "stockLevel": "재고 없음"
     },
     "MV 6.3TP 25 VC 100 (M)": {
-      "status": "in-stock",
-      "label": "재고 있음",
-      "stockLevel": "1,000+"
+      "status": "out-of-stock",
+      "label": "재고 없음",
+      "stockLevel": "재고 없음"
     },
     "MV 6.3TP 35 VC 22 (M)": {
       "status": "out-of-stock",
@@ -42630,9 +42630,9 @@
       "stockLevel": "재고 없음"
     },
     "MVG 5.0TP 6.3 VC 100 (M)": {
-      "status": "in-stock",
-      "label": "재고 있음",
-      "stockLevel": "1,000+"
+      "status": "out-of-stock",
+      "label": "재고 없음",
+      "stockLevel": "재고 없음"
     },
     "MVG 50 VC 100 M": {
       "status": "out-of-stock",
@@ -42665,9 +42665,9 @@
       "stockLevel": "재고 없음"
     },
     "MVG 8.0TP 63 VC 47 (M)": {
-      "status": "in-stock",
-      "label": "재고 있음",
-      "stockLevel": "500+"
+      "status": "out-of-stock",
+      "label": "재고 없음",
+      "stockLevel": "재고 없음"
     },
     "MVK 100 V 330": {
       "status": "out-of-stock",
@@ -42725,9 +42725,9 @@
       "stockLevel": "재고 없음"
     },
     "MVK 8.0TP 35 VC 220 (M)": {
-      "status": "in-stock",
-      "label": "재고 있음",
-      "stockLevel": "500+"
+      "status": "out-of-stock",
+      "label": "재고 없음",
+      "stockLevel": "재고 없음"
     },
     "MW6S004NT1": {
       "status": "out-of-stock",
@@ -43355,9 +43355,9 @@
       "stockLevel": "재고 없음"
     },
     "NLV32T-R47J-EF": {
-      "status": "in-stock",
-      "label": "재고 있음",
-      "stockLevel": "1,000+"
+      "status": "out-of-stock",
+      "label": "재고 없음",
+      "stockLevel": "재고 없음"
     },
     "NLV32T-R47J-PF": {
       "status": "out-of-stock",
@@ -43645,9 +43645,9 @@
       "stockLevel": "1,000+"
     },
     "NXH 2.5TP 35 VB 100 (M)": {
-      "status": "out-of-stock",
-      "label": "재고 없음",
-      "stockLevel": "재고 없음"
+      "status": "in-stock",
+      "label": "재고 있음",
+      "stockLevel": "1,000+"
     },
     "NXH 2.5TP 50 VB 1 (M)": {
       "status": "in-stock",
@@ -45390,9 +45390,9 @@
       "stockLevel": "재고 없음"
     },
     "PK822": {
-      "status": "in-stock",
-      "label": "재고 있음",
-      "stockLevel": "1,000+"
+      "status": "out-of-stock",
+      "label": "재고 없음",
+      "stockLevel": "재고 없음"
     },
     "PK831": {
       "status": "out-of-stock",
@@ -45942,12 +45942,12 @@
     "QEDB152Q7R5B1GV001E": {
       "status": "in-stock",
       "label": "재고 있음",
-      "stockLevel": "1,000+"
+      "stockLevel": "100+"
     },
     "QEDB201Q361F1GV001E": {
-      "status": "in-stock",
-      "label": "재고 있음",
-      "stockLevel": "1,000+"
+      "status": "out-of-stock",
+      "label": "재고 없음",
+      "stockLevel": "재고 없음"
     },
     "QEDB501Q0R5B1GV003E": {
       "status": "in-stock",
@@ -45980,9 +45980,9 @@
       "stockLevel": "1,000+"
     },
     "QEDB501Q2R0B1GV001E": {
-      "status": "in-stock",
-      "label": "재고 있음",
-      "stockLevel": "1,000+"
+      "status": "out-of-stock",
+      "label": "재고 없음",
+      "stockLevel": "재고 없음"
     },
     "QEDB501Q330J3GV001E": {
       "status": "in-stock",
@@ -45990,14 +45990,14 @@
       "stockLevel": "1,000+"
     },
     "QEDB501Q360F1GV001E": {
-      "status": "in-stock",
-      "label": "재고 있음",
-      "stockLevel": "1,000+"
+      "status": "out-of-stock",
+      "label": "재고 없음",
+      "stockLevel": "재고 없음"
     },
     "QEDB501Q3R9B1GV001E": {
-      "status": "in-stock",
-      "label": "재고 있음",
-      "stockLevel": "1,000+"
+      "status": "out-of-stock",
+      "label": "재고 없음",
+      "stockLevel": "재고 없음"
     },
     "QEDB501Q470J3GV001E": {
       "status": "out-of-stock",
@@ -47235,9 +47235,9 @@
       "stockLevel": "재고 없음"
     },
     "RC0805FR-0710KL": {
-      "status": "in-stock",
-      "label": "재고 있음",
-      "stockLevel": "1,000+"
+      "status": "out-of-stock",
+      "label": "재고 없음",
+      "stockLevel": "재고 없음"
     },
     "RC0805FR-0710RL": {
       "status": "out-of-stock",
@@ -47255,9 +47255,9 @@
       "stockLevel": "재고 없음"
     },
     "RC0805FR-07120KL": {
-      "status": "in-stock",
-      "label": "재고 있음",
-      "stockLevel": "1,000+"
+      "status": "out-of-stock",
+      "label": "재고 없음",
+      "stockLevel": "재고 없음"
     },
     "RC0805FR-07120R": {
       "status": "out-of-stock",
@@ -47275,9 +47275,9 @@
       "stockLevel": "재고 없음"
     },
     "RC0805FR-0712KL": {
-      "status": "in-stock",
-      "label": "재고 있음",
-      "stockLevel": "1,000+"
+      "status": "out-of-stock",
+      "label": "재고 없음",
+      "stockLevel": "재고 없음"
     },
     "RC0805FR-0713KL": {
       "status": "out-of-stock",
@@ -47300,9 +47300,9 @@
       "stockLevel": "재고 없음"
     },
     "RC0805FR-0715KL": {
-      "status": "in-stock",
-      "label": "재고 있음",
-      "stockLevel": "1,000+"
+      "status": "out-of-stock",
+      "label": "재고 없음",
+      "stockLevel": "재고 없음"
     },
     "RC0805FR-0716KL": {
       "status": "out-of-stock",
@@ -47360,14 +47360,14 @@
       "stockLevel": "1,000+"
     },
     "RC0805FR-07200RL": {
-      "status": "in-stock",
-      "label": "재고 있음",
-      "stockLevel": "1,000+"
+      "status": "out-of-stock",
+      "label": "재고 없음",
+      "stockLevel": "재고 없음"
     },
     "RC0805FR-0720KL": {
-      "status": "in-stock",
-      "label": "재고 있음",
-      "stockLevel": "1,000+"
+      "status": "out-of-stock",
+      "label": "재고 없음",
+      "stockLevel": "재고 없음"
     },
     "RC0805FR-07220K": {
       "status": "out-of-stock",
@@ -47465,9 +47465,9 @@
       "stockLevel": "1,000+"
     },
     "RC0805FR-0733KL": {
-      "status": "in-stock",
-      "label": "재고 있음",
-      "stockLevel": "1,000+"
+      "status": "out-of-stock",
+      "label": "재고 없음",
+      "stockLevel": "재고 없음"
     },
     "RC0805FR-07360KL": {
       "status": "in-stock",
@@ -47595,9 +47595,9 @@
       "stockLevel": "재고 없음"
     },
     "RC0805FR-075K6": {
-      "status": "in-stock",
-      "label": "재고 있음",
-      "stockLevel": "1,000+"
+      "status": "out-of-stock",
+      "label": "재고 없음",
+      "stockLevel": "재고 없음"
     },
     "RC0805FR-0760K4L": {
       "status": "in-stock",
@@ -47665,9 +47665,9 @@
       "stockLevel": "재고 없음"
     },
     "RC0805FR-0782KL": {
-      "status": "in-stock",
-      "label": "재고 있음",
-      "stockLevel": "1,000+"
+      "status": "out-of-stock",
+      "label": "재고 없음",
+      "stockLevel": "재고 없음"
     },
     "RC0805FR-078K2L": {
       "status": "out-of-stock",
@@ -47710,9 +47710,9 @@
       "stockLevel": "재고 없음"
     },
     "RC1206FR-07120KL": {
-      "status": "in-stock",
-      "label": "재고 있음",
-      "stockLevel": "1,000+"
+      "status": "out-of-stock",
+      "label": "재고 없음",
+      "stockLevel": "재고 없음"
     },
     "RC1206FR-0715K": {
       "status": "out-of-stock",
@@ -47725,9 +47725,9 @@
       "stockLevel": "재고 없음"
     },
     "RC1206FR-071KL": {
-      "status": "in-stock",
-      "label": "재고 있음",
-      "stockLevel": "1,000+"
+      "status": "out-of-stock",
+      "label": "재고 없음",
+      "stockLevel": "재고 없음"
     },
     "RC1206FR-071M47L": {
       "status": "in-stock",
@@ -47740,9 +47740,9 @@
       "stockLevel": "재고 없음"
     },
     "RC1206FR-07200KL": {
-      "status": "in-stock",
-      "label": "재고 있음",
-      "stockLevel": "1,000+"
+      "status": "out-of-stock",
+      "label": "재고 없음",
+      "stockLevel": "재고 없음"
     },
     "RC1206FR-07200RL": {
       "status": "out-of-stock",
@@ -50275,9 +50275,9 @@
       "stockLevel": "1,000+"
     },
     "RS-12JL4--0R25": {
-      "status": "in-stock",
-      "label": "재고 있음",
-      "stockLevel": "1,000+"
+      "status": "out-of-stock",
+      "label": "재고 없음",
+      "stockLevel": "재고 없음"
     },
     "RS-12JL4--0R75": {
       "status": "in-stock",
@@ -51565,9 +51565,9 @@
       "stockLevel": "1,000+"
     },
     "SDE2G102M08BW1": {
-      "status": "in-stock",
-      "label": "재고 있음",
-      "stockLevel": "1,000+"
+      "status": "out-of-stock",
+      "label": "재고 없음",
+      "stockLevel": "재고 없음"
     },
     "SDE2G221K08BW1": {
       "status": "in-stock",
@@ -53855,9 +53855,9 @@
       "stockLevel": "재고 없음"
     },
     "SS210": {
-      "status": "in-stock",
-      "label": "재고 있음",
-      "stockLevel": "1,000+"
+      "status": "out-of-stock",
+      "label": "재고 없음",
+      "stockLevel": "재고 없음"
     },
     "SS24 SMA": {
       "status": "out-of-stock",
@@ -54760,9 +54760,9 @@
       "stockLevel": "1,000+"
     },
     "TAJA475K016RNJ": {
-      "status": "in-stock",
-      "label": "재고 있음",
-      "stockLevel": "1,000+"
+      "status": "out-of-stock",
+      "label": "재고 없음",
+      "stockLevel": "재고 없음"
     },
     "TAJA475K025RNJ": {
       "status": "out-of-stock",
@@ -54955,9 +54955,9 @@
       "stockLevel": "재고 없음"
     },
     "TAJD476K025RNJ": {
-      "status": "in-stock",
-      "label": "재고 있음",
-      "stockLevel": "500+"
+      "status": "out-of-stock",
+      "label": "재고 없음",
+      "stockLevel": "재고 없음"
     },
     "TAJD476M025RNJ": {
       "status": "out-of-stock",
@@ -57720,9 +57720,9 @@
       "stockLevel": "1,000+"
     },
     "VBDR302W472K1GV001E": {
-      "status": "in-stock",
-      "label": "재고 있음",
-      "stockLevel": "1,000+"
+      "status": "out-of-stock",
+      "label": "재고 없음",
+      "stockLevel": "재고 없음"
     },
     "VBDR631W104K1GV001E": {
       "status": "in-stock",
@@ -60365,9 +60365,9 @@
       "stockLevel": "재고 없음"
     },
     "WR06X122JTL": {
-      "status": "in-stock",
-      "label": "재고 있음",
-      "stockLevel": "1,000+"
+      "status": "out-of-stock",
+      "label": "재고 없음",
+      "stockLevel": "재고 없음"
     },
     "WR06X123JTL": {
       "status": "out-of-stock",
@@ -60570,9 +60570,9 @@
       "stockLevel": "1,000+"
     },
     "WR06X202JTL": {
-      "status": "in-stock",
-      "label": "재고 있음",
-      "stockLevel": "1,000+"
+      "status": "out-of-stock",
+      "label": "재고 없음",
+      "stockLevel": "재고 없음"
     },
     "WR06X203JTL": {
       "status": "in-stock",
@@ -60640,9 +60640,9 @@
       "stockLevel": "재고 없음"
     },
     "WR06X221JTL": {
-      "status": "in-stock",
-      "label": "재고 있음",
-      "stockLevel": "1,000+"
+      "status": "out-of-stock",
+      "label": "재고 없음",
+      "stockLevel": "재고 없음"
     },
     "WR06X222JTL": {
       "status": "in-stock",
@@ -60770,9 +60770,9 @@
       "stockLevel": "재고 없음"
     },
     "WR06X270JTL": {
-      "status": "in-stock",
-      "label": "재고 있음",
-      "stockLevel": "1,000+"
+      "status": "out-of-stock",
+      "label": "재고 없음",
+      "stockLevel": "재고 없음"
     },
     "WR06X271JTL": {
       "status": "out-of-stock",
@@ -60865,9 +60865,9 @@
       "stockLevel": "재고 없음"
     },
     "WR06X301JTL": {
-      "status": "in-stock",
-      "label": "재고 있음",
-      "stockLevel": "1,000+"
+      "status": "out-of-stock",
+      "label": "재고 없음",
+      "stockLevel": "재고 없음"
     },
     "WR06X302JTL": {
       "status": "out-of-stock",
@@ -61225,9 +61225,9 @@
       "stockLevel": "재고 없음"
     },
     "WR06X4R7JTL": {
-      "status": "in-stock",
-      "label": "재고 있음",
-      "stockLevel": "1,000+"
+      "status": "out-of-stock",
+      "label": "재고 없음",
+      "stockLevel": "재고 없음"
     },
     "WR06X5100FTL": {
       "status": "out-of-stock",
@@ -61290,9 +61290,9 @@
       "stockLevel": "재고 없음"
     },
     "WR06X5232FTL": {
-      "status": "out-of-stock",
-      "label": "재고 없음",
-      "stockLevel": "재고 없음"
+      "status": "in-stock",
+      "label": "재고 있음",
+      "stockLevel": "1,000+"
     },
     "WR06X5233FTL": {
       "status": "out-of-stock",
@@ -61740,14 +61740,14 @@
       "stockLevel": "100+"
     },
     "WR08X100JTL": {
-      "status": "in-stock",
-      "label": "재고 있음",
-      "stockLevel": "1,000+"
-    },
-    "WR08X101JTL": {
       "status": "out-of-stock",
       "label": "재고 없음",
       "stockLevel": "재고 없음"
+    },
+    "WR08X101JTL": {
+      "status": "in-stock",
+      "label": "재고 있음",
+      "stockLevel": "1,000+"
     },
     "WR08X102JTL": {
       "status": "in-stock",
@@ -62350,9 +62350,9 @@
       "stockLevel": "재고 없음"
     },
     "WR08X3902FTL": {
-      "status": "in-stock",
-      "label": "재고 있음",
-      "stockLevel": "1,000+"
+      "status": "out-of-stock",
+      "label": "재고 없음",
+      "stockLevel": "재고 없음"
     },
     "WR08X3903FTL": {
       "status": "out-of-stock",
@@ -62545,9 +62545,9 @@
       "stockLevel": "재고 없음"
     },
     "WR08X510JTL": {
-      "status": "out-of-stock",
-      "label": "재고 없음",
-      "stockLevel": "재고 없음"
+      "status": "in-stock",
+      "label": "재고 있음",
+      "stockLevel": "1,000+"
     },
     "WR08X5110FTL": {
       "status": "out-of-stock",
@@ -62985,9 +62985,9 @@
       "stockLevel": "재고 없음"
     },
     "WR12X104JTL": {
-      "status": "out-of-stock",
-      "label": "재고 없음",
-      "stockLevel": "재고 없음"
+      "status": "in-stock",
+      "label": "재고 있음",
+      "stockLevel": "1,000+"
     },
     "WR12X105JTL": {
       "status": "out-of-stock",
@@ -63145,9 +63145,9 @@
       "stockLevel": "재고 없음"
     },
     "WR12X220JTL": {
-      "status": "out-of-stock",
-      "label": "재고 없음",
-      "stockLevel": "재고 없음"
+      "status": "in-stock",
+      "label": "재고 있음",
+      "stockLevel": "1,000+"
     },
     "WR12X2213FTL": {
       "status": "out-of-stock",
@@ -65710,9 +65710,9 @@
       "stockLevel": "재고 없음"
     },
     "지지대 SW6611M/M": {
-      "status": "in-stock",
-      "label": "재고 있음",
-      "stockLevel": "1,000+"
+      "status": "out-of-stock",
+      "label": "재고 없음",
+      "stockLevel": "재고 없음"
     },
     "지지대 SW6614M/M": {
       "status": "out-of-stock",
@@ -65725,9 +65725,9 @@
       "stockLevel": "재고 없음"
     },
     "지지대 SW6618M/M": {
-      "status": "in-stock",
-      "label": "재고 있음",
-      "stockLevel": "1,000+"
+      "status": "out-of-stock",
+      "label": "재고 없음",
+      "stockLevel": "재고 없음"
     },
     "지지대 SW6619M/M": {
       "status": "out-of-stock",
