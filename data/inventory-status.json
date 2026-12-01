@@ -1,6 +1,6 @@
 {
-  "updatedAt": "2026-11-30T23:00:03.382010Z",
-  "baseDate": "20261201",
+  "updatedAt": "2026-12-01T23:00:03.665467Z",
+  "baseDate": "20261202",
   "source": "ECOUNT",
   "totalPartNumbers": 13166,
   "items": {
@@ -4210,9 +4210,9 @@
       "stockLevel": "재고 없음"
     },
     "14RHV600MC11": {
-      "status": "out-of-stock",
-      "label": "재고 없음",
-      "stockLevel": "재고 없음"
+      "status": "in-stock",
+      "label": "재고 있음",
+      "stockLevel": "1,000+"
     },
     "15001HS-04": {
       "status": "out-of-stock",
@@ -6075,9 +6075,9 @@
       "stockLevel": "재고 없음"
     },
     "2450LP14A0100001T": {
-      "status": "in-stock",
-      "label": "재고 있음",
-      "stockLevel": "1,000+"
+      "status": "out-of-stock",
+      "label": "재고 없음",
+      "stockLevel": "재고 없음"
     },
     "2450LP14B100T": {
       "status": "out-of-stock",
@@ -6477,7 +6477,7 @@
     "251R14S1R5BV4T": {
       "status": "in-stock",
       "label": "재고 있음",
-      "stockLevel": "1,000+"
+      "stockLevel": "500+"
     },
     "251R14S1R8BV4T": {
       "status": "out-of-stock",
@@ -6935,9 +6935,9 @@
       "stockLevel": "1,000+"
     },
     "251R15S3R3CV6E": {
-      "status": "in-stock",
-      "label": "재고 있음",
-      "stockLevel": "1,000+"
+      "status": "out-of-stock",
+      "label": "재고 없음",
+      "stockLevel": "재고 없음"
     },
     "251R15S3R6BV4E": {
       "status": "out-of-stock",
@@ -29555,9 +29555,9 @@
       "stockLevel": "재고 없음"
     },
     "FH01-10DS": {
-      "status": "out-of-stock",
-      "label": "재고 없음",
-      "stockLevel": "재고 없음"
+      "status": "in-stock",
+      "label": "재고 있음",
+      "stockLevel": "1,000+"
     },
     "FH01-12DS": {
       "status": "in-stock",
@@ -44987,7 +44987,7 @@
     "PH01-10DS 18mm": {
       "status": "in-stock",
       "label": "재고 있음",
-      "stockLevel": "100+"
+      "stockLevel": "1,000+"
     },
     "PH01-12DS": {
       "status": "out-of-stock",
@@ -45785,9 +45785,9 @@
       "stockLevel": "재고 없음"
     },
     "PW350": {
-      "status": "in-stock",
-      "label": "재고 있음",
-      "stockLevel": "1,000+"
+      "status": "out-of-stock",
+      "label": "재고 없음",
+      "stockLevel": "재고 없음"
     },
     "PW370": {
       "status": "out-of-stock",
@@ -46570,9 +46570,9 @@
       "stockLevel": "1,000+"
     },
     "QSCT251Q0R5B2GV001E": {
-      "status": "in-stock",
-      "label": "재고 있음",
-      "stockLevel": "1,000+"
+      "status": "out-of-stock",
+      "label": "재고 없음",
+      "stockLevel": "재고 없음"
     },
     "QSCT251Q0R7B1GV003E": {
       "status": "in-stock",
