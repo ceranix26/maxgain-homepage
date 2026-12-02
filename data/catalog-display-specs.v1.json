@@ -1,7 +1,70 @@
 {
   "datasetKind": "approved-catalog-specifications",
-  "generatedAt": "2026-12-02T01:27:10.282788+00:00",
+  "generatedAt": "2026-12-02T04:46:08.082378+00:00",
   "items": {
+    "0400LP15A0122E": {
+      "manufacturer": "Johanson Technology",
+      "specifications": [
+        {
+          "evidence": [
+            {
+              "rawValue": "None",
+              "retrievedAt": "2026-11-28T15:03:27.976310+00:00",
+              "reviewStatus": "APPROVED",
+              "reviewTargetVersion": "b26e116275df134390ae8d0d4d04351f696f9aaf04b43d472b980b8b6b652e39",
+              "sourceLabel": "Tolerance",
+              "sourceSha256": "3b0c8ba727453eb087fcce7a2c17e824c6681b89598dca09f6c1e623e6dde977",
+              "sourceUrl": "https://www.johansontechnology.com/part/0400LP15A0122001E/"
+            }
+          ],
+          "label": "Tolerance",
+          "raw_value": "None",
+          "review_status": "APPROVED"
+        }
+      ]
+    },
+    "0900AT43A0070001E": {
+      "manufacturer": "Johanson Technology",
+      "specifications": [
+        {
+          "evidence": [
+            {
+              "rawValue": "None",
+              "retrievedAt": "2026-11-25T08:21:29.674493+00:00",
+              "reviewStatus": "APPROVED",
+              "reviewTargetVersion": "37e8c93e7cf2df7e58dcc8bfac066c3cd9915f8bb5557456404a8a0c41953ece",
+              "sourceLabel": "Tolerance",
+              "sourceSha256": "db9c690af4c12cf8067ec2321858f02e1a0edfca580318b0b36466c75300734f",
+              "sourceUrl": "https://www.johansontechnology.com/part/0900AT43A0070001E/"
+            }
+          ],
+          "label": "Tolerance",
+          "raw_value": "None",
+          "review_status": "APPROVED"
+        }
+      ]
+    },
+    "101R14N220FV4T": {
+      "manufacturer": "Johanson Dielectrics",
+      "specifications": [
+        {
+          "evidence": [
+            {
+              "rawValue": "±1%",
+              "retrievedAt": "2026-11-29T15:10:59.611132+00:00",
+              "reviewStatus": "APPROVED",
+              "reviewTargetVersion": "f77fdd738e61eb49516de5f97ff6859585af109fb8e47d67d688d4edc7f65b69",
+              "sourceLabel": "Tolerance",
+              "sourceSha256": "f0109a3dd5a90fefafa685f1fc1cb1fa4d34fcfd716ef3124aae406f4db05d66",
+              "sourceUrl": "https://www.johansondielectrics.com/part/TDCP101G220F1GV001T/"
+            }
+          ],
+          "label": "Tolerance",
+          "raw_value": "±1%",
+          "review_status": "APPROVED"
+        }
+      ]
+    },
     "WR12X1003FTL": {
       "manufacturer": "Walsin",
       "specifications": [
@@ -260,6 +323,558 @@
               "sourceLabel": "tolerance",
               "sourceSha256": "ee741924a34ffb8ec04085eb00c7edb5d31d62bee8c7c435065b00908087ebc3",
               "sourceUrl": "https://www.passivecomponent.com/product-search/ChipR/?partnumber=WR12X1004FTL"
+            }
+          ],
+          "label": "tolerance",
+          "raw_value": "±1%",
+          "review_status": "APPROVED"
+        }
+      ]
+    },
+    "WR12X1102FTL": {
+      "manufacturer": "Walsin",
+      "specifications": [
+        {
+          "evidence": [
+            {
+              "rawValue": "11000Ω",
+              "retrievedAt": "2026-11-26T15:11:43.933247+00:00",
+              "reviewStatus": "APPROVED",
+              "reviewTargetVersion": "48555beaa577401427168b7fe38be7c79d2fdd20623cdfdfefb4aedd0c7f1fe5",
+              "sourceLabel": "Resistance",
+              "sourceSha256": "5d319a059a77c50dcc5ddda9928695d2f2e2754c45d66d0a92341030cd585661",
+              "sourceUrl": "https://www.passivecomponent.com/product-search/ChipR/?partnumber=WR12X1102FTL"
+            }
+          ],
+          "label": "Resistance",
+          "raw_value": "11000Ω",
+          "review_status": "APPROVED"
+        },
+        {
+          "evidence": [
+            {
+              "rawValue": "Thick Film General Purpose Chip Resistor",
+              "retrievedAt": "2026-11-26T15:11:43.933247+00:00",
+              "reviewStatus": "APPROVED",
+              "reviewTargetVersion": "48555beaa577401427168b7fe38be7c79d2fdd20623cdfdfefb4aedd0c7f1fe5",
+              "sourceLabel": "Series",
+              "sourceSha256": "5d319a059a77c50dcc5ddda9928695d2f2e2754c45d66d0a92341030cd585661",
+              "sourceUrl": "https://www.passivecomponent.com/product-search/ChipR/?partnumber=WR12X1102FTL"
+            }
+          ],
+          "label": "Series",
+          "raw_value": "Thick Film General Purpose Chip Resistor",
+          "review_status": "APPROVED"
+        },
+        {
+          "evidence": [
+            {
+              "rawValue": "1206(3216)",
+              "retrievedAt": "2026-11-26T15:11:43.933247+00:00",
+              "reviewStatus": "APPROVED",
+              "reviewTargetVersion": "48555beaa577401427168b7fe38be7c79d2fdd20623cdfdfefb4aedd0c7f1fe5",
+              "sourceLabel": "Size",
+              "sourceSha256": "5d319a059a77c50dcc5ddda9928695d2f2e2754c45d66d0a92341030cd585661",
+              "sourceUrl": "https://www.passivecomponent.com/product-search/ChipR/?partnumber=WR12X1102FTL"
+            }
+          ],
+          "label": "Size",
+          "raw_value": "1206(3216)",
+          "review_status": "APPROVED"
+        },
+        {
+          "evidence": [
+            {
+              "rawValue": "±1%",
+              "retrievedAt": "2026-11-26T15:11:43.933247+00:00",
+              "reviewStatus": "APPROVED",
+              "reviewTargetVersion": "48555beaa577401427168b7fe38be7c79d2fdd20623cdfdfefb4aedd0c7f1fe5",
+              "sourceLabel": "Tolerance",
+              "sourceSha256": "5d319a059a77c50dcc5ddda9928695d2f2e2754c45d66d0a92341030cd585661",
+              "sourceUrl": "https://www.passivecomponent.com/product-search/ChipR/?partnumber=WR12X1102FTL"
+            }
+          ],
+          "label": "Tolerance",
+          "raw_value": "±1%",
+          "review_status": "APPROVED"
+        }
+      ]
+    },
+    "WR12X1200FTL": {
+      "manufacturer": "Walsin",
+      "specifications": [
+        {
+          "evidence": [
+            {
+              "rawValue": "120Ω",
+              "retrievedAt": "2026-11-27T04:31:56.014434+00:00",
+              "reviewStatus": "APPROVED",
+              "reviewTargetVersion": "246751a0ccdbd35a69d66a390d15f56327573843c39d10ec8b24e99d67c45faf",
+              "sourceLabel": "Resistance",
+              "sourceSha256": "a7e74ce461d9f20da9e3ed9eb9ba649b44361fea76a498d19ab58c80a07ec003",
+              "sourceUrl": "https://www.passivecomponent.com/product-search/ChipR/?partnumber=WR12X1200FTL"
+            }
+          ],
+          "label": "Resistance",
+          "raw_value": "120Ω",
+          "review_status": "APPROVED"
+        },
+        {
+          "evidence": [
+            {
+              "rawValue": "Thick Film General Purpose Chip Resistor",
+              "retrievedAt": "2026-11-27T04:31:56.014434+00:00",
+              "reviewStatus": "APPROVED",
+              "reviewTargetVersion": "246751a0ccdbd35a69d66a390d15f56327573843c39d10ec8b24e99d67c45faf",
+              "sourceLabel": "Series",
+              "sourceSha256": "a7e74ce461d9f20da9e3ed9eb9ba649b44361fea76a498d19ab58c80a07ec003",
+              "sourceUrl": "https://www.passivecomponent.com/product-search/ChipR/?partnumber=WR12X1200FTL"
+            }
+          ],
+          "label": "Series",
+          "raw_value": "Thick Film General Purpose Chip Resistor",
+          "review_status": "APPROVED"
+        },
+        {
+          "evidence": [
+            {
+              "rawValue": "1206(3216)",
+              "retrievedAt": "2026-11-27T04:31:56.014434+00:00",
+              "reviewStatus": "APPROVED",
+              "reviewTargetVersion": "246751a0ccdbd35a69d66a390d15f56327573843c39d10ec8b24e99d67c45faf",
+              "sourceLabel": "Size",
+              "sourceSha256": "a7e74ce461d9f20da9e3ed9eb9ba649b44361fea76a498d19ab58c80a07ec003",
+              "sourceUrl": "https://www.passivecomponent.com/product-search/ChipR/?partnumber=WR12X1200FTL"
+            }
+          ],
+          "label": "Size",
+          "raw_value": "1206(3216)",
+          "review_status": "APPROVED"
+        },
+        {
+          "evidence": [
+            {
+              "rawValue": "±1%",
+              "retrievedAt": "2026-11-27T04:31:56.014434+00:00",
+              "reviewStatus": "APPROVED",
+              "reviewTargetVersion": "246751a0ccdbd35a69d66a390d15f56327573843c39d10ec8b24e99d67c45faf",
+              "sourceLabel": "Tolerance",
+              "sourceSha256": "a7e74ce461d9f20da9e3ed9eb9ba649b44361fea76a498d19ab58c80a07ec003",
+              "sourceUrl": "https://www.passivecomponent.com/product-search/ChipR/?partnumber=WR12X1200FTL"
+            }
+          ],
+          "label": "Tolerance",
+          "raw_value": "±1%",
+          "review_status": "APPROVED"
+        }
+      ]
+    },
+    "WR12X1201FTL": {
+      "manufacturer": "Walsin",
+      "specifications": [
+        {
+          "evidence": [
+            {
+              "rawValue": "1200Ω",
+              "retrievedAt": "2026-11-27T04:32:02.052329+00:00",
+              "reviewStatus": "APPROVED",
+              "reviewTargetVersion": "10bbcc6b244fc4138461fb820baca7e9215dec584175a1eb68708b5319f70c79",
+              "sourceLabel": "Resistance",
+              "sourceSha256": "29dcda20414a0e73ef58d4bb84df71df47f5c643af8aa4e47517599b96f79826",
+              "sourceUrl": "https://www.passivecomponent.com/product-search/ChipR/?partnumber=WR12X1201FTL"
+            }
+          ],
+          "label": "Resistance",
+          "raw_value": "1200Ω",
+          "review_status": "APPROVED"
+        },
+        {
+          "evidence": [
+            {
+              "rawValue": "Thick Film General Purpose Chip Resistor",
+              "retrievedAt": "2026-11-27T04:32:02.052329+00:00",
+              "reviewStatus": "APPROVED",
+              "reviewTargetVersion": "10bbcc6b244fc4138461fb820baca7e9215dec584175a1eb68708b5319f70c79",
+              "sourceLabel": "Series",
+              "sourceSha256": "29dcda20414a0e73ef58d4bb84df71df47f5c643af8aa4e47517599b96f79826",
+              "sourceUrl": "https://www.passivecomponent.com/product-search/ChipR/?partnumber=WR12X1201FTL"
+            }
+          ],
+          "label": "Series",
+          "raw_value": "Thick Film General Purpose Chip Resistor",
+          "review_status": "APPROVED"
+        },
+        {
+          "evidence": [
+            {
+              "rawValue": "1206(3216)",
+              "retrievedAt": "2026-11-27T04:32:02.052329+00:00",
+              "reviewStatus": "APPROVED",
+              "reviewTargetVersion": "10bbcc6b244fc4138461fb820baca7e9215dec584175a1eb68708b5319f70c79",
+              "sourceLabel": "Size",
+              "sourceSha256": "29dcda20414a0e73ef58d4bb84df71df47f5c643af8aa4e47517599b96f79826",
+              "sourceUrl": "https://www.passivecomponent.com/product-search/ChipR/?partnumber=WR12X1201FTL"
+            }
+          ],
+          "label": "Size",
+          "raw_value": "1206(3216)",
+          "review_status": "APPROVED"
+        },
+        {
+          "evidence": [
+            {
+              "rawValue": "±1%",
+              "retrievedAt": "2026-11-27T04:32:02.052329+00:00",
+              "reviewStatus": "APPROVED",
+              "reviewTargetVersion": "10bbcc6b244fc4138461fb820baca7e9215dec584175a1eb68708b5319f70c79",
+              "sourceLabel": "Tolerance",
+              "sourceSha256": "29dcda20414a0e73ef58d4bb84df71df47f5c643af8aa4e47517599b96f79826",
+              "sourceUrl": "https://www.passivecomponent.com/product-search/ChipR/?partnumber=WR12X1201FTL"
+            }
+          ],
+          "label": "Tolerance",
+          "raw_value": "±1%",
+          "review_status": "APPROVED"
+        }
+      ]
+    },
+    "WR12X1272FTL": {
+      "manufacturer": "Walsin",
+      "specifications": [
+        {
+          "evidence": [
+            {
+              "rawValue": "12700Ω",
+              "retrievedAt": "2026-11-28T15:05:22.561504+00:00",
+              "reviewStatus": "APPROVED",
+              "reviewTargetVersion": "4f5452639ca1f5e1142d97808d6114d5776df43ce7fcdd9ea972d72e397206ff",
+              "sourceLabel": "Resistance",
+              "sourceSha256": "140244542e811ba0602e56dbc3711ca75f90e47b1bd57ce12fde94a0cc10b1de",
+              "sourceUrl": "https://www.passivecomponent.com/product-search/ChipR/?partnumber=WR12X1272FTL"
+            }
+          ],
+          "label": "Resistance",
+          "raw_value": "12700Ω",
+          "review_status": "APPROVED"
+        },
+        {
+          "evidence": [
+            {
+              "rawValue": "Thick Film General Purpose Chip Resistor",
+              "retrievedAt": "2026-11-28T15:05:22.561504+00:00",
+              "reviewStatus": "APPROVED",
+              "reviewTargetVersion": "4f5452639ca1f5e1142d97808d6114d5776df43ce7fcdd9ea972d72e397206ff",
+              "sourceLabel": "Series",
+              "sourceSha256": "140244542e811ba0602e56dbc3711ca75f90e47b1bd57ce12fde94a0cc10b1de",
+              "sourceUrl": "https://www.passivecomponent.com/product-search/ChipR/?partnumber=WR12X1272FTL"
+            }
+          ],
+          "label": "Series",
+          "raw_value": "Thick Film General Purpose Chip Resistor",
+          "review_status": "APPROVED"
+        },
+        {
+          "evidence": [
+            {
+              "rawValue": "1206(3216)",
+              "retrievedAt": "2026-11-28T15:05:22.561504+00:00",
+              "reviewStatus": "APPROVED",
+              "reviewTargetVersion": "4f5452639ca1f5e1142d97808d6114d5776df43ce7fcdd9ea972d72e397206ff",
+              "sourceLabel": "Size",
+              "sourceSha256": "140244542e811ba0602e56dbc3711ca75f90e47b1bd57ce12fde94a0cc10b1de",
+              "sourceUrl": "https://www.passivecomponent.com/product-search/ChipR/?partnumber=WR12X1272FTL"
+            }
+          ],
+          "label": "Size",
+          "raw_value": "1206(3216)",
+          "review_status": "APPROVED"
+        },
+        {
+          "evidence": [
+            {
+              "rawValue": "±1%",
+              "retrievedAt": "2026-11-28T15:05:22.561504+00:00",
+              "reviewStatus": "APPROVED",
+              "reviewTargetVersion": "4f5452639ca1f5e1142d97808d6114d5776df43ce7fcdd9ea972d72e397206ff",
+              "sourceLabel": "Tolerance",
+              "sourceSha256": "140244542e811ba0602e56dbc3711ca75f90e47b1bd57ce12fde94a0cc10b1de",
+              "sourceUrl": "https://www.passivecomponent.com/product-search/ChipR/?partnumber=WR12X1272FTL"
+            }
+          ],
+          "label": "Tolerance",
+          "raw_value": "±1%",
+          "review_status": "APPROVED"
+        }
+      ]
+    },
+    "WR12X1501FTL": {
+      "manufacturer": "Walsin",
+      "specifications": [
+        {
+          "evidence": [
+            {
+              "rawValue": "1500Ω",
+              "retrievedAt": "2026-11-26T15:12:32.172826+00:00",
+              "reviewStatus": "APPROVED",
+              "reviewTargetVersion": "cefb6e47a5e879930e8e3e06ada4d113a1fe31072fb5c33d806986e3cd9136c6",
+              "sourceLabel": "Resistance",
+              "sourceSha256": "132b2ed3d65d67e29fecb8165e63d389273bab7c24b4f40615296e3df97c2907",
+              "sourceUrl": "https://www.passivecomponent.com/product-search/ChipR/?partnumber=WR12X1501FTL"
+            }
+          ],
+          "label": "Resistance",
+          "raw_value": "1500Ω",
+          "review_status": "APPROVED"
+        },
+        {
+          "evidence": [
+            {
+              "rawValue": "Thick Film General Purpose Chip Resistor",
+              "retrievedAt": "2026-11-26T15:12:32.172826+00:00",
+              "reviewStatus": "APPROVED",
+              "reviewTargetVersion": "cefb6e47a5e879930e8e3e06ada4d113a1fe31072fb5c33d806986e3cd9136c6",
+              "sourceLabel": "Series",
+              "sourceSha256": "132b2ed3d65d67e29fecb8165e63d389273bab7c24b4f40615296e3df97c2907",
+              "sourceUrl": "https://www.passivecomponent.com/product-search/ChipR/?partnumber=WR12X1501FTL"
+            }
+          ],
+          "label": "Series",
+          "raw_value": "Thick Film General Purpose Chip Resistor",
+          "review_status": "APPROVED"
+        },
+        {
+          "evidence": [
+            {
+              "rawValue": "1206(3216)",
+              "retrievedAt": "2026-11-26T15:12:32.172826+00:00",
+              "reviewStatus": "APPROVED",
+              "reviewTargetVersion": "cefb6e47a5e879930e8e3e06ada4d113a1fe31072fb5c33d806986e3cd9136c6",
+              "sourceLabel": "Size",
+              "sourceSha256": "132b2ed3d65d67e29fecb8165e63d389273bab7c24b4f40615296e3df97c2907",
+              "sourceUrl": "https://www.passivecomponent.com/product-search/ChipR/?partnumber=WR12X1501FTL"
+            }
+          ],
+          "label": "Size",
+          "raw_value": "1206(3216)",
+          "review_status": "APPROVED"
+        },
+        {
+          "evidence": [
+            {
+              "rawValue": "±1%",
+              "retrievedAt": "2026-11-26T15:12:32.172826+00:00",
+              "reviewStatus": "APPROVED",
+              "reviewTargetVersion": "cefb6e47a5e879930e8e3e06ada4d113a1fe31072fb5c33d806986e3cd9136c6",
+              "sourceLabel": "Tolerance",
+              "sourceSha256": "132b2ed3d65d67e29fecb8165e63d389273bab7c24b4f40615296e3df97c2907",
+              "sourceUrl": "https://www.passivecomponent.com/product-search/ChipR/?partnumber=WR12X1501FTL"
+            }
+          ],
+          "label": "Tolerance",
+          "raw_value": "±1%",
+          "review_status": "APPROVED"
+        }
+      ]
+    },
+    "WR12X1502FTL": {
+      "manufacturer": "Walsin",
+      "specifications": [
+        {
+          "evidence": [
+            {
+              "rawValue": "15000Ω",
+              "retrievedAt": "2026-11-28T15:05:34.556652+00:00",
+              "reviewStatus": "APPROVED",
+              "reviewTargetVersion": "e3e095b8631e223edeef5b04feaacd817a8daa654dc239aabd1996019c65c97d",
+              "sourceLabel": "Resistance",
+              "sourceSha256": "43df0e7aae8747ca8ce38fbcc49596a368edce5e46a695a9080aea7d8de65cf2",
+              "sourceUrl": "https://www.passivecomponent.com/product-search/ChipR/?partnumber=WR12X1502FTL"
+            }
+          ],
+          "label": "Resistance",
+          "raw_value": "15000Ω",
+          "review_status": "APPROVED"
+        },
+        {
+          "evidence": [
+            {
+              "rawValue": "Thick Film General Purpose Chip Resistor",
+              "retrievedAt": "2026-11-28T15:05:34.556652+00:00",
+              "reviewStatus": "APPROVED",
+              "reviewTargetVersion": "e3e095b8631e223edeef5b04feaacd817a8daa654dc239aabd1996019c65c97d",
+              "sourceLabel": "Series",
+              "sourceSha256": "43df0e7aae8747ca8ce38fbcc49596a368edce5e46a695a9080aea7d8de65cf2",
+              "sourceUrl": "https://www.passivecomponent.com/product-search/ChipR/?partnumber=WR12X1502FTL"
+            }
+          ],
+          "label": "Series",
+          "raw_value": "Thick Film General Purpose Chip Resistor",
+          "review_status": "APPROVED"
+        },
+        {
+          "evidence": [
+            {
+              "rawValue": "1206(3216)",
+              "retrievedAt": "2026-11-28T15:05:34.556652+00:00",
+              "reviewStatus": "APPROVED",
+              "reviewTargetVersion": "e3e095b8631e223edeef5b04feaacd817a8daa654dc239aabd1996019c65c97d",
+              "sourceLabel": "Size",
+              "sourceSha256": "43df0e7aae8747ca8ce38fbcc49596a368edce5e46a695a9080aea7d8de65cf2",
+              "sourceUrl": "https://www.passivecomponent.com/product-search/ChipR/?partnumber=WR12X1502FTL"
+            }
+          ],
+          "label": "Size",
+          "raw_value": "1206(3216)",
+          "review_status": "APPROVED"
+        },
+        {
+          "evidence": [
+            {
+              "rawValue": "±1%",
+              "retrievedAt": "2026-11-28T15:05:34.556652+00:00",
+              "reviewStatus": "APPROVED",
+              "reviewTargetVersion": "e3e095b8631e223edeef5b04feaacd817a8daa654dc239aabd1996019c65c97d",
+              "sourceLabel": "Tolerance",
+              "sourceSha256": "43df0e7aae8747ca8ce38fbcc49596a368edce5e46a695a9080aea7d8de65cf2",
+              "sourceUrl": "https://www.passivecomponent.com/product-search/ChipR/?partnumber=WR12X1502FTL"
+            }
+          ],
+          "label": "Tolerance",
+          "raw_value": "±1%",
+          "review_status": "APPROVED"
+        }
+      ]
+    },
+    "WR12X1503FTL": {
+      "manufacturer": "Walsin",
+      "specifications": [
+        {
+          "evidence": [
+            {
+              "rawValue": "150000Ω",
+              "retrievedAt": "2026-11-27T04:32:44.270142+00:00",
+              "reviewStatus": "APPROVED",
+              "reviewTargetVersion": "39dc6585ac613ea1b4c1f09c43bf4572da2ac36fbde1453caea48f2e3e6eca68",
+              "sourceLabel": "Resistance",
+              "sourceSha256": "b5933d5b3482bc45732d1643a35c3e67a0e6e13e9b76c82a3ce0675865e0b081",
+              "sourceUrl": "https://www.passivecomponent.com/product-search/ChipR/?partnumber=WR12X1503FTL"
+            }
+          ],
+          "label": "Resistance",
+          "raw_value": "150000Ω",
+          "review_status": "APPROVED"
+        },
+        {
+          "evidence": [
+            {
+              "rawValue": "Thick Film General Purpose Chip Resistor",
+              "retrievedAt": "2026-11-27T04:32:44.270142+00:00",
+              "reviewStatus": "APPROVED",
+              "reviewTargetVersion": "39dc6585ac613ea1b4c1f09c43bf4572da2ac36fbde1453caea48f2e3e6eca68",
+              "sourceLabel": "Series",
+              "sourceSha256": "b5933d5b3482bc45732d1643a35c3e67a0e6e13e9b76c82a3ce0675865e0b081",
+              "sourceUrl": "https://www.passivecomponent.com/product-search/ChipR/?partnumber=WR12X1503FTL"
+            }
+          ],
+          "label": "Series",
+          "raw_value": "Thick Film General Purpose Chip Resistor",
+          "review_status": "APPROVED"
+        },
+        {
+          "evidence": [
+            {
+              "rawValue": "1206(3216)",
+              "retrievedAt": "2026-11-27T04:32:44.270142+00:00",
+              "reviewStatus": "APPROVED",
+              "reviewTargetVersion": "39dc6585ac613ea1b4c1f09c43bf4572da2ac36fbde1453caea48f2e3e6eca68",
+              "sourceLabel": "Size",
+              "sourceSha256": "b5933d5b3482bc45732d1643a35c3e67a0e6e13e9b76c82a3ce0675865e0b081",
+              "sourceUrl": "https://www.passivecomponent.com/product-search/ChipR/?partnumber=WR12X1503FTL"
+            }
+          ],
+          "label": "Size",
+          "raw_value": "1206(3216)",
+          "review_status": "APPROVED"
+        },
+        {
+          "evidence": [
+            {
+              "rawValue": "±1%",
+              "retrievedAt": "2026-11-27T04:32:44.270142+00:00",
+              "reviewStatus": "APPROVED",
+              "reviewTargetVersion": "39dc6585ac613ea1b4c1f09c43bf4572da2ac36fbde1453caea48f2e3e6eca68",
+              "sourceLabel": "Tolerance",
+              "sourceSha256": "b5933d5b3482bc45732d1643a35c3e67a0e6e13e9b76c82a3ce0675865e0b081",
+              "sourceUrl": "https://www.passivecomponent.com/product-search/ChipR/?partnumber=WR12X1503FTL"
+            }
+          ],
+          "label": "Tolerance",
+          "raw_value": "±1%",
+          "review_status": "APPROVED"
+        }
+      ]
+    },
+    "WR12X1780FTL": {
+      "manufacturer": "Walsin",
+      "specifications": [
+        {
+          "evidence": [
+            {
+              "rawValue": "Chip Resistor",
+              "retrievedAt": "2026-12-01T15:02:45.408021Z",
+              "reviewStatus": "APPROVED",
+              "reviewTargetVersion": "8148c448f7f712a94845282acc79329fa60421c38be6b1b05f1cf4af5c58efb1",
+              "sourceLabel": "product family",
+              "sourceSha256": "1005f7c8bb217bf78d00bc4057d4c9557cb65dc448596f3be7b56b42ab2a420b",
+              "sourceUrl": "https://www.passivecomponent.com/product-search/ChipR/?partnumber=WR12X1780FTL"
+            }
+          ],
+          "label": "product family",
+          "raw_value": "Chip Resistor",
+          "review_status": "APPROVED"
+        },
+        {
+          "evidence": [
+            {
+              "rawValue": "178Ω",
+              "retrievedAt": "2026-12-01T15:02:45.408021Z",
+              "reviewStatus": "APPROVED",
+              "reviewTargetVersion": "8148c448f7f712a94845282acc79329fa60421c38be6b1b05f1cf4af5c58efb1",
+              "sourceLabel": "resistance value",
+              "sourceSha256": "1005f7c8bb217bf78d00bc4057d4c9557cb65dc448596f3be7b56b42ab2a420b",
+              "sourceUrl": "https://www.passivecomponent.com/product-search/ChipR/?partnumber=WR12X1780FTL"
+            }
+          ],
+          "label": "resistance value",
+          "raw_value": "178Ω",
+          "review_status": "APPROVED"
+        },
+        {
+          "evidence": [
+            {
+              "rawValue": "1206(3216)",
+              "retrievedAt": "2026-12-01T15:02:45.408021Z",
+              "reviewStatus": "APPROVED",
+              "reviewTargetVersion": "8148c448f7f712a94845282acc79329fa60421c38be6b1b05f1cf4af5c58efb1",
+              "sourceLabel": "size",
+              "sourceSha256": "1005f7c8bb217bf78d00bc4057d4c9557cb65dc448596f3be7b56b42ab2a420b",
+              "sourceUrl": "https://www.passivecomponent.com/product-search/ChipR/?partnumber=WR12X1780FTL"
+            }
+          ],
+          "label": "size",
+          "raw_value": "1206(3216)",
+          "review_status": "APPROVED"
+        },
+        {
+          "evidence": [
+            {
+              "rawValue": "±1%",
+              "retrievedAt": "2026-12-01T15:02:45.408021Z",
+              "reviewStatus": "APPROVED",
+              "reviewTargetVersion": "8148c448f7f712a94845282acc79329fa60421c38be6b1b05f1cf4af5c58efb1",
+              "sourceLabel": "tolerance",
+              "sourceSha256": "1005f7c8bb217bf78d00bc4057d4c9557cb65dc448596f3be7b56b42ab2a420b",
+              "sourceUrl": "https://www.passivecomponent.com/product-search/ChipR/?partnumber=WR12X1780FTL"
             }
           ],
           "label": "tolerance",
@@ -4075,6 +4690,271 @@
               "sourceLabel": "tolerance",
               "sourceSha256": "385efc315707a2da231e1386eb168f7282619d98dea8ca739cca05d437e1a832",
               "sourceUrl": "https://www.passivecomponent.com/product-search/ChipR/?partnumber=WR25X3900FTL"
+            }
+          ],
+          "label": "tolerance",
+          "raw_value": "±1%",
+          "review_status": "APPROVED"
+        }
+      ]
+    },
+    "WR25X4991FTL": {
+      "manufacturer": "Walsin",
+      "specifications": [
+        {
+          "evidence": [
+            {
+              "rawValue": "Chip Resistor",
+              "retrievedAt": "2026-12-01T15:06:59.724435Z",
+              "reviewStatus": "APPROVED",
+              "reviewTargetVersion": "5cc2bab063938b2eede116d729ba564faf903902361bb02db33beb33c6246208",
+              "sourceLabel": "product family",
+              "sourceSha256": "8e35921e0e4ac1a76debf74a320f527d7b98acf4bf5e8ed10677a9b05d6320bd",
+              "sourceUrl": "https://www.passivecomponent.com/product-search/ChipR/?partnumber=WR25X4991FTL"
+            }
+          ],
+          "label": "product family",
+          "raw_value": "Chip Resistor",
+          "review_status": "APPROVED"
+        },
+        {
+          "evidence": [
+            {
+              "rawValue": "4990Ω",
+              "retrievedAt": "2026-12-01T15:06:59.724435Z",
+              "reviewStatus": "APPROVED",
+              "reviewTargetVersion": "5cc2bab063938b2eede116d729ba564faf903902361bb02db33beb33c6246208",
+              "sourceLabel": "resistance value",
+              "sourceSha256": "8e35921e0e4ac1a76debf74a320f527d7b98acf4bf5e8ed10677a9b05d6320bd",
+              "sourceUrl": "https://www.passivecomponent.com/product-search/ChipR/?partnumber=WR25X4991FTL"
+            }
+          ],
+          "label": "resistance value",
+          "raw_value": "4990Ω",
+          "review_status": "APPROVED"
+        },
+        {
+          "evidence": [
+            {
+              "rawValue": "±1%",
+              "retrievedAt": "2026-12-01T15:06:59.724435Z",
+              "reviewStatus": "APPROVED",
+              "reviewTargetVersion": "5cc2bab063938b2eede116d729ba564faf903902361bb02db33beb33c6246208",
+              "sourceLabel": "tolerance",
+              "sourceSha256": "8e35921e0e4ac1a76debf74a320f527d7b98acf4bf5e8ed10677a9b05d6320bd",
+              "sourceUrl": "https://www.passivecomponent.com/product-search/ChipR/?partnumber=WR25X4991FTL"
+            }
+          ],
+          "label": "tolerance",
+          "raw_value": "±1%",
+          "review_status": "APPROVED"
+        }
+      ]
+    },
+    "WW06XR240FTL": {
+      "manufacturer": "Walsin",
+      "specifications": [
+        {
+          "evidence": [
+            {
+              "rawValue": "Chip Resistor",
+              "retrievedAt": "2026-12-01T15:07:11.791390Z",
+              "reviewStatus": "APPROVED",
+              "reviewTargetVersion": "09002f431144c562aeadf8674b03f4229f9d5168f7dabc5cf62cdbfacf1de095",
+              "sourceLabel": "product family",
+              "sourceSha256": "9b2d190d29101e4c83387dbd59523cebd1177c3e3dee7333d9027a699a0f81e5",
+              "sourceUrl": "https://www.passivecomponent.com/product-search/ChipR/?partnumber=WW06XR240FTL"
+            }
+          ],
+          "label": "product family",
+          "raw_value": "Chip Resistor",
+          "review_status": "APPROVED"
+        },
+        {
+          "evidence": [
+            {
+              "rawValue": "0.24Ω",
+              "retrievedAt": "2026-12-01T15:07:11.791390Z",
+              "reviewStatus": "APPROVED",
+              "reviewTargetVersion": "09002f431144c562aeadf8674b03f4229f9d5168f7dabc5cf62cdbfacf1de095",
+              "sourceLabel": "resistance value",
+              "sourceSha256": "9b2d190d29101e4c83387dbd59523cebd1177c3e3dee7333d9027a699a0f81e5",
+              "sourceUrl": "https://www.passivecomponent.com/product-search/ChipR/?partnumber=WW06XR240FTL"
+            }
+          ],
+          "label": "resistance value",
+          "raw_value": "0.24Ω",
+          "review_status": "APPROVED"
+        },
+        {
+          "evidence": [
+            {
+              "rawValue": "±1%",
+              "retrievedAt": "2026-12-01T15:07:11.791390Z",
+              "reviewStatus": "APPROVED",
+              "reviewTargetVersion": "09002f431144c562aeadf8674b03f4229f9d5168f7dabc5cf62cdbfacf1de095",
+              "sourceLabel": "tolerance",
+              "sourceSha256": "9b2d190d29101e4c83387dbd59523cebd1177c3e3dee7333d9027a699a0f81e5",
+              "sourceUrl": "https://www.passivecomponent.com/product-search/ChipR/?partnumber=WW06XR240FTL"
+            }
+          ],
+          "label": "tolerance",
+          "raw_value": "±1%",
+          "review_status": "APPROVED"
+        }
+      ]
+    },
+    "WW08XR050FTL": {
+      "manufacturer": "Walsin",
+      "specifications": [
+        {
+          "evidence": [
+            {
+              "rawValue": "Chip Resistor",
+              "retrievedAt": "2026-12-01T15:07:17.641739Z",
+              "reviewStatus": "APPROVED",
+              "reviewTargetVersion": "f43683159f9735712b2b63c609f3ae7073eb20da16cf65348ccabc50784261cd",
+              "sourceLabel": "product family",
+              "sourceSha256": "a539382df8428f3005df9b2fc2e301f6e8c02ecaa2929d3fb0bde793298e4e5c",
+              "sourceUrl": "https://www.passivecomponent.com/product-search/ChipR/?partnumber=WW08XR050FTL"
+            }
+          ],
+          "label": "product family",
+          "raw_value": "Chip Resistor",
+          "review_status": "APPROVED"
+        },
+        {
+          "evidence": [
+            {
+              "rawValue": "0.05Ω",
+              "retrievedAt": "2026-12-01T15:07:17.641739Z",
+              "reviewStatus": "APPROVED",
+              "reviewTargetVersion": "f43683159f9735712b2b63c609f3ae7073eb20da16cf65348ccabc50784261cd",
+              "sourceLabel": "resistance value",
+              "sourceSha256": "a539382df8428f3005df9b2fc2e301f6e8c02ecaa2929d3fb0bde793298e4e5c",
+              "sourceUrl": "https://www.passivecomponent.com/product-search/ChipR/?partnumber=WW08XR050FTL"
+            }
+          ],
+          "label": "resistance value",
+          "raw_value": "0.05Ω",
+          "review_status": "APPROVED"
+        },
+        {
+          "evidence": [
+            {
+              "rawValue": "±1%",
+              "retrievedAt": "2026-12-01T15:07:17.641739Z",
+              "reviewStatus": "APPROVED",
+              "reviewTargetVersion": "f43683159f9735712b2b63c609f3ae7073eb20da16cf65348ccabc50784261cd",
+              "sourceLabel": "tolerance",
+              "sourceSha256": "a539382df8428f3005df9b2fc2e301f6e8c02ecaa2929d3fb0bde793298e4e5c",
+              "sourceUrl": "https://www.passivecomponent.com/product-search/ChipR/?partnumber=WW08XR050FTL"
+            }
+          ],
+          "label": "tolerance",
+          "raw_value": "±1%",
+          "review_status": "APPROVED"
+        }
+      ]
+    },
+    "WW25MR010FTL": {
+      "manufacturer": "Walsin",
+      "specifications": [
+        {
+          "evidence": [
+            {
+              "rawValue": "Chip Resistor",
+              "retrievedAt": "2026-12-01T15:07:35.541662Z",
+              "reviewStatus": "APPROVED",
+              "reviewTargetVersion": "0bd0e1a96626f5a2f5deffe10902a9e7f75036c069c4a500dbccec043e91ad2d",
+              "sourceLabel": "product family",
+              "sourceSha256": "bf84bc86cd750577ea04f2c9cbaa83976ad55b968a1020735f4dcf0d2d691f03",
+              "sourceUrl": "https://www.passivecomponent.com/product-search/ChipR/?partnumber=WW25MR010FTL"
+            }
+          ],
+          "label": "product family",
+          "raw_value": "Chip Resistor",
+          "review_status": "APPROVED"
+        },
+        {
+          "evidence": [
+            {
+              "rawValue": "0.01Ω",
+              "retrievedAt": "2026-12-01T15:07:35.541662Z",
+              "reviewStatus": "APPROVED",
+              "reviewTargetVersion": "0bd0e1a96626f5a2f5deffe10902a9e7f75036c069c4a500dbccec043e91ad2d",
+              "sourceLabel": "resistance value",
+              "sourceSha256": "bf84bc86cd750577ea04f2c9cbaa83976ad55b968a1020735f4dcf0d2d691f03",
+              "sourceUrl": "https://www.passivecomponent.com/product-search/ChipR/?partnumber=WW25MR010FTL"
+            }
+          ],
+          "label": "resistance value",
+          "raw_value": "0.01Ω",
+          "review_status": "APPROVED"
+        },
+        {
+          "evidence": [
+            {
+              "rawValue": "±1%",
+              "retrievedAt": "2026-12-01T15:07:35.541662Z",
+              "reviewStatus": "APPROVED",
+              "reviewTargetVersion": "0bd0e1a96626f5a2f5deffe10902a9e7f75036c069c4a500dbccec043e91ad2d",
+              "sourceLabel": "tolerance",
+              "sourceSha256": "bf84bc86cd750577ea04f2c9cbaa83976ad55b968a1020735f4dcf0d2d691f03",
+              "sourceUrl": "https://www.passivecomponent.com/product-search/ChipR/?partnumber=WW25MR010FTL"
+            }
+          ],
+          "label": "tolerance",
+          "raw_value": "±1%",
+          "review_status": "APPROVED"
+        }
+      ]
+    },
+    "WW25XR150FTL": {
+      "manufacturer": "Walsin",
+      "specifications": [
+        {
+          "evidence": [
+            {
+              "rawValue": "Chip Resistor",
+              "retrievedAt": "2026-12-01T15:07:48.045096Z",
+              "reviewStatus": "APPROVED",
+              "reviewTargetVersion": "2b48741cfb171109010068e221b1525110b9cd62b10cf44970585a3f8c143b1d",
+              "sourceLabel": "product family",
+              "sourceSha256": "5fe622dd116d36636a6df01b1286edd2d83c95a1562abc7e5f3604e8533b05d1",
+              "sourceUrl": "https://www.passivecomponent.com/product-search/ChipR/?partnumber=WW25XR150FTL"
+            }
+          ],
+          "label": "product family",
+          "raw_value": "Chip Resistor",
+          "review_status": "APPROVED"
+        },
+        {
+          "evidence": [
+            {
+              "rawValue": "0.15Ω",
+              "retrievedAt": "2026-12-01T15:07:48.045096Z",
+              "reviewStatus": "APPROVED",
+              "reviewTargetVersion": "2b48741cfb171109010068e221b1525110b9cd62b10cf44970585a3f8c143b1d",
+              "sourceLabel": "resistance value",
+              "sourceSha256": "5fe622dd116d36636a6df01b1286edd2d83c95a1562abc7e5f3604e8533b05d1",
+              "sourceUrl": "https://www.passivecomponent.com/product-search/ChipR/?partnumber=WW25XR150FTL"
+            }
+          ],
+          "label": "resistance value",
+          "raw_value": "0.15Ω",
+          "review_status": "APPROVED"
+        },
+        {
+          "evidence": [
+            {
+              "rawValue": "±1%",
+              "retrievedAt": "2026-12-01T15:07:48.045096Z",
+              "reviewStatus": "APPROVED",
+              "reviewTargetVersion": "2b48741cfb171109010068e221b1525110b9cd62b10cf44970585a3f8c143b1d",
+              "sourceLabel": "tolerance",
+              "sourceSha256": "5fe622dd116d36636a6df01b1286edd2d83c95a1562abc7e5f3604e8533b05d1",
+              "sourceUrl": "https://www.passivecomponent.com/product-search/ChipR/?partnumber=WW25XR150FTL"
             }
           ],
           "label": "tolerance",
