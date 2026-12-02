@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-01T23:00:03.665467Z",
+  "updatedAt": "2026-12-02T02:28:04.913850+00:00",
   "baseDate": "20261202",
   "source": "ECOUNT",
   "totalPartNumbers": 13166,
@@ -19590,9 +19590,9 @@
       "stockLevel": "재고 없음"
     },
     "CL21C681JBANNNC": {
-      "status": "in-stock",
-      "label": "재고 있음",
-      "stockLevel": "1,000+"
+      "status": "out-of-stock",
+      "label": "재고 없음",
+      "stockLevel": "재고 없음"
     },
     "CL21F104ZBCNNNC": {
       "status": "out-of-stock",
@@ -47555,9 +47555,9 @@
       "stockLevel": "재고 없음"
     },
     "RC0805FR-074K7L": {
-      "status": "in-stock",
-      "label": "재고 있음",
-      "stockLevel": "1,000+"
+      "status": "out-of-stock",
+      "label": "재고 없음",
+      "stockLevel": "재고 없음"
     },
     "RC0805FR-074R7L": {
       "status": "out-of-stock",
