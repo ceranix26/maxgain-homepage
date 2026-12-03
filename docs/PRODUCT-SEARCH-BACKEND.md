@@ -1,6 +1,6 @@
 # MAXGAIN 제품검색 백엔드 — 상태와 문서 목차
 
-최신 기준선은 [2026-11-29 v1 운영 기준선](PRODUCT-SEARCH-V1-BASELINE-20261129.md)에 기록했다. 아래 본문은 11월 28일 조사 기록이며 이후 상태로 자동 갱신되지 않는다.
+**첫 진입점:** [현재 상태](../CURRENT_STATUS.md). 운영 기준선의 세부 근거는 [2026-11-29 v1 운영 기준선](PRODUCT-SEARCH-V1-BASELINE-20261129.md)에 있다. 아래 본문은 11월 28일 조사 기록이며 이후 상태로 자동 갱신되지 않는다.
 
 마지막 공개 읽기 확인: **2026-11-28 19:51 KST**. 대상은 GitHub `ceranix26/maxgain-homepage`의 `main` `350d44498aa78a26d402bb070e6dcd368c236957`와 `www.maxgain.co.kr` 정적 응답이다. 아래 HTTP 결과는 Codespace의 기본 `curl` GET에서 확인했다. 01:25 KST의 별도 비교에서는 같은 Codespace의 기본 Python `urllib`가 모든 경로에서 HTTP 403을 받았다. Python 결과를 이번에 다시 시험하지 않았으며, 이를 방문자 전체 장애나 조건검색 파일의 상태와 혼동하지 않는다. 이 확인에는 실제 방문자 브라우저 클릭 시험과 Hub DB·서버 로그 조회가 포함되지 않는다.
 
