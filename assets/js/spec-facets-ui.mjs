@@ -1,4 +1,4 @@
-import { applySelection, getStepOptions, joinApprovedFacets } from './spec-facets-core.mjs?v=20261203';
+import { applySelection, getStepOptions, joinApprovedFacets } from './spec-facets-core.mjs?v=20261203-archive';
 
 const status = document.getElementById('specFacetsStatus');
 const steps = document.getElementById('specFacetsSteps');

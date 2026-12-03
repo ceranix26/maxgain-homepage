@@ -49,8 +49,11 @@ function validateEvidence(values, path, datasetKind, reviewTargetVersion) {
   if (!Array.isArray(values) || !values.length) throw new Error(`${path}: evidence required`);
   values.forEach((value, index) => {
     const at = `${path}[${index}]`;
-    const fields = ['sourceLabel', 'rawValue', 'sourceUrl', 'sourceSha256',
-      'retrievedAt', 'reviewTargetVersion', 'reviewStatus'];
+    const archived = value && OWN(value, 'archiveSha256');
+    const hashKey = archived ? 'archiveSha256' : 'sourceSha256';
+    const timeKey = archived ? 'archivedAt' : 'retrievedAt';
+    const fields = ['sourceLabel', 'rawValue', 'sourceUrl', hashKey, timeKey,
+      'reviewTargetVersion', 'reviewStatus'];
     requireKeys(value, fields, fields, at);
     requireText(value.sourceLabel, `${at}.sourceLabel`);
     requireText(value.rawValue, `${at}.rawValue`);
@@ -61,8 +64,8 @@ function validateEvidence(values, path, datasetKind, reviewTargetVersion) {
         (datasetKind === 'approved-catalog' && url.hostname.endsWith('.invalid'))) {
       throw new Error(`${at}.sourceUrl: approved HTTPS URL required`);
     }
-    if (!/^[a-f0-9]{64}$/.test(value.sourceSha256)) throw new Error(`${at}.sourceSha256: SHA256 required`);
-    requireTime(value.retrievedAt, `${at}.retrievedAt`);
+    if (!/^[a-f0-9]{64}$/.test(value[hashKey])) throw new Error(`${at}.${hashKey}: SHA256 required`);
+    requireTime(value[timeKey], `${at}.${timeKey}`);
     requireText(value.reviewTargetVersion, `${at}.reviewTargetVersion`);
     if (value.reviewTargetVersion !== reviewTargetVersion) throw new Error(`${at}.reviewTargetVersion: mismatched record version`);
     if (!REVIEW_STATES.has(value.reviewStatus)) throw new Error(`${at}.reviewStatus: unsupported`);

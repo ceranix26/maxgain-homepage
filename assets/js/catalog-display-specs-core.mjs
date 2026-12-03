@@ -11,16 +11,19 @@ function exactKeys(value, required, path) {
 }
 
 function approvedEvidence(value, path) {
-  const keys = ['sourceLabel', 'rawValue', 'sourceUrl', 'sourceSha256',
-    'retrievedAt', 'reviewTargetVersion', 'reviewStatus'];
+  const archived = object(value) && own(value, 'archiveSha256');
+  const hashKey = archived ? 'archiveSha256' : 'sourceSha256';
+  const timeKey = archived ? 'archivedAt' : 'retrievedAt';
+  const keys = ['sourceLabel', 'rawValue', 'sourceUrl', hashKey, timeKey,
+    'reviewTargetVersion', 'reviewStatus'];
   exactKeys(value, keys, path);
   for (const key of ['sourceLabel', 'rawValue']) {
     if (!text(value[key])) throw new Error(`${path}.${key}: text required`);
   }
   if (!/^[a-f0-9]{64}$/.test(value.reviewTargetVersion)) throw new Error(`${path}: invalid review target`);
   if (value.reviewStatus !== 'APPROVED') throw new Error(`${path}: unapproved evidence`);
-  if (!/^[a-f0-9]{64}$/.test(value.sourceSha256)) throw new Error(`${path}: invalid SHA256`);
-  if (!/^\d{4}-\d\d-\d\dT/.test(value.retrievedAt) || !Number.isFinite(Date.parse(value.retrievedAt))) {
+  if (!/^[a-f0-9]{64}$/.test(value[hashKey])) throw new Error(`${path}: invalid SHA256`);
+  if (!/^\d{4}-\d\d-\d\dT/.test(value[timeKey]) || !Number.isFinite(Date.parse(value[timeKey]))) {
     throw new Error(`${path}: invalid retrieval time`);
   }
   let url;

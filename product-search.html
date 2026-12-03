@@ -123,7 +123,7 @@
   <script>
     (() => {
       const $ = id => document.getElementById(id), keywordInput = $('keyword'), summary = $('searchSummary'), results = $('results'), featuredTrack = $('featuredTrack'), featuredViewport = $('featuredViewport');
-      let inventoryItems = [], featuredItems = [], productSpecs = {}, productAliasMap = {}, productAliasData = { aliases: {} }, productCandidates = {}, manufacturerMap = {}, productItemGroups = {}, productByPartNumberKey = new Map(), inventorySource = {}, loaded = false, featuredAutoTimer = null, featuredAutoPaused = false, selectedPartNumber = '', exclusionDiagnosticLogged = false, currentMatches = [], currentMatchExact = false, currentMatchMode = 'part-number', approvedFacetByInventoryPart = new Map(), displaySpecsByInventoryPart = new Map();
+      let inventoryItems = [], featuredItems = [], productSpecs = {}, productAliasMap = {}, productAliasData = { aliases: {} }, productCandidates = {}, manufacturerMap = {}, productItemGroups = {}, productByPartNumberKey = new Map(), inventorySource = {}, loaded = false, featuredAutoTimer = null, featuredAutoPaused = false, selectedPartNumber = '', exclusionDiagnosticLogged = false, currentMatches = [], currentMatchExact = false, currentMatchMode = 'part-number', approvedFacetByInventoryPart = new Map(), approvedCanonicalByPart = new Map(), displaySpecsByInventoryPart = new Map();
       const nonProductPatterns = ['택배', '배송', '운임', '수수료', '포장비', '작업비', '가공비', '금형비','샘플', 'SHIPPING', 'FREIGHT', 'DELIVERY', 'HANDLING', 'TOOLING', 'SAMPLE', 'FILTER TAPE', 'ADAPTER', 'TOOL', 'CHIP외'];
       const productDetailContent = $('productDetailContent');
       const esc = v => String(v ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -162,7 +162,7 @@
         const declaredPrimary = typeof details?.partNumbers?.primary === 'string'
           ? details.partNumbers.primary.trim()
           : '';
-        return productAliasMap[partNumberKey(partNumber)] || declaredPrimary || partNumber;
+        return approvedCanonicalByPart.get(partNumber) || productAliasMap[partNumberKey(partNumber)] || declaredPrimary || partNumber;
       }
       function getPartNumberDetails(partNumber) {
         if (productSpecs[partNumber]) return productSpecs[partNumber];
@@ -216,9 +216,9 @@
           const details = productSpecs[product.partNumber] ||
             product.inventoryPartNumbers.map(part => productSpecs[part]).find(Boolean);
           const partNumbers = details?.partNumbers;
-          const declaredPrimary = typeof partNumbers?.primary === 'string' && partNumbers.primary.trim()
-            ? partNumbers.primary.trim()
-            : product.partNumber;
+          const declaredPrimary = approvedCanonicalByPart.get(product.inventoryPartNumbers[0]) ||
+            (typeof partNumbers?.primary === 'string' && partNumbers.primary.trim()
+              ? partNumbers.primary.trim() : product.partNumber);
           product.partNumber = declaredPrimary;
           product.partNumbers.push(declaredPrimary);
           product.partNumbers.push(...(Array.isArray(partNumbers?.legacy) ? partNumbers.legacy : []));
@@ -284,8 +284,9 @@
       }
       function displaySpecsForItem(item) {
         const matches = new Set(item.inventoryPartNumbers.map(part => displaySpecsByInventoryPart.get(part)).filter(Boolean));
-        if (matches.size > 1) return null;
-        const display = [...matches][0], facet = approvedFacetForItem(item);
+        const facet = approvedFacetForItem(item);
+        if (matches.size > 1 && (!facet || [...matches].some(entry => entry.manufacturer !== facet.row.manufacturer))) return null;
+        const display = displaySpecsByInventoryPart.get(item.partNumber) || [...matches][0];
         if (facet && display && facet.row.manufacturer !== display.manufacturer) return null;
         const supplemental = !facet?.synthetic && Array.isArray(facet?.source.supplemental_specs)
           ? facet.source.supplemental_specs : [];
@@ -363,8 +364,12 @@
           }
         }
         approvedFacetByInventoryPart = next;
+        if (!synthetic) {
+          approvedCanonicalByPart = new Map([...next].map(([part, match]) => [part, match.row.canonicalPartNumber]));
+          refreshInventoryProducts();
+        }
         const visible = new Set(inventoryItems.map(approvedFacetForItem).filter(Boolean));
-        if (loaded && keywordInput.value.trim()) renderSearch(true);
+        if (synthetic && loaded && keywordInput.value.trim()) renderSearch(true);
         return rows.filter(row => visible.has(byRow.get(row)));
       }
       function renderProductDetail(item) {
@@ -629,7 +634,11 @@
           summary.textContent = msg(`${inventoryItems.length.toLocaleString()}개 Part Number를 검색할 수 있습니다.`, `Search across ${inventoryItems.length.toLocaleString()} part numbers.`);
           return;
         }
-        const exact = inventoryItems.filter(item => item.searchTerms.includes(keyword));
+        const exact = inventoryItems.filter(item => {
+          if (item.searchTerms.includes(keyword)) return true;
+          const facet = approvedFacetForItem(item);
+          return facet && !facet.synthetic && normalize(facet.row.canonicalPartNumber) === keyword;
+        });
         const partMatches = exact.length ? [] : inventoryItems.filter(item => item.searchTerms.some(term =>
           term.includes(keyword) && !(term.endsWith('-AEC') && normalize(term.slice(0, -4)) === keyword)
         ));
@@ -697,8 +706,8 @@
       $('searchBtn').addEventListener('click', renderSearch); keywordInput.addEventListener('keydown', e => { if (e.key === 'Enter') renderSearch(); }); $('featuredPrev').addEventListener('click', () => scrollFeatured(-1)); $('featuredNext').addEventListener('click', () => scrollFeatured(1)); featuredViewport.addEventListener('mouseenter', () => { featuredAutoPaused = true; }); featuredViewport.addEventListener('mouseleave', () => { featuredAutoPaused = false; }); featuredViewport.addEventListener('touchstart', () => { featuredAutoPaused = true; }, { passive: true }); featuredViewport.addEventListener('touchend', () => { featuredAutoPaused = false; }, { passive: true }); featuredViewport.addEventListener('focusin', () => { featuredAutoPaused = true; }); featuredViewport.addEventListener('focusout', () => { featuredAutoPaused = false; }); document.addEventListener('visibilitychange', () => { featuredAutoPaused = document.hidden; }); syncSearchAriaLabels(); document.querySelectorAll('[data-lang]').forEach(button => button.addEventListener('click', () => setTimeout(() => { renderFeatured(); renderSearch(true); syncSearchAriaLabels(); }, 0))); initialize();
     })();
   </script>
-  <script type="module" src="assets/js/spec-facets-ui.mjs?v=20261203"></script>
-  <script type="module" src="assets/js/catalog-display-specs-ui.mjs"></script>
+  <script type="module" src="assets/js/spec-facets-ui.mjs?v=20261203-archive"></script>
+  <script type="module" src="assets/js/catalog-display-specs-ui.mjs?v=20261203-archive"></script>
 </body>
 
 </html>

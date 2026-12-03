@@ -1,4 +1,4 @@
-import { joinDisplaySpecs } from './catalog-display-specs-core.mjs';
+import { joinDisplaySpecs } from './catalog-display-specs-core.mjs?v=20261203-archive';
 
 async function initialize() {
   const ready = window.__maxgainFacetSearchReady;
