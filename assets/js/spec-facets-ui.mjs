@@ -17,7 +17,13 @@ let state = 'loading';
 const english = () => document.documentElement.lang === 'en';
 const message = (ko, en) => english() ? en : ko;
 
-function render() {
+function render(changed = null) {
+  const previous = new Map([...steps.querySelectorAll('[data-facet]')].map(list => [list.dataset.facet, list.scrollTop]));
+  const active = document.activeElement;
+  const activeList = active?.closest('[data-facet]');
+  const activeValue = active?.closest('button')?.value;
+  const resetFrom = changed ? order.indexOf(changed) + 1 : order.length;
+  let focusTarget;
   steps.replaceChildren();
   if (state === 'loading') {
     status.textContent = message('규격 정보를 확인하는 중입니다.', 'Checking specification data.');
@@ -48,16 +54,28 @@ function render() {
         : labels[key][english() ? 1 : 0];
     const choices = document.createElement('div');
     choices.className = 'spec-facets-choices';
+    choices.dataset.facet = key;
+    choices.setAttribute('role', 'group');
+    choices.setAttribute('aria-label', legend.textContent);
+    choices.tabIndex = 0;
+    if (active === activeList && activeList?.dataset.facet === key) focusTarget = choices;
     for (const option of options[key]) {
       const button = document.createElement('button');
       button.type = 'button';
-      button.textContent = `${option.label} (${option.count})`;
+      button.value = option.value;
+      const label = document.createElement('span');
+      label.textContent = option.label;
+      const count = document.createElement('span');
+      count.className = 'spec-facets-choice-count';
+      count.textContent = `(${option.count})`;
+      button.append(label, count);
+      if (activeList?.dataset.facet === key && activeValue === option.value) focusTarget = button;
       button.setAttribute('aria-pressed', String(selection[key] === option.value));
       button.addEventListener('click', () => {
         const next = selection[key] === option.value ? '' : option.value;
         for (const later of order.slice(order.indexOf(key))) delete selection[later];
         if (next) selection[key] = next;
-        render();
+        render(key);
         if (selection.family) window.__maxgainFacetSearchReady.showFacetResults(applySelection(rows, selection));
         else window.__maxgainFacetSearchReady.showNormalSearch();
       });
@@ -65,7 +83,9 @@ function render() {
     }
     fieldset.append(legend, choices);
     steps.append(fieldset);
+    if (order.indexOf(key) < resetFrom) choices.scrollTop = previous.get(key) ?? 0;
   }
+  focusTarget?.focus({ preventScroll: true });
 }
 
 async function initialize() {
@@ -100,5 +120,5 @@ async function initialize() {
 }
 
 document.addEventListener('maxgain-facet-search-ready', initialize);
-new MutationObserver(render).observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });
+new MutationObserver(() => render()).observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });
 initialize();

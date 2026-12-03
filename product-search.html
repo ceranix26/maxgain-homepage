@@ -7,7 +7,7 @@
   <title>Product Search | MAXGAIN SYSTEMS</title>
   <link rel="stylesheet" href="assets/css/style.css">
   <link rel="stylesheet" href="assets/css/product-search.css">
-  <link rel="stylesheet" href="assets/css/spec-facets.css">
+  <link rel="stylesheet" href="assets/css/spec-facets.css?v=20261203-lists">
   <link rel="stylesheet" href="assets/css/catalog-display-specs.css">
 </head>
 
@@ -706,7 +706,7 @@
       $('searchBtn').addEventListener('click', renderSearch); keywordInput.addEventListener('keydown', e => { if (e.key === 'Enter') renderSearch(); }); $('featuredPrev').addEventListener('click', () => scrollFeatured(-1)); $('featuredNext').addEventListener('click', () => scrollFeatured(1)); featuredViewport.addEventListener('mouseenter', () => { featuredAutoPaused = true; }); featuredViewport.addEventListener('mouseleave', () => { featuredAutoPaused = false; }); featuredViewport.addEventListener('touchstart', () => { featuredAutoPaused = true; }, { passive: true }); featuredViewport.addEventListener('touchend', () => { featuredAutoPaused = false; }, { passive: true }); featuredViewport.addEventListener('focusin', () => { featuredAutoPaused = true; }); featuredViewport.addEventListener('focusout', () => { featuredAutoPaused = false; }); document.addEventListener('visibilitychange', () => { featuredAutoPaused = document.hidden; }); syncSearchAriaLabels(); document.querySelectorAll('[data-lang]').forEach(button => button.addEventListener('click', () => setTimeout(() => { renderFeatured(); renderSearch(true); syncSearchAriaLabels(); }, 0))); initialize();
     })();
   </script>
-  <script type="module" src="assets/js/spec-facets-ui.mjs?v=20261203-archive"></script>
+  <script type="module" src="assets/js/spec-facets-ui.mjs?v=20261203-lists"></script>
   <script type="module" src="assets/js/catalog-display-specs-ui.mjs?v=20261203-archive"></script>
 </body>
 
