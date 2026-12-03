@@ -1,4 +1,4 @@
-import { applySelection, getStepOptions, joinApprovedFacets } from './spec-facets-core.mjs?v=20261203-archive';
+import { applySelection, getStepOptions, joinApprovedFacets } from './spec-facets-core.mjs?v=20261203-size';
 
 const status = document.getElementById('specFacetsStatus');
 const steps = document.getElementById('specFacetsSteps');
@@ -16,6 +16,14 @@ let state = 'loading';
 
 const english = () => document.documentElement.lang === 'en';
 const message = (ko, en) => english() ? en : ko;
+
+function sizeHeading(options) {
+  const formats = new Set(options.map(option => option.value.split(':', 1)[0]));
+  const units = ['EIA-inch', 'metric', 'manufacturer-case'].filter(format => formats.has(format)).map(format => format === 'metric' ? 'mm' : format === 'EIA-inch'
+    ? 'EIA-inch' : message('제조사 표기', 'Manufacturer code'));
+  const label = message(...labels.size);
+  return formats.size === 1 && formats.has('manufacturer-case') ? label : `${label} (${units.join(' / ')})`;
+}
 
 function render(changed = null) {
   const previous = new Map([...steps.querySelectorAll('[data-facet]')].map(list => [list.dataset.facet, list.scrollTop]));
@@ -51,7 +59,7 @@ function render(changed = null) {
     legend.textContent = key === 'value' && selection.family === 'MLCC'
       ? message('정전용량', 'Capacitance')
       : key === 'value' && selection.family === 'Chip Resistor' ? message('저항값', 'Resistance')
-        : labels[key][english() ? 1 : 0];
+        : key === 'size' ? sizeHeading(options.size) : labels[key][english() ? 1 : 0];
     const choices = document.createElement('div');
     choices.className = 'spec-facets-choices';
     choices.dataset.facet = key;

@@ -252,8 +252,7 @@ export function joinApprovedFacets(inventory, index, { expectedKind } = {}) {
       manufacturer: item.manufacturer,
       family: f.family.normalized,
       size: f.size ? `${f.size.system}:${f.size.normalized}` : undefined,
-      sizeLabel: f.size?.system === 'manufacturer-case' ? f.size.normalized
-        : f.size ? `${f.size.normalized} (${f.size.system})` : undefined,
+      sizeLabel: f.size?.normalized,
       value: quantity ? valueKey(quantity) : undefined,
       valueLabel: quantity ? formatQuantity(quantity) : undefined,
       tolerance: f.tolerance ? toleranceKey(f.tolerance) : undefined,
