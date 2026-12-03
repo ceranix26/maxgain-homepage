@@ -1,7 +1,6 @@
-// Proposed v1 consumer. This module never calls Hub or ECOUNT.
+// Approved public catalog consumer.
 const REVIEW_STATES = new Set(['APPROVED', 'UNREVIEWED', 'REJECTED']);
-const FAMILIES = new Set(['MLCC', 'Chip Resistor']);
-const SIZE_SYSTEMS = new Set(['EIA-inch', 'metric']);
+const SIZE_SYSTEMS = new Set(['EIA-inch', 'metric', 'manufacturer-case']);
 const OWN = (value, key) => Object.hasOwn(value, key);
 
 function requireObject(value, path) {
@@ -83,7 +82,8 @@ function validateField(value, path, datasetKind, reviewTargetVersion, type, cont
   const required = type === 'size' ? ['raw', 'normalized', 'system', 'evidence']
     : type === 'quantity' ? ['raw', 'normalizedValue', 'unit', 'evidence']
       : type === 'tolerance' ? ['raw', 'plusPercent', 'minusPercent', 'evidence']
-        : ['raw', 'normalized', 'evidence'];
+        : type === 'frequency' ? ['raw', 'minMHz', 'maxMHz', 'evidence']
+          : ['raw', 'normalized', 'evidence'];
   requireKeys(value, required, type === 'size' ? [...required, 'normalization_reference'] : required, path);
   requireText(value.raw, `${path}.raw`);
   if (type === 'quantity') {
@@ -92,9 +92,15 @@ function validateField(value, path, datasetKind, reviewTargetVersion, type, cont
   } else if (type === 'tolerance') {
     requireDecimal(value.plusPercent, `${path}.plusPercent`);
     requireDecimal(value.minusPercent, `${path}.minusPercent`);
+  } else if (type === 'frequency') {
+    requireDecimal(value.minMHz, `${path}.minMHz`);
+    requireDecimal(value.maxMHz, `${path}.maxMHz`, true);
+    if (!Number.isFinite(Number(value.maxMHz)) || Number(value.minMHz) > Number(value.maxMHz)) {
+      throw new Error(`${path}: invalid frequency range`);
+    }
   } else {
     requireText(value.normalized, `${path}.normalized`);
-    if (type === 'family' && !FAMILIES.has(value.normalized)) throw new Error(`${path}.normalized: unsupported family`);
+    if (type === 'family' && value.normalized.length > 80) throw new Error(`${path}.normalized: oversized family`);
     if (type === 'size' && !SIZE_SYSTEMS.has(value.system)) throw new Error(`${path}.system: required`);
   }
   validateEvidence(value.evidence, `${path}.evidence`, datasetKind, reviewTargetVersion);
@@ -105,7 +111,7 @@ function validateField(value, path, datasetKind, reviewTargetVersion, type, cont
     if (keys.some(key => reference[key] !== WR12_SIZE_REFERENCE[key]) ||
         context?.manufacturer !== 'Walsin' || !context.partNumber.startsWith('WR12X') ||
         value.raw !== '1206(3216)' || value.normalized !== '1206' || value.system !== 'EIA-inch' ||
-        value.evidence.some(proof => proof.sourceLabel !== 'size' || proof.rawValue !== '1206(3216)')) {
+        value.evidence.some(proof => proof.sourceLabel.toLowerCase() !== 'size' || proof.rawValue !== '1206(3216)')) {
       throw new Error(`${path}.normalization_reference: unsupported or mismatched policy`);
     }
   }
@@ -166,16 +172,16 @@ export function validateFacetIndex(index, { expectedKind } = {}) {
     const f = item.facets;
     requireObject(f, `${path}.facets`);
     validateField(f.family, `${path}.facets.family`, index.datasetKind, item.reviewTargetVersion, 'family');
-    const quantityKey = f.family.normalized === 'MLCC' ? 'capacitance' : 'resistance';
-    requireKeys(f, ['family', 'size', quantityKey, 'tolerance'],
-      ['family', 'size', quantityKey, 'tolerance'], `${path}.facets`);
-    validateField(f.size, `${path}.facets.size`, index.datasetKind, item.reviewTargetVersion, 'size',
-      { partNumber, manufacturer: item.manufacturer });
-    validateField(f[quantityKey], `${path}.facets.${quantityKey}`, index.datasetKind, item.reviewTargetVersion, 'quantity');
-    validateField(f.tolerance, `${path}.facets.tolerance`, index.datasetKind, item.reviewTargetVersion, 'tolerance');
-    if (f[quantityKey].unit !== (quantityKey === 'capacitance' ? 'F' : 'ohm')) {
-      throw new Error(`${path}.facets.${quantityKey}.unit: wrong family unit`);
+    const types = {size: 'size', capacitance: 'quantity', resistance: 'quantity',
+      tolerance: 'tolerance', frequency: 'frequency'};
+    requireKeys(f, ['family'], ['family', ...Object.keys(types)], `${path}.facets`);
+    for (const [key, type] of Object.entries(types)) {
+      if (!OWN(f, key)) continue;
+      validateField(f[key], `${path}.facets.${key}`, index.datasetKind, item.reviewTargetVersion,
+        type, { partNumber, manufacturer: item.manufacturer });
     }
+    if ((f.capacitance && (f.capacitance.unit !== 'F' || f.resistance)) ||
+        (f.resistance && f.resistance.unit !== 'ohm')) throw new Error(`${path}.facets: incompatible quantity`);
     if (index.datasetKind === 'approved-catalog' && (!isSelectable(item) || item.aliases.some(alias => !isApprovedAlias(alias)))) {
       throw new Error(`${path}: unapproved data cannot be published`);
     }
@@ -211,12 +217,11 @@ export function validateInventory(inventory) {
 export const partKey = value => typeof value === 'string' ? value : null;
 const valueKey = field => `${canonicalDecimal(field.normalizedValue)}:${field.unit}`;
 const toleranceKey = field => `${canonicalDecimal(field.plusPercent)}:${canonicalDecimal(field.minusPercent)}`;
+const frequencyKey = field => `${canonicalDecimal(field.minMHz)}:${canonicalDecimal(field.maxMHz)}`;
 
 function isSelectable(item) {
-  const f = item.facets;
-  const quantity = f.family.normalized === 'MLCC' ? f.capacitance : f.resistance;
   return item.parseStatus === 'PARSED_EXACT' && item.reviewStatus === 'APPROVED' &&
-    [f.family, f.size, quantity, f.tolerance].every(field =>
+    Object.values(item.facets).every(field =>
       field.evidence.every(evidence => evidence.reviewStatus === 'APPROVED'));
 }
 
@@ -237,18 +242,21 @@ export function joinApprovedFacets(inventory, index, { expectedKind } = {}) {
       .map(key => stock.get(key)).filter(Boolean);
     if (!matched.length) { counts.noActiveInventoryMatch += 1; continue; }
     const f = item.facets;
-    const quantity = f.family.normalized === 'MLCC' ? f.capacitance : f.resistance;
+    const quantity = f.capacitance || f.resistance;
     rows.push({
       canonicalPartNumber,
       inventoryPartNumbers: matched.map(entry => entry.part),
       manufacturer: item.manufacturer,
       family: f.family.normalized,
-      size: `${f.size.system}:${f.size.normalized}`,
-      sizeLabel: `${f.size.normalized} (${f.size.system})`,
-      value: valueKey(quantity),
-      valueLabel: formatQuantity(quantity),
-      tolerance: toleranceKey(f.tolerance),
-      toleranceLabel: formatTolerance(f.tolerance),
+      size: f.size ? `${f.size.system}:${f.size.normalized}` : undefined,
+      sizeLabel: f.size?.system === 'manufacturer-case' ? f.size.normalized
+        : f.size ? `${f.size.normalized} (${f.size.system})` : undefined,
+      value: quantity ? valueKey(quantity) : undefined,
+      valueLabel: quantity ? formatQuantity(quantity) : undefined,
+      tolerance: f.tolerance ? toleranceKey(f.tolerance) : undefined,
+      toleranceLabel: f.tolerance ? formatTolerance(f.tolerance) : undefined,
+      frequency: f.frequency ? frequencyKey(f.frequency) : undefined,
+      frequencyLabel: f.frequency ? `${decimalText(f.frequency.minMHz)}–${decimalText(f.frequency.maxMHz)} MHz` : undefined,
       status: matched.some(entry => entry.value.status === 'in-stock') ? 'in-stock' : 'out-of-stock'
     });
   }
@@ -286,13 +294,15 @@ export function applySelection(rows, selection = {}) {
   return rows.filter(row => (!selection.family || row.family === selection.family) &&
     (!selection.size || row.size === selection.size) &&
     (!selection.value || row.value === selection.value) &&
-    (!selection.tolerance || row.tolerance === selection.tolerance));
+    (!selection.tolerance || row.tolerance === selection.tolerance) &&
+    (!selection.frequency || row.frequency === selection.frequency));
 }
 
 function optionCounts(rows, key, labelKey = key) {
   const options = new Map();
   for (const row of rows) {
     const value = row[key];
+    if (!value) continue;
     const entry = options.get(value) || { value, label: row[labelKey], count: 0 };
     entry.count += 1;
     options.set(value, entry);
@@ -307,7 +317,8 @@ export function getStepOptions(rows, selection = {}) {
   return {
     family: optionCounts(rows, 'family'),
     size: selection.family ? optionCounts(byFamily, 'size', 'sizeLabel') : [],
-    value: selection.size ? optionCounts(bySize, 'value', 'valueLabel') : [],
-    tolerance: selection.value ? optionCounts(byValue, 'tolerance', 'toleranceLabel') : []
+    value: selection.family ? optionCounts(bySize, 'value', 'valueLabel') : [],
+    tolerance: selection.family ? optionCounts(byValue, 'tolerance', 'toleranceLabel') : [],
+    frequency: selection.family ? optionCounts(bySize, 'frequency', 'frequencyLabel') : []
   };
 }

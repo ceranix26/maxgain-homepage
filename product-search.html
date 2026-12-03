@@ -292,6 +292,7 @@
         if (!display && !supplemental.length) return null;
         const values = new Map();
         for (const spec of [...(display?.specifications || []), ...supplemental]) {
+          if (/^(?:none|n\/a|not specified|-)$/i.test(spec.raw_value.trim())) continue;
           const key = JSON.stringify([spec.label, spec.raw_value]);
           if (!values.has(key)) values.set(key, spec);
         }
@@ -316,7 +317,7 @@
         return key;
       }
       function formatSpecRows(rows) {
-        const order = ['size', 'resistance', 'capacitance', 'tolerance', 'tcr', 'dielectric temp coefficient', 'power', 'voltage',
+        const order = ['size', 'resistance', 'capacitance', 'tolerance', 'frequency range', 'tcr', 'dielectric temp coefficient', 'power', 'voltage',
           'operating-temperature', 'family', 'series', 'termination', 'packaging'];
         const secondary = /^(schedule b|itar|eccn|harmonization|country of origin|rohs compliance|reach|aec q200 qualified|part weight mg|packaged weight lb|product release date|lead time typical weeks|ncnr|marking|standard item|packaging qty|storage temp range|specification number)/;
         const capUnit = rows.find(([label]) => specKey(label) === 'cap unit of meas')?.[1];
@@ -438,14 +439,15 @@
         const specRows = rows => specRowsHtml(formatSpecRows(rows).primary);
         const approvedFacetHtml = approved && !display ? (() => {
           const facets = approved.source.facets;
-          const quantity = approved.row.family === 'MLCC' ? facets.capacitance : facets.resistance;
+          const quantity = facets.capacitance || facets.resistance;
           const values = [
-            [msg('제품군', 'Product family'), `${approved.row.family} · ${facets.family.raw}`],
-            [msg('크기', 'Size'), `${approved.row.sizeLabel} · ${facets.size.raw}`],
-            [msg('정전용량 / 저항값', 'Capacitance / resistance'), `${approved.row.valueLabel} · ${quantity.raw}`],
-            [msg('허용오차', 'Tolerance'), `${approved.row.toleranceLabel} · ${facets.tolerance.raw}`]
-          ];
-          if (facets.size.normalization_reference?.authority === 'USER_CONFIRMED_MAPPING') {
+            [msg('제품군', 'Product family'), approved.row.family],
+            facets.size && [msg('크기', 'Size'), approved.row.sizeLabel],
+            quantity && [facets.capacitance ? msg('정전용량', 'Capacitance') : msg('저항값', 'Resistance'), approved.row.valueLabel],
+            facets.tolerance && [msg('허용오차', 'Tolerance'), approved.row.toleranceLabel],
+            facets.frequency && [msg('주파수 범위', 'Frequency range'), approved.row.frequencyLabel]
+          ].filter(Boolean);
+          if (facets.size?.normalization_reference?.authority === 'USER_CONFIRMED_MAPPING') {
             values.push([msg('크기 매핑', 'Size mapping'),
               msg('사용자 확인: 1206(EIA-inch) / 3216(metric). 참고 PDF 원본 해시 미확인.',
                 'User-confirmed: 1206 (EIA-inch) / 3216 (metric). Reference PDF hash not captured.')]);
@@ -562,7 +564,8 @@
           .flatMap(part => productItemGroups[partNumberKey(part)] || []))];
         const summaryKeys = ['Case Size', 'Capacitance', 'Resistance', 'Rated Voltage', 'Series'];
         const specSummary = approved
-          ? [approved.row.sizeLabel, approved.row.valueLabel, approved.row.toleranceLabel].join(' · ')
+          ? [approved.row.sizeLabel, approved.row.valueLabel, approved.row.toleranceLabel,
+            approved.row.frequencyLabel].filter(Boolean).join(' · ')
           : summaryKeys.map(key => specs[key]).filter(value => typeof value === 'string' && value.trim()).slice(0, 3).join(' · ');
         return { manufacturer, category, specSummary, itemGroupCodes };
       }
@@ -605,7 +608,7 @@
       function showFacetResults(rows) {
         keywordInput.value = '';
         const exactInventoryKeys = new Set(rows.flatMap(row => row.inventoryPartNumbers));
-        currentMatches = inventoryItems.filter(item => item.inventoryPartNumbers.some(part => exactInventoryKeys.has(part))).slice(0, 50);
+        currentMatches = inventoryItems.filter(item => item.inventoryPartNumbers.some(part => exactInventoryKeys.has(part)));
         currentMatchMode = 'facet'; currentMatchExact = false; selectedPartNumber = '';
         if (!currentMatches.length) {
           results.innerHTML = ''; renderProductDetail(null);
@@ -694,7 +697,7 @@
       $('searchBtn').addEventListener('click', renderSearch); keywordInput.addEventListener('keydown', e => { if (e.key === 'Enter') renderSearch(); }); $('featuredPrev').addEventListener('click', () => scrollFeatured(-1)); $('featuredNext').addEventListener('click', () => scrollFeatured(1)); featuredViewport.addEventListener('mouseenter', () => { featuredAutoPaused = true; }); featuredViewport.addEventListener('mouseleave', () => { featuredAutoPaused = false; }); featuredViewport.addEventListener('touchstart', () => { featuredAutoPaused = true; }, { passive: true }); featuredViewport.addEventListener('touchend', () => { featuredAutoPaused = false; }, { passive: true }); featuredViewport.addEventListener('focusin', () => { featuredAutoPaused = true; }); featuredViewport.addEventListener('focusout', () => { featuredAutoPaused = false; }); document.addEventListener('visibilitychange', () => { featuredAutoPaused = document.hidden; }); syncSearchAriaLabels(); document.querySelectorAll('[data-lang]').forEach(button => button.addEventListener('click', () => setTimeout(() => { renderFeatured(); renderSearch(true); syncSearchAriaLabels(); }, 0))); initialize();
     })();
   </script>
-  <script type="module" src="assets/js/spec-facets-ui.mjs"></script>
+  <script type="module" src="assets/js/spec-facets-ui.mjs?v=20261203"></script>
   <script type="module" src="assets/js/catalog-display-specs-ui.mjs"></script>
 </body>
 

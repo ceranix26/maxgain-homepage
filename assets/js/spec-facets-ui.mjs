@@ -1,13 +1,14 @@
-import { applySelection, getStepOptions, joinApprovedFacets } from './spec-facets-core.mjs';
+import { applySelection, getStepOptions, joinApprovedFacets } from './spec-facets-core.mjs?v=20261203';
 
 const status = document.getElementById('specFacetsStatus');
 const steps = document.getElementById('specFacetsSteps');
-const order = ['family', 'size', 'value', 'tolerance'];
+const order = ['family', 'size', 'value', 'tolerance', 'frequency'];
 const labels = {
   family: ['제품군', 'Product family'],
   size: ['크기', 'Size'],
   value: ['정전용량 / 저항값', 'Capacitance / resistance'],
-  tolerance: ['허용오차', 'Tolerance']
+  tolerance: ['허용오차', 'Tolerance'],
+  frequency: ['주파수 범위', 'Frequency range']
 };
 const selection = {};
 let rows = [];
@@ -41,7 +42,10 @@ function render() {
     const fieldset = document.createElement('fieldset');
     fieldset.className = 'spec-facets-step';
     const legend = document.createElement('legend');
-    legend.textContent = labels[key][english() ? 1 : 0];
+    legend.textContent = key === 'value' && selection.family === 'MLCC'
+      ? message('정전용량', 'Capacitance')
+      : key === 'value' && selection.family === 'Chip Resistor' ? message('저항값', 'Resistance')
+        : labels[key][english() ? 1 : 0];
     const choices = document.createElement('div');
     choices.className = 'spec-facets-choices';
     for (const option of options[key]) {
