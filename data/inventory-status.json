@@ -1,6 +1,6 @@
 {
-  "updatedAt": "2026-12-03T23:00:02.125834+00:00",
-  "baseDate": "20261204",
+  "updatedAt": "2026-12-04T23:00:02.096167+00:00",
+  "baseDate": "20261205",
   "source": "ECOUNT",
   "totalPartNumbers": 13166,
   "items": {
@@ -28080,9 +28080,9 @@
       "stockLevel": "재고 없음"
     },
     "EMA10040S-100M": {
-      "status": "out-of-stock",
-      "label": "재고 없음",
-      "stockLevel": "재고 없음"
+      "status": "in-stock",
+      "label": "재고 있음",
+      "stockLevel": "1,000+"
     },
     "EMA10040S-150": {
       "status": "in-stock",
@@ -28120,9 +28120,9 @@
       "stockLevel": "재고 없음"
     },
     "EMA4020S-1R0M": {
-      "status": "out-of-stock",
-      "label": "재고 없음",
-      "stockLevel": "재고 없음"
+      "status": "in-stock",
+      "label": "재고 있음",
+      "stockLevel": "소량"
     },
     "EMA4020S-220M": {
       "status": "in-stock",
@@ -28172,7 +28172,7 @@
     "EMA6540S-100M": {
       "status": "in-stock",
       "label": "재고 있음",
-      "stockLevel": "소량"
+      "stockLevel": "1,000+"
     },
     "EMA6540S-4R7M": {
       "status": "out-of-stock",
@@ -46352,7 +46352,7 @@
     "QSCP251Q0R7B1GV001T": {
       "status": "in-stock",
       "label": "재고 있음",
-      "stockLevel": "100+"
+      "stockLevel": "1,000+"
     },
     "QSCP251Q0R7B1GV003T": {
       "status": "in-stock",
@@ -61065,9 +61065,9 @@
       "stockLevel": "재고 없음"
     },
     "WR06X4022FTL": {
-      "status": "out-of-stock",
-      "label": "재고 없음",
-      "stockLevel": "재고 없음"
+      "status": "in-stock",
+      "label": "재고 있음",
+      "stockLevel": "1,000+"
     },
     "WR06X4023FTL": {
       "status": "out-of-stock",
@@ -61165,9 +61165,9 @@
       "stockLevel": "재고 없음"
     },
     "WR06X472JTL": {
-      "status": "out-of-stock",
-      "label": "재고 없음",
-      "stockLevel": "재고 없음"
+      "status": "in-stock",
+      "label": "재고 있음",
+      "stockLevel": "1,000+"
     },
     "WR06X473JTL": {
       "status": "out-of-stock",
@@ -61290,9 +61290,9 @@
       "stockLevel": "재고 없음"
     },
     "WR06X5232FTL": {
-      "status": "out-of-stock",
-      "label": "재고 없음",
-      "stockLevel": "재고 없음"
+      "status": "in-stock",
+      "label": "재고 있음",
+      "stockLevel": "1,000+"
     },
     "WR06X5233FTL": {
       "status": "out-of-stock",
@@ -61745,9 +61745,9 @@
       "stockLevel": "재고 없음"
     },
     "WR08X101JTL": {
-      "status": "out-of-stock",
-      "label": "재고 없음",
-      "stockLevel": "재고 없음"
+      "status": "in-stock",
+      "label": "재고 있음",
+      "stockLevel": "1,000+"
     },
     "WR08X102JTL": {
       "status": "in-stock",
@@ -64522,7 +64522,7 @@
     "YCDM5040CT-1R0N": {
       "status": "in-stock",
       "label": "재고 있음",
-      "stockLevel": "소량"
+      "stockLevel": "1,000+"
     },
     "YCDM5040CT-220M": {
       "status": "in-stock",
