@@ -2,4 +2,5 @@
   X-Content-Type-Options: nosniff
   Referrer-Policy: strict-origin-when-cross-origin
   X-Frame-Options: DENY
-  Content-Security-Policy-Report-Only: default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; media-src 'self'; connect-src 'self' https://formspree.io https://www.ceranix.co.kr; frame-src https://www.google.com/maps/; object-src 'none'; base-uri 'none'; form-action 'self' https://formspree.io; frame-ancestors 'none'
+  Content-Security-Policy: object-src 'none'; base-uri 'none'; frame-ancestors 'none'
+  Content-Security-Policy-Report-Only: default-src 'none'; script-src 'self' https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; media-src 'self'; connect-src 'self' https://formspree.io https://www.ceranix.co.kr; frame-src https://www.google.com/maps/; object-src 'none'; base-uri 'none'; form-action 'self' https://formspree.io; frame-ancestors 'none'
