@@ -229,9 +229,8 @@
             <div class="container">
                 <div class="breadcrumb">HOME / CONTACT & RFQ</div>
                 <h1 data-ko="견적 및 문의" data-en="Contact & RFQ">견적 및 문의</h1>
-                <p data-ko="제조사와 Part Number, 요구 사양, 예상 수량과 희망 납기를 알려주시면 검토에 도움이 됩니다."
-                    data-en="For faster review, include the manufacturer, part number, required specifications, estimated quantity and requested delivery date.">
-                    제조사와 Part Number, 요구 사양, 예상 수량과 희망 납기를 알려주시면 검토에 도움이 됩니다.</p>
+                <p data-ko="제조사, 품번, 필요한 사양, 예상 수량, 희망 납기를 알려주시면 검토에 도움이 됩니다."
+                    data-en="For faster review, include the manufacturer, part number, required specifications, estimated quantity and requested delivery date.">제조사, 품번, 필요한 사양, 예상 수량, 희망 납기를 알려주시면 검토에 도움이 됩니다.</p>
             </div>
         </section>
         <section class="section soft">
@@ -281,9 +280,8 @@
                                 </select></div>
                             <div class="field"><label for="quantity" data-ko="예상 수량" data-en="Estimated Quantity">예상
                                     수량</label><input id="quantity" name="quantity" maxlength="50"></div>
-                            <div class="field full"><label for="part" data-ko="제조사 / Part Number / 요구 사양"
-                                    data-en="Manufacturer / Part Number / Specification">제조사 / Part Number / 요구
-                                    사양</label><input id="part" name="product_details" maxlength="300"></div>
+                            <div class="field full"><label for="part" data-ko="제조사 / 품번 / 필요한 사양"
+                                    data-en="Manufacturer / Part Number / Specification">제조사 / 품번 / 필요한 사양</label><input id="part" name="product_details" maxlength="300"></div>
                             <div class="field full"><label for="delivery" data-ko="희망 납기"
                                     data-en="Requested Delivery Date">희망 납기</label><input id="delivery"
                                     name="requested_delivery" maxlength="100"></div>
@@ -355,7 +353,7 @@
     </footer>
     <script src="assets/js/main.js"></script>
     <script>
-        (() => { const msg = (ko, en) => document.documentElement.lang === 'en' ? en : ko; const form = document.getElementById('contactForm'), btn = document.getElementById('submitBtn'), status = document.getElementById('formStatus'); const requestedPartNumber = new URLSearchParams(location.search).get('partNumber'); if (requestedPartNumber) document.getElementById('part').value = requestedPartNumber.slice(0, 300); form.addEventListener('submit', async e => { e.preventDefault(); if (!form.reportValidity()) return; btn.disabled = true; const original = btn.textContent; btn.textContent = msg('전송 중...', 'Sending...'); status.className = 'form-status'; status.textContent = ''; try { const res = await fetch(form.action, { method: 'POST', body: new FormData(form), headers: { Accept: 'application/json' } }); if (!res.ok) throw new Error('Form submission failed'); form.reset(); status.className = 'form-status success'; status.textContent = msg('문의가 정상적으로 접수되었습니다. 확인 후 회신드리겠습니다.', 'Your inquiry has been received. We will review it and reply.'); } catch (err) { console.error(err); status.className = 'form-status error'; status.textContent = msg('문의 전송에 실패했습니다. 잠시 후 다시 시도하거나 sales@maxgain.co.kr로 문의해 주세요.', 'Failed to send your inquiry. Please try again shortly or email sales@maxgain.co.kr.'); } finally { btn.disabled = false; btn.textContent = original; } }); })();
+        (() => { const msg = (ko, en) => document.documentElement.lang === 'en' ? en : ko; const form = document.getElementById('contactForm'), btn = document.getElementById('submitBtn'), status = document.getElementById('formStatus'); const requestedPartNumber = new URLSearchParams(location.search).get('partNumber'); if (requestedPartNumber) document.getElementById('part').value = requestedPartNumber.slice(0, 300); form.addEventListener('submit', async e => { e.preventDefault(); if (!form.reportValidity()) return; btn.disabled = true; const original = btn.textContent; btn.textContent = msg('전송 중...', 'Sending...'); status.className = 'form-status'; status.textContent = ''; try { const res = await fetch(form.action, { method: 'POST', body: new FormData(form), headers: { Accept: 'application/json' } }); if (!res.ok) throw new Error('Form submission failed'); form.reset(); status.className = 'form-status success'; status.textContent = msg('문의를 접수했습니다. 확인 후 답변드리겠습니다.', 'Your inquiry has been received. We will review it and reply.'); } catch (err) { console.error(err); status.className = 'form-status error'; status.textContent = msg('문의 전송에 실패했습니다. 잠시 후 다시 시도하거나 sales@maxgain.co.kr로 문의해 주세요.', 'Failed to send your inquiry. Please try again shortly or email sales@maxgain.co.kr.'); } finally { btn.disabled = false; btn.textContent = original; } }); })();
     </script>
 </body>
 
