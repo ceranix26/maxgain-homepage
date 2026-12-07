@@ -293,3 +293,17 @@
 @media (prefers-reduced-motion: reduce) {
   .featured-viewport { scroll-behavior: auto; }
 }
+
+.ceranix-cross-reference {
+  margin-block: 1rem;
+  padding: 1rem;
+  color: var(--text, #22354a);
+  background: #f5f8fc;
+  border: 1px solid #dce5ef;
+  border-radius: .75rem;
+}
+.ceranix-cross-reference summary { cursor: pointer; font-weight: 700; }
+.ceranix-cross-reference .search-box { margin: 1rem 0 0; }
+.ceranix-cross-reference section { margin-top: 1rem; }
+.ceranix-cross-reference ul { display: flex; flex-wrap: wrap; gap: .5rem 1rem; list-style: none; padding: 0; }
+.ceranix-cross-reference a { text-decoration: underline; overflow-wrap: anywhere; }

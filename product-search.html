@@ -6,7 +6,7 @@
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>Product Search | MAXGAIN SYSTEMS</title>
   <link rel="stylesheet" href="assets/css/style.css">
-  <link rel="stylesheet" href="assets/css/product-search.css">
+  <link rel="stylesheet" href="assets/css/product-search.css?v=cross-reference-v1">
   <link rel="stylesheet" href="assets/css/spec-facets.css?v=20261203-lists">
   <link rel="stylesheet" href="assets/css/catalog-display-specs.css">
 </head>
@@ -43,6 +43,19 @@
           </div>
           <p id="keywordHelp" data-ko="품번, 등록된 이전 품번, 제조사, 규격값으로 검색할 수 있습니다." data-en="Search by part number, registered previous part number, manufacturer, or specification value.">품번, 등록된 이전 품번, 제조사, 규격값으로 검색할 수 있습니다.</p>
         </section>
+
+        <details class="ceranix-cross-reference" id="ceranixCrossReference">
+          <summary data-ko="타사 품번으로 PDC 후보 찾기" data-en="Find PDC candidates by competitor part number">타사 품번으로 PDC 후보 찾기</summary>
+          <form id="ceranixCrossForm" class="search-box">
+            <label for="ceranixCrossPart" data-ko="타사 품번" data-en="Competitor part number">타사 품번</label>
+            <div class="search-input-row">
+              <input id="ceranixCrossPart" type="search" maxlength="100" autocomplete="off" spellcheck="false" required>
+              <button class="btn btn-primary" type="submit" data-ko="후보 검색" data-en="Find candidates">후보 검색</button>
+            </div>
+            <p id="ceranixCrossStatus" role="status"></p>
+            <div id="ceranixCrossResults"></div>
+          </form>
+        </details>
 
         <section class="spec-facets" aria-labelledby="specFacetsTitle">
           <h2 id="specFacetsTitle" data-ko="규격으로 찾기" data-en="Find by specifications">규격으로 찾기</h2>
@@ -120,6 +133,7 @@
     </div>
   </footer>
   <script src="assets/js/main.js"></script>
+  <script type="module" src="assets/js/ceranix-cross-reference.mjs"></script>
   <script>
     (() => {
       const $ = id => document.getElementById(id), keywordInput = $('keyword'), summary = $('searchSummary'), results = $('results'), featuredTrack = $('featuredTrack'), featuredViewport = $('featuredViewport');
