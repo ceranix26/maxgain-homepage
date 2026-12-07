@@ -1,6 +1,6 @@
 {
-  "updatedAt": "2026-12-04T23:00:02.096167+00:00",
-  "baseDate": "20261205",
+  "updatedAt": "2026-12-07T02:58:47.907252+00:00",
+  "baseDate": "20261207",
   "source": "ECOUNT",
   "totalPartNumbers": 13166,
   "items": {
@@ -55065,9 +55065,9 @@
       "stockLevel": "재고 없음"
     },
     "TCCT500W105K1GV001E": {
-      "status": "out-of-stock",
-      "label": "재고 없음",
-      "stockLevel": "재고 없음"
+      "status": "in-stock",
+      "label": "재고 있음",
+      "stockLevel": "1,000+"
     },
     "TCDR101W225K1GV001E": {
       "status": "in-stock",
