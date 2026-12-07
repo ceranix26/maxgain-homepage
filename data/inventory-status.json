@@ -1,6 +1,6 @@
 {
-  "updatedAt": "2026-12-07T02:58:47.907252+00:00",
-  "baseDate": "20261207",
+  "updatedAt": "2026-12-07T23:00:02.078864+00:00",
+  "baseDate": "20261208",
   "source": "ECOUNT",
   "totalPartNumbers": 13166,
   "items": {
@@ -6550,9 +6550,9 @@
       "stockLevel": "1,000+"
     },
     "251R14S4R3BV4T": {
-      "status": "out-of-stock",
-      "label": "재고 없음",
-      "stockLevel": "재고 없음"
+      "status": "in-stock",
+      "label": "재고 있음",
+      "stockLevel": "1,000+"
     },
     "251R14S4R7BV4T": {
       "status": "in-stock",
@@ -46895,9 +46895,9 @@
       "stockLevel": "1,000+"
     },
     "QSCT251Q820J3GV001E": {
-      "status": "in-stock",
-      "label": "재고 있음",
-      "stockLevel": "1,000+"
+      "status": "out-of-stock",
+      "label": "재고 없음",
+      "stockLevel": "재고 없음"
     },
     "QSCT251Q8R2C1GV001E": {
       "status": "in-stock",
@@ -54620,9 +54620,9 @@
       "stockLevel": "재고 없음"
     },
     "T8013-SEBQ-3P": {
-      "status": "out-of-stock",
-      "label": "재고 없음",
-      "stockLevel": "재고 없음"
+      "status": "in-stock",
+      "label": "재고 있음",
+      "stockLevel": "소량"
     },
     "TA0381A": {
       "status": "out-of-stock",
@@ -61065,9 +61065,9 @@
       "stockLevel": "재고 없음"
     },
     "WR06X4022FTL": {
-      "status": "in-stock",
-      "label": "재고 있음",
-      "stockLevel": "1,000+"
+      "status": "out-of-stock",
+      "label": "재고 없음",
+      "stockLevel": "재고 없음"
     },
     "WR06X4023FTL": {
       "status": "out-of-stock",
@@ -61165,9 +61165,9 @@
       "stockLevel": "재고 없음"
     },
     "WR06X472JTL": {
-      "status": "in-stock",
-      "label": "재고 있음",
-      "stockLevel": "1,000+"
+      "status": "out-of-stock",
+      "label": "재고 없음",
+      "stockLevel": "재고 없음"
     },
     "WR06X473JTL": {
       "status": "out-of-stock",
@@ -61290,9 +61290,9 @@
       "stockLevel": "재고 없음"
     },
     "WR06X5232FTL": {
-      "status": "in-stock",
-      "label": "재고 있음",
-      "stockLevel": "1,000+"
+      "status": "out-of-stock",
+      "label": "재고 없음",
+      "stockLevel": "재고 없음"
     },
     "WR06X5233FTL": {
       "status": "out-of-stock",
@@ -61745,9 +61745,9 @@
       "stockLevel": "재고 없음"
     },
     "WR08X101JTL": {
-      "status": "in-stock",
-      "label": "재고 있음",
-      "stockLevel": "1,000+"
+      "status": "out-of-stock",
+      "label": "재고 없음",
+      "stockLevel": "재고 없음"
     },
     "WR08X102JTL": {
       "status": "in-stock",
