@@ -2,6 +2,7 @@ import { applySelection, getStepOptions, joinApprovedFacets } from './spec-facet
 
 const status = document.getElementById('specFacetsStatus');
 const steps = document.getElementById('specFacetsSteps');
+const searchHint = document.getElementById('specFacetsSearchHint');
 const order = ['family', 'size', 'value', 'tolerance', 'frequency'];
 const labels = {
   family: ['제품군', 'Product family'],
@@ -33,22 +34,23 @@ function render(changed = null) {
   const resetFrom = changed ? order.indexOf(changed) + 1 : order.length;
   let focusTarget;
   steps.replaceChildren();
+  if (searchHint) searchHint.hidden = state !== 'ready' || !selection.family;
   if (state === 'loading') {
-    status.textContent = message('규격 정보를 확인하는 중입니다.', 'Checking specification data.');
+    status.textContent = message('규격 정보를 불러오는 중입니다.', 'Checking specification data.');
     return;
   }
   if (state === 'unavailable') {
-    status.textContent = message('규격 검색을 사용할 수 없습니다. Part Number 검색은 계속 사용할 수 있습니다.',
+    status.textContent = message('규격 필터를 불러오지 못했습니다. 검색창에서 제품을 찾아보세요.',
       'Specification search is unavailable. Part Number search remains available.');
     return;
   }
   if (!rows.length) {
-    status.textContent = message('조건 검색 정보가 준비 중입니다. 품번으로 검색해 주세요.',
+    status.textContent = message('규격 필터를 준비 중입니다. 검색창에서 제품을 찾아보세요.',
       'Specification filters are being prepared. Please search by part number.');
     return;
   }
   const selected = selection.family ? applySelection(rows, selection).length : rows.length;
-  status.textContent = message(`검색 대상 ${rows.length}건 · 현재 선택 ${selected}건`,
+  status.textContent = message(selection.family ? `조건에 맞는 품목 ${selected.toLocaleString('ko-KR')}건` : `규격으로 검색할 수 있는 품목 ${rows.length.toLocaleString('ko-KR')}건`,
     `${rows.length} searchable products · ${selected} current matches`);
   const options = getStepOptions(rows, selection);
   for (const key of order) {
