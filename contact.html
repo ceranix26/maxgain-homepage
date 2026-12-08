@@ -7,6 +7,7 @@
     <meta name="description" content="MAXGAIN SYSTEMS 견적, 샘플, 기술 및 납기 문의">
     <title>Contact | MAXGAIN SYSTEMS</title>
     <link rel="stylesheet" href="assets/css/style.css">
+    <link rel="stylesheet" href="assets/css/quote-list.css">
     <style>
         .contact-layout {
             display: grid;
@@ -260,6 +261,13 @@
                         <input type="hidden" name="_subject" value="MAXGAIN SYSTEMS 홈페이지 문의">
                         <div class="honeypot" aria-hidden="true"><label>Website<input type="text" name="_gotcha"
                                     tabindex="-1" autocomplete="off"></label></div>
+                        <fieldset class="quote-review" id="quoteReview" hidden>
+                            <legend data-ko="견적 품목" data-en="Parts to quote">견적 품목</legend>
+                            <p id="quoteEmpty" data-ko="견적 목록이 비어 있습니다." data-en="Your quote list is empty." hidden>견적 목록이 비어 있습니다.</p>
+                            <ol id="quoteItems" class="quote-items"></ol>
+                            <a href="product-search.html" data-ko="제품 검색으로 돌아가기" data-en="Back to product search">제품 검색으로 돌아가기</a>
+                            <p id="quoteReviewStatus" role="status"></p>
+                        </fieldset>
                         <div class="form-grid">
                             <div class="field"><label for="company" data-ko="회사명 *" data-en="Company *">회사명
                                     *</label><input id="company" name="company" required maxlength="100"></div>
@@ -273,14 +281,15 @@
                                     *</label><select id="type" name="inquiry_type" required>
                                     <option value="" data-ko="선택" data-en="Select">선택</option>
                                     <option value="quotation" data-ko="견적 문의" data-en="Request a Quote">견적 문의</option>
+                                    <option value="sourcing" data-ko="소싱 문의" data-en="Sourcing inquiry">소싱 문의</option>
                                     <option value="sample" data-ko="샘플 문의" data-en="Sample Inquiry">샘플 문의</option>
                                     <option value="technical" data-ko="기술 문의" data-en="Technical Inquiry">기술 문의</option>
                                     <option value="delivery" data-ko="납기 문의" data-en="Lead Time Inquiry">납기 문의</option>
                                     <option value="other" data-ko="기타" data-en="Other">기타</option>
                                 </select></div>
-                            <div class="field"><label for="quantity" data-ko="예상 수량" data-en="Estimated Quantity">예상
+                            <div id="singleQuantityField" class="field"><label for="quantity" data-ko="예상 수량" data-en="Estimated Quantity">예상
                                     수량</label><input id="quantity" name="quantity" maxlength="50"></div>
-                            <div class="field full"><label for="part" data-ko="제조사 / 품번 / 필요한 사양"
+                            <div id="singlePartField" class="field full"><label for="part" data-ko="제조사 / 품번 / 필요한 사양"
                                     data-en="Manufacturer / Part Number / Specification">제조사 / 품번 / 필요한 사양</label><input id="part" name="product_details" maxlength="300"></div>
                             <div class="field full"><label for="delivery" data-ko="희망 납기"
                                     data-en="Requested Delivery Date">희망 납기</label><input id="delivery"
@@ -352,7 +361,8 @@
         </div>
     </footer>
     <script src="assets/js/main.js"></script>
-    <script src="assets/js/contact.js"></script>
+    <script src="assets/js/quote-list.js"></script>
+    <script src="assets/js/contact.js?v=quote-list-v1"></script>
 </body>
 
 </html>

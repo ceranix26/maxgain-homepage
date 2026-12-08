@@ -1,0 +1,50 @@
+.quote-list-link[hidden],
+.sourcing-link[hidden],
+.quote-review[hidden] {
+    display: none;
+}
+
+.quote-list-link,
+.sourcing-link {
+    margin-top: .75rem;
+}
+
+.quote-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: .5rem;
+    margin-top: 1rem;
+}
+
+.quote-actions .detail-inquiry { margin-top: 0; }
+.quote-list-status:empty,
+#quoteReviewStatus:empty { display: none; }
+
+.quote-review {
+    min-width: 0;
+    margin-bottom: 1rem;
+    padding: .75rem;
+    border: 1px solid var(--line);
+}
+
+.quote-review legend { padding-inline: .25rem; font-weight: 700; }
+.quote-review > a { display: inline-block; margin-block: .5rem; text-decoration: underline; }
+.quote-items { padding: 0; list-style: none; }
+.quote-item {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: start;
+    gap: .5rem .75rem;
+    padding-block: .65rem;
+    border-bottom: 1px solid var(--line);
+}
+
+.quote-item-info { flex: 1 1 13rem; min-width: 0; overflow-wrap: anywhere; }
+.quote-item-info small { display: block; }
+.quote-item label { display: grid; gap: .15rem; }
+.quote-item input { width: 8rem; min-height: 2.5rem; padding: .35rem; }
+.quote-item button { align-self: end; }
+
+#singlePartField[hidden],
+#singleQuantityField[hidden] { display: none; }
