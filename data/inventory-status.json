@@ -1,6 +1,6 @@
 {
-  "updatedAt": "2026-12-07T23:00:02.078864+00:00",
-  "baseDate": "20261208",
+  "updatedAt": "2026-12-08T23:00:03.102943+00:00",
+  "baseDate": "20261209",
   "source": "ECOUNT",
   "totalPartNumbers": 13166,
   "items": {
@@ -6385,9 +6385,9 @@
       "stockLevel": "1,000+"
     },
     "251R14S0R9BV4T": {
-      "status": "in-stock",
-      "label": "재고 있음",
-      "stockLevel": "1,000+"
+      "status": "out-of-stock",
+      "label": "재고 없음",
+      "stockLevel": "재고 없음"
     },
     "251R14S100GV4T": {
       "status": "out-of-stock",
@@ -7635,9 +7635,9 @@
       "stockLevel": "재고 없음"
     },
     "2SC4226-R25": {
-      "status": "out-of-stock",
-      "label": "재고 없음",
-      "stockLevel": "재고 없음"
+      "status": "in-stock",
+      "label": "재고 있음",
+      "stockLevel": "1,000+"
     },
     "2SC4784YA": {
       "status": "out-of-stock",
@@ -9755,9 +9755,9 @@
       "stockLevel": "1,000+"
     },
     "501S42E3R6BV4E": {
-      "status": "out-of-stock",
-      "label": "재고 없음",
-      "stockLevel": "재고 없음"
+      "status": "in-stock",
+      "label": "재고 있음",
+      "stockLevel": "1,000+"
     },
     "501S42E3R6CV3E": {
       "status": "out-of-stock",
@@ -27755,9 +27755,9 @@
       "stockLevel": "재고 없음"
     },
     "EC54T-470M": {
-      "status": "out-of-stock",
-      "label": "재고 없음",
-      "stockLevel": "재고 없음"
+      "status": "in-stock",
+      "label": "재고 있음",
+      "stockLevel": "1,000+"
     },
     "EC54T-4R7M": {
       "status": "out-of-stock",
@@ -30817,7 +30817,7 @@
     "GF063PB103": {
       "status": "in-stock",
       "label": "재고 있음",
-      "stockLevel": "소량"
+      "stockLevel": "500+"
     },
     "GF063PB501": {
       "status": "out-of-stock",
@@ -33155,9 +33155,9 @@
       "stockLevel": "재고 없음"
     },
     "HT16C22": {
-      "status": "out-of-stock",
-      "label": "재고 없음",
-      "stockLevel": "재고 없음"
+      "status": "in-stock",
+      "label": "재고 있음",
+      "stockLevel": "소량"
     },
     "HTS221TR": {
       "status": "out-of-stock",
@@ -33300,9 +33300,9 @@
       "stockLevel": "재고 없음"
     },
     "IC01-28TAO": {
-      "status": "out-of-stock",
-      "label": "재고 없음",
-      "stockLevel": "재고 없음"
+      "status": "in-stock",
+      "label": "재고 있음",
+      "stockLevel": "500+"
     },
     "IC11S-BD-EJL": {
       "status": "out-of-stock",
@@ -35335,9 +35335,9 @@
       "stockLevel": "재고 없음"
     },
     "KTC3198 Y AT／P": {
-      "status": "out-of-stock",
-      "label": "재고 없음",
-      "stockLevel": "재고 없음"
+      "status": "in-stock",
+      "label": "재고 있음",
+      "stockLevel": "1,000+"
     },
     "KTC3205-Y-AT／P": {
       "status": "out-of-stock",
@@ -39130,9 +39130,9 @@
       "stockLevel": "재고 없음"
     },
     "M481SIDAE": {
-      "status": "out-of-stock",
-      "label": "재고 없음",
-      "stockLevel": "재고 없음"
+      "status": "in-stock",
+      "label": "재고 있음",
+      "stockLevel": "500+"
     },
     "M482SIDAE": {
       "status": "out-of-stock",
@@ -44365,9 +44365,9 @@
       "stockLevel": "1,000+"
     },
     "PCD0504MT100": {
-      "status": "out-of-stock",
-      "label": "재고 없음",
-      "stockLevel": "재고 없음"
+      "status": "in-stock",
+      "label": "재고 있음",
+      "stockLevel": "1,000+"
     },
     "PCD0504MT102": {
       "status": "in-stock",
@@ -50777,7 +50777,7 @@
     "RTL8201G-V-B-CG": {
       "status": "in-stock",
       "label": "재고 있음",
-      "stockLevel": "소량"
+      "stockLevel": "1,000+"
     },
     "RTL8201GR-VB-CG": {
       "status": "in-stock",
@@ -50955,9 +50955,9 @@
       "stockLevel": "재고 없음"
     },
     "S-318CSR167": {
-      "status": "out-of-stock",
-      "label": "재고 없음",
-      "stockLevel": "재고 없음"
+      "status": "in-stock",
+      "label": "재고 있음",
+      "stockLevel": "100+"
     },
     "S-3361ASR": {
       "status": "out-of-stock",
@@ -51842,7 +51842,7 @@
     "SHL 16 VB 470(M)": {
       "status": "in-stock",
       "label": "재고 있음",
-      "stockLevel": "500+"
+      "stockLevel": "1,000+"
     },
     "SHL 16V 1000uF 10*16": {
       "status": "in-stock",
@@ -52917,7 +52917,7 @@
     "SMG8342M1": {
       "status": "in-stock",
       "label": "재고 있음",
-      "stockLevel": "100+"
+      "stockLevel": "500+"
     },
     "SMH200-02": {
       "status": "out-of-stock",
@@ -54620,9 +54620,9 @@
       "stockLevel": "재고 없음"
     },
     "T8013-SEBQ-3P": {
-      "status": "in-stock",
-      "label": "재고 있음",
-      "stockLevel": "소량"
+      "status": "out-of-stock",
+      "label": "재고 없음",
+      "stockLevel": "재고 없음"
     },
     "TA0381A": {
       "status": "out-of-stock",
@@ -54990,9 +54990,9 @@
       "stockLevel": "재고 없음"
     },
     "TAP475K016SCS": {
-      "status": "out-of-stock",
-      "label": "재고 없음",
-      "stockLevel": "재고 없음"
+      "status": "in-stock",
+      "label": "재고 있음",
+      "stockLevel": "500+"
     },
     "TAT7460": {
       "status": "out-of-stock",
