@@ -111,6 +111,11 @@
         if (params.get('mode') === 'sourcing') {
             kind.value = 'sourcing';
             part.required = true;
+        } else if (!params.has('mode')) {
+            kind.value = 'quotation';
+            if (!location.hash && window.matchMedia('(max-width: 860px)').matches) {
+                requestAnimationFrame(() => form.scrollIntoView({ block: 'start', behavior: 'instant' }));
+            }
         }
     }
 
