@@ -1,6 +1,6 @@
 {
-  "updatedAt": "2026-12-09T23:00:05.200263+00:00",
-  "baseDate": "20261210",
+  "updatedAt": "2026-12-10T23:00:07.144960+00:00",
+  "baseDate": "20261211",
   "source": "ECOUNT",
   "totalPartNumbers": 13166,
   "items": {
@@ -3370,9 +3370,9 @@
       "stockLevel": "재고 없음"
     },
     "104ET-2": {
-      "status": "out-of-stock",
-      "label": "재고 없음",
-      "stockLevel": "재고 없음"
+      "status": "in-stock",
+      "label": "재고 있음",
+      "stockLevel": "100+"
     },
     "105017-0001": {
       "status": "out-of-stock",
@@ -7875,9 +7875,9 @@
       "stockLevel": "재고 없음"
     },
     "3224W-1-502E": {
-      "status": "in-stock",
-      "label": "재고 있음",
-      "stockLevel": "100+"
+      "status": "out-of-stock",
+      "label": "재고 없음",
+      "stockLevel": "재고 없음"
     },
     "3225 18pF 25MHz": {
       "status": "in-stock",
@@ -13665,14 +13665,14 @@
       "stockLevel": "재고 없음"
     },
     "AR05BTN1001": {
-      "status": "out-of-stock",
-      "label": "재고 없음",
-      "stockLevel": "재고 없음"
+      "status": "in-stock",
+      "label": "재고 있음",
+      "stockLevel": "1,000+"
     },
     "AR05BTN1003": {
-      "status": "out-of-stock",
-      "label": "재고 없음",
-      "stockLevel": "재고 없음"
+      "status": "in-stock",
+      "label": "재고 있음",
+      "stockLevel": "1,000+"
     },
     "AR05BTN1250": {
       "status": "out-of-stock",
@@ -13710,14 +13710,14 @@
       "stockLevel": "재고 없음"
     },
     "AR05FTC1002": {
-      "status": "out-of-stock",
-      "label": "재고 없음",
-      "stockLevel": "재고 없음"
+      "status": "in-stock",
+      "label": "재고 있음",
+      "stockLevel": "1,000+"
     },
     "AR05FTC1003": {
-      "status": "out-of-stock",
-      "label": "재고 없음",
-      "stockLevel": "재고 없음"
+      "status": "in-stock",
+      "label": "재고 있음",
+      "stockLevel": "1,000+"
     },
     "AR05FTC1371": {
       "status": "out-of-stock",
@@ -13740,9 +13740,9 @@
       "stockLevel": "재고 없음"
     },
     "AR05FTC3302": {
-      "status": "out-of-stock",
-      "label": "재고 없음",
-      "stockLevel": "재고 없음"
+      "status": "in-stock",
+      "label": "재고 있음",
+      "stockLevel": "1,000+"
     },
     "AR05FTC3602": {
       "status": "out-of-stock",
@@ -13760,9 +13760,9 @@
       "stockLevel": "재고 없음"
     },
     "AR05FTC8062": {
-      "status": "out-of-stock",
-      "label": "재고 없음",
-      "stockLevel": "재고 없음"
+      "status": "in-stock",
+      "label": "재고 있음",
+      "stockLevel": "1,000+"
     },
     "AR05FTS1500": {
       "status": "out-of-stock",
@@ -13770,14 +13770,14 @@
       "stockLevel": "재고 없음"
     },
     "AR05FTS2000": {
-      "status": "out-of-stock",
-      "label": "재고 없음",
-      "stockLevel": "재고 없음"
+      "status": "in-stock",
+      "label": "재고 있음",
+      "stockLevel": "1,000+"
     },
     "AR05FTS2001": {
-      "status": "out-of-stock",
-      "label": "재고 없음",
-      "stockLevel": "재고 없음"
+      "status": "in-stock",
+      "label": "재고 있음",
+      "stockLevel": "1,000+"
     },
     "AR05FTS2400": {
       "status": "out-of-stock",
@@ -34830,9 +34830,9 @@
       "stockLevel": "재고 없음"
     },
     "KID65003AF-EL/P": {
-      "status": "out-of-stock",
-      "label": "재고 없음",
-      "stockLevel": "재고 없음"
+      "status": "in-stock",
+      "label": "재고 있음",
+      "stockLevel": "100+"
     },
     "KIT(C2012) 80X100": {
       "status": "out-of-stock",
@@ -36755,9 +36755,9 @@
       "stockLevel": "100+"
     },
     "LM39302R": {
-      "status": "in-stock",
-      "label": "재고 있음",
-      "stockLevel": "100+"
+      "status": "out-of-stock",
+      "label": "재고 없음",
+      "stockLevel": "재고 없음"
     },
     "LM393ADR": {
       "status": "in-stock",
@@ -38050,9 +38050,9 @@
       "stockLevel": "1,000+"
     },
     "LR12FTDSR001": {
-      "status": "out-of-stock",
-      "label": "재고 없음",
-      "stockLevel": "재고 없음"
+      "status": "in-stock",
+      "label": "재고 있음",
+      "stockLevel": "1,000+"
     },
     "LR12FTDSR002": {
       "status": "out-of-stock",
@@ -44665,14 +44665,14 @@
       "stockLevel": "재고 없음"
     },
     "PD1608MT680": {
-      "status": "out-of-stock",
-      "label": "재고 없음",
-      "stockLevel": "재고 없음"
+      "status": "in-stock",
+      "label": "재고 있음",
+      "stockLevel": "100+"
     },
     "PD3316MT4R7": {
-      "status": "out-of-stock",
-      "label": "재고 없음",
-      "stockLevel": "재고 없음"
+      "status": "in-stock",
+      "label": "재고 있음",
+      "stockLevel": "100+"
     },
     "PD438B/S46": {
       "status": "in-stock",
@@ -44680,9 +44680,9 @@
       "stockLevel": "소량"
     },
     "PD5022MT6R8": {
-      "status": "out-of-stock",
-      "label": "재고 없음",
-      "stockLevel": "재고 없음"
+      "status": "in-stock",
+      "label": "재고 있음",
+      "stockLevel": "100+"
     },
     "PDS560-13": {
       "status": "out-of-stock",
@@ -46885,9 +46885,9 @@
       "stockLevel": "1,000+"
     },
     "QSCT251Q820J1GV001E": {
-      "status": "out-of-stock",
-      "label": "재고 없음",
-      "stockLevel": "재고 없음"
+      "status": "in-stock",
+      "label": "재고 있음",
+      "stockLevel": "1,000+"
     },
     "QSCT251Q820J1GV003E": {
       "status": "in-stock",
@@ -50777,7 +50777,7 @@
     "RTL8201G-V-B-CG": {
       "status": "in-stock",
       "label": "재고 있음",
-      "stockLevel": "1,000+"
+      "stockLevel": "소량"
     },
     "RTL8201GR-VB-CG": {
       "status": "in-stock",
@@ -54655,9 +54655,9 @@
       "stockLevel": "재고 없음"
     },
     "TA1291A": {
-      "status": "in-stock",
-      "label": "재고 있음",
-      "stockLevel": "1,000+"
+      "status": "out-of-stock",
+      "label": "재고 없음",
+      "stockLevel": "재고 없음"
     },
     "TA1408A": {
       "status": "out-of-stock",
@@ -64395,9 +64395,9 @@
       "stockLevel": "1,000+"
     },
     "YC104RT-101M": {
-      "status": "out-of-stock",
-      "label": "재고 없음",
-      "stockLevel": "재고 없음"
+      "status": "in-stock",
+      "label": "재고 있음",
+      "stockLevel": "1,000+"
     },
     "YC104RT-220M": {
       "status": "out-of-stock",
@@ -64842,7 +64842,7 @@
     "YST-1103C": {
       "status": "in-stock",
       "label": "재고 있음",
-      "stockLevel": "1,000+"
+      "stockLevel": "100+"
     },
     "YST-1103SC": {
       "status": "in-stock",
