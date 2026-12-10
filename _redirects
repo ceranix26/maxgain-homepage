@@ -1,0 +1,6 @@
+# The retired product portfolio's catalog entry point is now Product Search.
+/products /product-search 301
+/products/ /product-search 301
+/products.html /product-search 301
+/products/index /product-search 301
+/products/index.html /product-search 301
