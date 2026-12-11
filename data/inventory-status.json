@@ -1,6 +1,6 @@
 {
-  "updatedAt": "2026-12-10T23:00:07.144960+00:00",
-  "baseDate": "20261211",
+  "updatedAt": "2026-12-11T23:00:07.031378+00:00",
+  "baseDate": "20261212",
   "source": "ECOUNT",
   "totalPartNumbers": 13166,
   "items": {
@@ -8422,7 +8422,7 @@
     "436D [275V 105K 22C]": {
       "status": "in-stock",
       "label": "재고 있음",
-      "stockLevel": "1,000+"
+      "stockLevel": "소량"
     },
     "436D [275V 224K 10C]": {
       "status": "in-stock",
@@ -8487,7 +8487,7 @@
     "460S": {
       "status": "in-stock",
       "label": "재고 있음",
-      "stockLevel": "1,000+"
+      "stockLevel": "500+"
     },
     "460S 2J 104K 15C": {
       "status": "out-of-stock",
@@ -8555,9 +8555,9 @@
       "stockLevel": "소량"
     },
     "497B [1000V 223J 15C]": {
-      "status": "in-stock",
-      "label": "재고 있음",
-      "stockLevel": "1,000+"
+      "status": "out-of-stock",
+      "label": "재고 없음",
+      "stockLevel": "재고 없음"
     },
     "497B [3A 223J 15C]": {
       "status": "out-of-stock",
@@ -12095,9 +12095,9 @@
       "stockLevel": "재고 없음"
     },
     "AD9779BSVZ": {
-      "status": "out-of-stock",
-      "label": "재고 없음",
-      "stockLevel": "재고 없음"
+      "status": "in-stock",
+      "label": "재고 있음",
+      "stockLevel": "소량"
     },
     "AD9789BBCZ": {
       "status": "out-of-stock",
@@ -27697,7 +27697,7 @@
     "EC127RT-101M": {
       "status": "in-stock",
       "label": "재고 있음",
-      "stockLevel": "소량"
+      "stockLevel": "100+"
     },
     "EC127RT-330M": {
       "status": "in-stock",
@@ -40875,9 +40875,9 @@
       "stockLevel": "재고 없음"
     },
     "MLZ2012N100LT000": {
-      "status": "out-of-stock",
-      "label": "재고 없음",
-      "stockLevel": "재고 없음"
+      "status": "in-stock",
+      "label": "재고 있음",
+      "stockLevel": "100+"
     },
     "MLZ2012N2R2LT000": {
       "status": "out-of-stock",
@@ -64195,9 +64195,9 @@
       "stockLevel": "재고 없음"
     },
     "XC7S25-1CSGA324C": {
-      "status": "out-of-stock",
-      "label": "재고 없음",
-      "stockLevel": "재고 없음"
+      "status": "in-stock",
+      "label": "재고 있음",
+      "stockLevel": "소량"
     },
     "XC7S50-1CSGA324I": {
       "status": "out-of-stock",
