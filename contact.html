@@ -7,7 +7,7 @@
     <meta name="description" content="MAXGAIN SYSTEMS 견적, 샘플, 기술 및 납기 문의">
     <title>Contact | MAXGAIN SYSTEMS</title>
     <link rel="stylesheet" href="assets/css/style.css">
-    <link rel="stylesheet" href="assets/css/quote-list.css">
+    <link rel="stylesheet" href="assets/css/quote-list.css?v=ux-20261212">
     <style>
         .contact-layout {
             display: grid;
@@ -123,8 +123,22 @@
             font-size: .92rem
         }
 
-        .consent input {
-            margin-top: 3px
+        .field .consent input {
+            flex: 0 0 18px;
+            width: 18px;
+            height: 18px;
+            margin-top: 3px;
+            padding: 0;
+        }
+
+        .inquiry-source {
+            margin-bottom: 1rem;
+        }
+
+        .inquiry-source a {
+            color: #a84300;
+            text-decoration: underline;
+            overflow-wrap: anywhere;
         }
 
         .form-status {
@@ -217,8 +231,8 @@
                     alt="MAXGAIN SYSTEMS"></a><button class="menu-btn" aria-label="메뉴 열기"
                 aria-expanded="false">☰</button>
             <nav class="nav-links"><a href="/about" data-ko="회사소개" data-en="About">회사소개</a><a
-                    href="/manufacturers" data-ko="공급사" data-en="Suppliers">공급사</a><a href="/product-search"
-                    data-ko="제품검색" data-en="Product Search">제품검색</a><a href="/resources" data-ko="자료실"
+                    href="/manufacturers" data-ko="제조사" data-en="Manufacturers">제조사</a><a href="/product-search"
+                    data-ko="제품 검색" data-en="Product Search">제품 검색</a><a href="/resources" data-ko="자료실"
                     data-en="Resources">자료실</a><a href="/contact" class="active" data-ko="문의"
                     data-en="Contact">문의</a>
                 <div class="lang"><button class="active" data-lang="ko">KO</button><button data-lang="en">EN</button>
@@ -269,6 +283,10 @@
                             <a href="/product-search" data-ko="제품 검색으로 돌아가기" data-en="Back to product search">제품 검색으로 돌아가기</a>
                             <p id="quoteReviewStatus" role="status"></p>
                         </fieldset>
+                        <p id="inquirySource" class="inquiry-source" hidden>
+                            <span data-ko="열어본 제품 소개" data-en="Product page viewed">열어본 제품 소개</span>
+                            <a id="inquirySourceLink"></a>
+                        </p>
                         <div class="form-grid">
                             <div class="field"><label for="company" data-ko="회사명 *" data-en="Company *">회사명
                                     *</label><input id="company" name="company" required maxlength="100"></div>
@@ -363,7 +381,7 @@
     </footer>
     <script src="assets/js/main.js"></script>
     <script src="assets/js/quote-list.js"></script>
-    <script src="assets/js/contact.js?v=single-part-quote-v2"></script>
+    <script src="assets/js/contact.js?v=ux-20261212"></script>
 </body>
 
 </html>

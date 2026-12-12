@@ -6,7 +6,7 @@
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>Product Search | MAXGAIN SYSTEMS</title>
   <link rel="stylesheet" href="assets/css/style.css">
-  <link rel="stylesheet" href="assets/css/product-search.css?v=20261208">
+  <link rel="stylesheet" href="assets/css/product-search.css?v=ux-20261212">
   <link rel="stylesheet" href="assets/css/spec-facets.css?v=20261203-lists">
   <link rel="stylesheet" href="assets/css/catalog-display-specs.css">
   <link rel="stylesheet" href="assets/css/quote-list.css">
@@ -18,8 +18,8 @@
     <div class="container nav"><a class="brand" href="/"><img src="assets/images/maxgain-logo.png"
           alt="MAXGAIN SYSTEMS"></a><button class="menu-btn" aria-label="메뉴 열기" aria-expanded="false">☰</button>
       <nav class="nav-links"><a href="/about" data-ko="회사소개" data-en="About">회사소개</a><a href="/manufacturers"
-          data-ko="공급사" data-en="Suppliers">공급사</a><a href="/product-search" class="active" data-ko="제품검색"
-          data-en="Product Search">제품검색</a><a href="/resources" data-ko="자료실" data-en="Resources">자료실</a><a
+          data-ko="제조사" data-en="Manufacturers">제조사</a><a href="/product-search" class="active" data-ko="제품 검색"
+          data-en="Product Search">제품 검색</a><a href="/resources" data-ko="자료실" data-en="Resources">자료실</a><a
           href="/contact" data-ko="문의" data-en="Contact">문의</a>
         <div class="lang"><button class="active" data-lang="ko">KO</button><button data-lang="en">EN</button></div>
       </nav>
@@ -29,7 +29,7 @@
     <section class="subhero">
       <div class="container">
         <div class="breadcrumb">HOME / PRODUCT SEARCH</div>
-        <h1>Product Search</h1>
+        <h1 data-ko="제품 검색" data-en="Product Search">제품 검색</h1>
         <p data-ko="품번으로 제품을 찾아 재고를 확인하세요."
           data-en="Search by part number to check availability.">품번으로 제품을 찾아 재고를 확인하세요.</p>
         <p id="inventoryAsOf" hidden></p>
@@ -38,7 +38,7 @@
     <section class="product-search-section">
       <div class="container">
         <section class="search-box" aria-label="제품 검색" data-aria-ko="제품 검색" data-aria-en="Product search">
-          <label for="keyword" data-ko="검색어" data-en="Search term">검색어</label>
+          <label for="keyword" data-ko="품번·키워드 검색" data-en="Part number or keyword search">품번·키워드 검색</label>
           <div class="search-input-row">
             <input id="keyword" type="search" aria-describedby="keywordHelp" placeholder="예: 품번, 0402, X7R" data-placeholder-ko="예: 품번, 0402, X7R" data-placeholder-en="e.g. part number, 0402, X7R" autocomplete="off" spellcheck="false">
             <button class="btn btn-primary" id="searchBtn" type="button" data-ko="검색" data-en="Search">검색</button>
@@ -51,9 +51,11 @@
           <h2 id="specFacetsTitle" data-ko="규격으로 찾기" data-en="Find by specifications">규격으로 찾기</h2>
           <p id="specFacetsStatus" role="status" aria-live="polite">규격 정보를 불러오는 중입니다.</p>
           <div id="specFacetsSteps"></div>
-          <p id="specFacetsSearchHint" data-ko="검색창에서 검색하면 규격 필터가 해제됩니다." data-en="Searching from the search box clears the specification filters." hidden>검색창에서 검색하면 규격 필터가 해제됩니다.</p>
+          <div id="specFacetsActive" class="spec-facets-active" hidden></div>
+          <p id="specFacetsSearchHint" data-ko="품번·키워드 검색을 실행하면 규격 검색 조건이 해제됩니다." data-en="Running a part number or keyword search clears the specification filters." hidden>품번·키워드 검색을 실행하면 규격 검색 조건이 해제됩니다.</p>
         </section>
 
+        <div class="search-workspace" id="searchWorkspace">
         <section class="results-section" aria-labelledby="resultsTitle">
           <div class="results-heading">
             <div>
@@ -61,16 +63,29 @@
               <p id="searchSummary" aria-live="polite" data-ko="재고 정보를 불러오는 중입니다." data-en="Loading stock information...">재고 정보를 불러오는 중입니다.</p>
             </div>
           </div>
+          <div class="search-pages" id="searchPages" hidden>
+            <label><span data-ko="페이지당 품목" data-en="Parts per page">페이지당 품목</span>
+              <select id="searchPageSize"><option value="25">25</option><option value="50">50</option></select>
+            </label>
+            <div class="search-page-buttons">
+              <button type="button" id="searchPrev" class="btn btn-outline" data-ko="이전" data-en="Previous">이전</button>
+              <span id="searchPagePosition" aria-live="polite"></span>
+              <button type="button" id="searchNext" class="btn btn-outline" data-ko="다음" data-en="Next">다음</button>
+            </div>
+          </div>
           <div id="results" class="results-table-wrap"></div>
           <a class="btn btn-outline sourcing-link" id="sourcingInquiry" hidden
             data-ko="이 품번으로 소싱 문의" data-en="Ask us to source this part">이 품번으로 소싱 문의</a>
         </section>
 
-        <section class="product-detail-panel" aria-labelledby="productDetailTitle" aria-live="polite">
-          <div class="detail-heading"><div><span class="section-kicker" data-ko="선택 제품" data-en="Selected Product">선택 제품</span><h2 id="productDetailTitle" data-ko="제품 상세 정보" data-en="Product Details">제품 상세 정보</h2></div></div>
+        <section class="product-detail-panel" id="searchDetail" aria-labelledby="productDetailTitle">
+          <div class="detail-heading"><div><span class="section-kicker" data-ko="선택 제품" data-en="Selected Product">선택 제품</span><h2 tabindex="-1" id="productDetailTitle" data-ko="제품 상세 정보" data-en="Product Details">제품 상세 정보</h2></div></div>
+          <button type="button" class="btn btn-outline search-detail-close" id="closeSearchDetail" data-ko="검색 결과로 돌아가기" data-en="Back to results">검색 결과로 돌아가기</button>
           <p id="quoteListStatus" class="quote-list-status" role="status"></p>
           <div id="productDetailContent"><p data-ko="검색 결과에서 제품을 선택하면 상세 정보를 확인할 수 있습니다." data-en="Select a product in the results to view its details.">검색 결과에서 제품을 선택하면 상세 정보를 확인할 수 있습니다.</p></div>
         </section>
+
+        </div>
 
         <section class="featured-stock" aria-labelledby="featuredTitle">
           <div class="featured-head">
@@ -127,8 +142,8 @@
   </footer>
   <script src="assets/js/main.js"></script>
   <script src="assets/js/quote-list.js"></script>
-  <script src="assets/js/product-search.js?v=canonical-links-v1"></script>
-  <script type="module" src="assets/js/spec-facets-ui.mjs?v=20261205-copy"></script>
+  <script src="assets/js/product-search.js?v=ux-20261212"></script>
+  <script type="module" src="assets/js/spec-facets-ui.mjs?v=ux-20261212"></script>
   <script type="module" src="assets/js/catalog-display-specs-ui.mjs?v=20261203-archive"></script>
 </body>
 

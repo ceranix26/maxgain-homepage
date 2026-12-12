@@ -1,8 +1,9 @@
-import { applySelection, getStepOptions, joinApprovedFacets } from './spec-facets-core.mjs?v=20261203-size';
+import { applySelection, getStepOptions, joinApprovedFacets } from './spec-facets-core.mjs?v=ux-20261212';
 
 const status = document.getElementById('specFacetsStatus');
 const steps = document.getElementById('specFacetsSteps');
 const searchHint = document.getElementById('specFacetsSearchHint');
+const activeFilters = document.getElementById('specFacetsActive');
 const order = ['family', 'size', 'value', 'tolerance', 'frequency'];
 const labels = {
   family: ['제품군', 'Product family'],
@@ -24,6 +25,49 @@ function sizeHeading(options) {
     ? 'EIA-inch' : message('제조사 표기', 'Manufacturer code'));
   const label = message(...labels.size);
   return formats.size === 1 && formats.has('manufacturer-case') ? label : `${label} (${units.join(' / ')})`;
+}
+
+function applyFilters(ready, restored = false) {
+  if (selection.family) ready.showFacetResults(applySelection(rows, selection), selection, restored);
+  else if (restored) ready.facetUnavailable();
+  else ready.showNormalSearch();
+}
+
+function clearFrom(key) {
+  for (const later of order.slice(order.indexOf(key))) delete selection[later];
+}
+
+function renderActiveFilters(options) {
+  activeFilters.replaceChildren();
+  activeFilters.hidden = !selection.family;
+  if (activeFilters.hidden) return;
+  for (const key of order) {
+    if (!selection[key]) continue;
+    const label = options[key].find(option => option.value === selection[key])?.label;
+    if (!label) continue;
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.className = 'btn btn-outline';
+    button.textContent = message(`${label} 해제`, `Remove ${label}`);
+    button.addEventListener('click', () => {
+      clearFrom(key);
+      render(key);
+      applyFilters(window.__maxgainFacetSearchReady);
+      (activeFilters.querySelector('button') || steps.querySelector('button'))?.focus();
+    });
+    activeFilters.append(button);
+  }
+  const reset = document.createElement('button');
+  reset.type = 'button';
+  reset.className = 'btn btn-outline';
+  reset.textContent = message('모든 규격 조건 해제', 'Clear all specification filters');
+  reset.addEventListener('click', () => {
+    clearFrom('family');
+    render('family');
+    applyFilters(window.__maxgainFacetSearchReady);
+    steps.querySelector('button')?.focus();
+  });
+  activeFilters.append(reset);
 }
 
 function render(changed = null) {
@@ -53,6 +97,7 @@ function render(changed = null) {
   status.textContent = message(selection.family ? `조건에 맞는 품목 ${selected.toLocaleString('ko-KR')}건` : `규격으로 검색할 수 있는 품목 ${rows.length.toLocaleString('ko-KR')}건`,
     `${rows.length} searchable products · ${selected} current matches`);
   const options = getStepOptions(rows, selection);
+  renderActiveFilters(options);
   for (const key of order) {
     if (!options[key].length) continue;
     const fieldset = document.createElement('fieldset');
@@ -83,11 +128,10 @@ function render(changed = null) {
       button.setAttribute('aria-pressed', String(selection[key] === option.value));
       button.addEventListener('click', () => {
         const next = selection[key] === option.value ? '' : option.value;
-        for (const later of order.slice(order.indexOf(key))) delete selection[later];
+        clearFrom(key);
         if (next) selection[key] = next;
         render(key);
-        if (selection.family) window.__maxgainFacetSearchReady.showFacetResults(applySelection(rows, selection));
-        else window.__maxgainFacetSearchReady.showNormalSearch();
+        applyFilters(window.__maxgainFacetSearchReady);
       });
       choices.append(button);
     }
@@ -107,6 +151,7 @@ async function initialize() {
     if (response.status === 404) {
       state = 'ready';
       render();
+      ready.facetUnavailable();
       return;
     }
     if (!response.ok) throw new Error(`HTTP ${response.status}`);
@@ -121,11 +166,18 @@ async function initialize() {
         render();
       }
     } };
+    for (const key of order) {
+      const value = ready.restoredFacets?.[key];
+      if (getStepOptions(rows, selection)[key].some(option => option.value === value)) selection[key] = value;
+    }
     render();
+    if (ready.restoredFacets?.family) applyFilters(ready, true);
+    else ready.restorePosition();
   } catch (error) {
     console.error('Approved facet index rejected:', error);
     state = 'unavailable';
     render();
+    ready.facetUnavailable();
   }
 }
 

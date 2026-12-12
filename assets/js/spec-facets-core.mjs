@@ -300,6 +300,16 @@ export function applySelection(rows, selection = {}) {
     (!selection.frequency || row.frequency === selection.frequency));
 }
 
+function compareQuantityKeys(left, right) {
+  const [a, aUnit] = left.split(':'), [b, bUnit] = right.split(':');
+  if (aUnit !== bUnit || !['F', 'ohm'].includes(aUnit)) return null;
+  if (a === '0e0' || b === '0e0') return Number(b === '0e0') - Number(a === '0e0');
+  const [aDigits, aPower] = a.split('e'), [bDigits, bPower] = b.split('e');
+  const scale = aDigits.length + Number(aPower) - bDigits.length - Number(bPower);
+  const width = Math.max(aDigits.length, bDigits.length);
+  return scale || aDigits.padEnd(width, '0').localeCompare(bDigits.padEnd(width, '0'));
+}
+
 function optionCounts(rows, key, labelKey = key) {
   const options = new Map();
   for (const row of rows) {
@@ -309,7 +319,9 @@ function optionCounts(rows, key, labelKey = key) {
     entry.count += 1;
     options.set(value, entry);
   }
-  return [...options.values()].sort((a, b) => a.label.localeCompare(b.label, 'ko', { numeric: true }));
+  return [...options.values()].sort((a, b) =>
+    (key === 'value' ? compareQuantityKeys(a.value, b.value) : null) ??
+    a.label.localeCompare(b.label, 'ko', { numeric: true }));
 }
 
 export function getStepOptions(rows, selection = {}) {

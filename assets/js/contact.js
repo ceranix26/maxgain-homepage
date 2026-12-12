@@ -14,6 +14,19 @@
     const params = new URLSearchParams(location.search);
     const partNumber = params.get('partNumber');
     const quoteMode = params.get('mode') === 'quote';
+    const source = params.get('source') || '';
+    const group = params.get('group') || '';
+    const manufacturerNames = {
+        'johanson-technology': 'Johanson Technology', 'johanson-dielectrics': 'Johanson Dielectrics',
+        'crystal-optech': 'Crystal-Optech', mentech: 'Mentech', viking: 'Viking',
+        'sjm-prewell': 'SJM Prewell', sumida: 'SUMIDA'
+    };
+    const manufacturerPath = /^\/manufacturers\/([a-z-]+)\/[a-z0-9-]+$/.exec(source);
+    const productContext = !quoteMode && !partNumber &&
+        ['product', 'quotation'].includes(params.get('mode')) &&
+        manufacturerPath && Object.hasOwn(manufacturerNames, manufacturerPath[1]) &&
+        group.trim() && group.length <= 120 && !/[\r\n]/.test(group)
+        ? { source, group, manufacturer: manufacturerNames[manufacturerPath[1]] } : null;
     let rows = quoteMode ? quoteList?.read() || [] : [];
     let sending = false;
     let completed = false;
@@ -43,7 +56,7 @@
             }
 
             const label = document.createElement('label');
-            label.textContent = message('수량', 'Quantity');
+            label.textContent = message('수량 (필수)', 'Quantity (required)');
             const input = document.createElement('input');
             input.type = 'text';
             input.inputMode = 'numeric';
@@ -106,6 +119,13 @@
                 renderQuote();
             }
         });
+    } else if (productContext) {
+        part.value = `${productContext.manufacturer} / ${productContext.group}`;
+        if (params.get('mode') === 'quotation') kind.value = 'quotation';
+        const link = document.getElementById('inquirySourceLink');
+        link.href = productContext.source;
+        link.textContent = part.value;
+        document.getElementById('inquirySource').hidden = false;
     } else if (partNumber) {
         part.value = partNumber.slice(0, part.maxLength);
         if (params.get('mode') === 'sourcing') {
@@ -125,6 +145,10 @@
         if (quoteMode && (!rows.length || rows.some(row => !quoteList.validQuantity(row.quantity)))) return;
 
         const body = new FormData(form);
+        if (productContext) {
+            const contextLine = '열어본 제품 소개: ' + new URL(productContext.source, location.origin).href;
+            body.set('message', notes.value + '\n\n' + contextLine);
+        }
         if (quoteMode) {
             body.set('inquiry_type', 'quotation');
             const items = rows.map((item, index) => [

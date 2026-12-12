@@ -1126,3 +1126,4 @@ body:not(:has(.hero)) .lang button:not(.active) {
         transition: none;
     }
 }
+body:not(:has(.hero)) .jt-detail-hero.rf-antenna-hero p { color: #e2e5e7; }
