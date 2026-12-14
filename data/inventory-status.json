@@ -1,6 +1,6 @@
 {
-  "updatedAt": "2026-12-11T23:00:07.031378+00:00",
-  "baseDate": "20261212",
+  "updatedAt": "2026-12-14T00:58:51.976645+00:00",
+  "baseDate": "20261214",
   "source": "ECOUNT",
   "totalPartNumbers": 13166,
   "items": {
@@ -10020,9 +10020,9 @@
       "stockLevel": "1,000+"
     },
     "502S47W472KV3E-****-SC": {
-      "status": "out-of-stock",
-      "label": "재고 없음",
-      "stockLevel": "재고 없음"
+      "status": "unknown",
+      "label": "재고 확인 필요",
+      "stockLevel": ""
     },
     "5032 1.8~3.3V 50MHz": {
       "status": "out-of-stock",
@@ -16125,9 +16125,9 @@
       "stockLevel": "재고 없음"
     },
     "C0603KRX7R8BB334": {
-      "status": "out-of-stock",
-      "label": "재고 없음",
-      "stockLevel": "재고 없음"
+      "status": "unknown",
+      "label": "재고 확인 필요",
+      "stockLevel": ""
     },
     "C0603X5R1E473K030BB": {
       "status": "out-of-stock",
@@ -39910,9 +39910,9 @@
       "stockLevel": "재고 없음"
     },
     "MCP6002T-I/SN": {
-      "status": "out-of-stock",
-      "label": "재고 없음",
-      "stockLevel": "재고 없음"
+      "status": "unknown",
+      "label": "재고 확인 필요",
+      "stockLevel": ""
     },
     "MCP6004-I/ST": {
       "status": "out-of-stock",
