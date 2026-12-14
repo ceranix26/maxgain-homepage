@@ -209,7 +209,7 @@ export function validateInventory(inventory) {
   for (const [partNumber, stock] of Object.entries(inventory.items)) {
     requireText(partNumber, 'inventory item key');
     requireKeys(stock, ['status', 'label', 'stockLevel'], ['status', 'label', 'stockLevel'], `inventory[${partNumber}]`);
-    if (!['in-stock', 'out-of-stock'].includes(stock.status)) throw new Error(`inventory[${partNumber}].status`);
+    if (!['in-stock', 'out-of-stock', 'unknown'].includes(stock.status)) throw new Error(`inventory[${partNumber}].status`);
     requireText(stock.label, `inventory[${partNumber}].label`);
     if (typeof stock.stockLevel !== 'string') throw new Error(`inventory[${partNumber}].stockLevel`);
   }
@@ -259,7 +259,7 @@ export function joinApprovedFacets(inventory, index, { expectedKind } = {}) {
       toleranceLabel: f.tolerance ? formatTolerance(f.tolerance) : undefined,
       frequency: f.frequency ? frequencyKey(f.frequency) : undefined,
       frequencyLabel: f.frequency ? `${decimalText(f.frequency.minMHz)}–${decimalText(f.frequency.maxMHz)} MHz` : undefined,
-      status: matched.some(entry => entry.value.status === 'in-stock') ? 'in-stock' : 'out-of-stock'
+      status: matched.some(entry => entry.value.status === 'in-stock') ? 'in-stock' : matched.some(entry => entry.value.status === 'unknown') ? 'unknown' : 'out-of-stock'
     });
   }
   counts.usable = rows.length;

@@ -330,6 +330,7 @@
     if (item.status === 'out-of-stock') return `<span class="stock-badge stock-out">${msg('재고 없음', 'Out of stock')}</span>`;
     return `<span class="stock-badge stock-unknown">${msg('재고 확인 필요', 'Availability unverified')}</span>`;
   }
+  let loadDisplay;
   function renderProductDetail(item) {
     quoteListStatus.textContent = '';
     workspace.classList.toggle('has-open-detail', Boolean(item) && detailOpen);
@@ -337,6 +338,7 @@
       productDetailContent.innerHTML = `<p>${msg('제품을 선택하면 상세 규격을 확인할 수 있습니다.', 'Select a product to view detailed specifications.')}</p>`;
       return;
     }
+    if (loadDisplay) loadDisplay(item.inventoryPartNumbers).catch(error => console.error('Catalog detail unavailable', error));
     const inStock = item.status === 'in-stock', details = getPartNumberDetails(item.partNumber), approved = approvedFacetForItem(item), display = displaySpecsForItem(item);
     const specs = details?.specs && typeof details.specs === 'object' && !Array.isArray(details.specs)
       ? Object.entries(details.specs).filter(([name, value]) => name && ['string', 'number', 'boolean'].includes(typeof value) && String(value).trim() !== '')
@@ -699,7 +701,7 @@
       inventorySource = inventoryData.items || {};
       loaded = true;
       refreshInventoryProducts();
-      window.__maxgainFacetSearchReady = { inventoryData, showFacetResults, setApprovedFacets, setDisplaySpecs, showNormalSearch: () => renderSearch(), restoredFacets: restored.facets, restorePosition, facetUnavailable() { renderSearch(true); restorePosition(); } };
+      window.__maxgainFacetSearchReady = { inventoryData, showFacetResults, setApprovedFacets, setDisplaySpecs, installDetailLoader(load) { loadDisplay=load; if(currentMatches.length) renderMatchedResults(); }, showNormalSearch: () => renderSearch(), restoredFacets: restored.facets, restorePosition, facetUnavailable() { renderSearch(true); restorePosition(); } };
       document.dispatchEvent(new Event('maxgain-facet-search-ready'));
       startFeaturedAutoSlide();
     } catch (error) {

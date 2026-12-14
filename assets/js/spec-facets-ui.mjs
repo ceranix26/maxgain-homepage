@@ -1,4 +1,5 @@
-import { applySelection, getStepOptions, joinApprovedFacets } from './spec-facets-core.mjs?v=ux-20261212';
+import { facets } from './catalog-parts.mjs?v=2';
+import { applySelection, getStepOptions, joinApprovedFacets } from './spec-facets-core.mjs?v=catalog-v2-1214';
 
 const status = document.getElementById('specFacetsStatus');
 const steps = document.getElementById('specFacetsSteps');
@@ -147,15 +148,7 @@ async function initialize() {
   if (!ready) return;
   document.removeEventListener('maxgain-facet-search-ready', initialize);
   try {
-    const response = await fetch('data/catalog-facet-index.v1.json', { cache: 'no-store' });
-    if (response.status === 404) {
-      state = 'ready';
-      render();
-      ready.facetUnavailable();
-      return;
-    }
-    if (!response.ok) throw new Error(`HTTP ${response.status}`);
-    const index = await response.json();
+    const index = await facets();
     const result = joinApprovedFacets(ready.inventoryData, index,
       { expectedKind: 'approved-catalog' });
     rows = ready.setApprovedFacets(index, result.rows);

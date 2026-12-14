@@ -1,19 +1,25 @@
 import { joinDisplaySpecs } from './catalog-display-specs-core.mjs?v=20261203-archive';
+import { catalog, shard } from './catalog-parts.mjs?v=2';
 
-async function initialize() {
+function initialize() {
   const ready = window.__maxgainFacetSearchReady;
   if (!ready) return;
   document.removeEventListener('maxgain-facet-search-ready', initialize);
-  try {
-    const response = await fetch('data/catalog-display-specs.v1.json', { cache: 'no-store' });
-    if (response.status === 404) return;
-    if (!response.ok) throw new Error(`HTTP ${response.status}`);
-    const joined = joinDisplaySpecs(ready.inventoryData, await response.json());
+  const loaded = new Set();
+  const joined = new Map();
+  ready.installDetailLoader(async parts => {
+    const {display} = await catalog();
+    const files = new Set(parts.filter(p => Object.hasOwn(display.lookup,p)).map(p => display.files[display.lookup[p]]));
+    const needed = [...files].filter(file => !loaded.has(file));
+    if (!needed.length) return;
+    for (const file of needed) {
+      const items = await shard(file);
+      const rows = joinDisplaySpecs(ready.inventoryData, {...display.header, items});
+      for (const [key,value] of rows) joined.set(key,value);
+      loaded.add(file);
+    }
     ready.setDisplaySpecs(joined);
-  } catch (error) {
-    console.error('Approved display specifications rejected:', error);
-  }
+  });
 }
-
 document.addEventListener('maxgain-facet-search-ready', initialize);
 initialize();
