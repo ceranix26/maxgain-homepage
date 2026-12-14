@@ -284,9 +284,6 @@
           ? '68 · Ni/Sn (RoHS)'
           : msg(`코드 ${original} · 설명 확인 필요`, `Code ${original} · interpretation unverified`);
       }
-      if (/^(?:voltage|length|width|thickness|end band)(?: |$)/.test(key) && /^\d+(?:\.\d+)?$/.test(raw)) {
-        raw += msg(' · 단위 확인 필요', ' · unit unverified');
-      }
       if (key === 'size' && /\(eia\)/i.test(name)) raw += ' (EIA)';
       if (key === 'web page link') continue;
       if (!name || !raw || seen.has(JSON.stringify([key, raw]))) continue;
