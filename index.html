@@ -49,10 +49,17 @@
                             data-en="Through electronic component distribution and global sourcing,">전자부품 유통과 글로벌 소싱을 통해</span><br>
                         <span data-ko="고객의 안정적인 조달을 지원합니다."
                             data-en="we support reliable procurement for our customers.">고객의 안정적인 조달을 지원합니다.</span></p>
-                    <div class="hero-actions"><a class="btn btn-outline" href="/product-search"
-                            data-ko="제품 검색" data-en="Search Products">제품 검색</a>
-                        <a class="btn btn-outline" href="/product-search#specFacetsTitle"
-                            data-ko="규격으로 찾기" data-en="Find by specifications">규격으로 찾기</a></div>
+                    <form class="home-product-search" action="/product-search" method="get" role="search" aria-labelledby="homeSearchLabel">
+                        <label id="homeSearchLabel" for="homeKeyword" data-ko="제품 검색" data-en="Product search">제품 검색</label>
+                        <div class="home-search-row">
+                            <input id="homeKeyword" name="q" type="search" required spellcheck="false"
+                                placeholder="품번, 이전 품번, 제조사, 규격값" data-placeholder-ko="품번, 이전 품번, 제조사, 규격값"
+                                data-placeholder-en="Part number, previous part number, manufacturer or spec">
+                            <button type="submit" class="btn btn-primary" data-ko="검색" data-en="Search">검색</button>
+                        </div>
+                    </form>
+                    <a class="home-spec-link" href="/product-search#specFacetsTitle"
+                        data-ko="규격으로 찾기" data-en="Find by specifications">규격으로 찾기</a>
                     <div class="hero-features">
                         <div><b data-ko="전자부품 유통" data-en="Distribution">전자부품 유통</b><span data-ko="다양한 제품 포트폴리오"
                                 data-en="Broad product portfolio">다양한 제품 포트폴리오</span></div>

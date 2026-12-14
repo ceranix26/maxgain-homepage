@@ -13,9 +13,18 @@
   const narrowDetail = window.matchMedia('(max-width: 1049px)');
   let restored = {};
   try { restored = JSON.parse(sessionStorage.getItem(searchStateKey)) || {}; } catch {}
-  const linkedFamily = new URLSearchParams(location.search).get('family');
+  const params = new URLSearchParams(location.search);
+  const linkedFamily = params.get('family');
+  const linkedKeyword = params.get('q');
   const navigation = performance.getEntriesByType('navigation')[0]?.type;
-  if (linkedFamily !== null && (navigation === 'navigate' || !restored.facets?.family)) {
+  const returning = navigation === 'reload' || navigation === 'back_forward';
+  const entryState = returning && (history.state?.productSearch ||
+    (restored.url === location.href && restored));
+  if (entryState) {
+    restored = entryState;
+  } else if (linkedKeyword !== null) {
+    restored = { keyword: linkedKeyword.trim() };
+  } else if (linkedFamily !== null) {
     restored = { facets: { family: linkedFamily } };
   }
   let pageSize = restored.pageSize === 50 ? 50 : 25;
@@ -30,12 +39,12 @@
 
   function rememberSearch() {
     if (!loaded) return;
-    try {
-      sessionStorage.setItem(searchStateKey, JSON.stringify({
-        keyword: searchTerm, facets: facetSelection, pageSize, page: currentPage,
-        selected: selectedPartNumber, detailOpen, top: window.scrollY
-      }));
-    } catch {}
+    const state = {
+      url: location.href, keyword: searchTerm, facets: facetSelection, pageSize, page: currentPage,
+      selected: selectedPartNumber, detailOpen, top: window.scrollY
+    };
+    try { sessionStorage.setItem(searchStateKey, JSON.stringify(state)); } catch {}
+    try { history.replaceState({ ...history.state, productSearch: state }, ''); } catch {}
   }
   function restorePosition() {
     if (Number.isFinite(restored.top)) {
