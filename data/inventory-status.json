@@ -1,6 +1,6 @@
 {
-  "updatedAt": "2026-12-14T23:00:07.797039+00:00",
-  "baseDate": "20261215",
+  "updatedAt": "2026-12-15T23:00:07.236841+00:00",
+  "baseDate": "20261216",
   "source": "ECOUNT",
   "totalPartNumbers": 13166,
   "items": {
@@ -7527,7 +7527,7 @@
     "2N7002": {
       "status": "in-stock",
       "label": "재고 있음",
-      "stockLevel": "소량"
+      "stockLevel": "100+"
     },
     "2N7002-7-F": {
       "status": "out-of-stock",
@@ -11767,7 +11767,7 @@
     "ACMS322513A600(S)": {
       "status": "in-stock",
       "label": "재고 있음",
-      "stockLevel": "100+"
+      "stockLevel": "1,000+"
     },
     "ACPL-217-50BE": {
       "status": "out-of-stock",
@@ -39940,9 +39940,9 @@
       "stockLevel": "재고 없음"
     },
     "MCP7940N-I/SN": {
-      "status": "out-of-stock",
-      "label": "재고 없음",
-      "stockLevel": "재고 없음"
+      "status": "in-stock",
+      "label": "재고 있음",
+      "stockLevel": "100+"
     },
     "MCR100-6-A": {
       "status": "out-of-stock",
@@ -46397,7 +46397,7 @@
     "QSCP251Q1R5B1GV004T": {
       "status": "in-stock",
       "label": "재고 있음",
-      "stockLevel": "500+"
+      "stockLevel": "1,000+"
     },
     "QSCP251Q1R8B1GV003T": {
       "status": "in-stock",
@@ -53745,9 +53745,9 @@
       "stockLevel": "재고 없음"
     },
     "SRP1770TA-101M": {
-      "status": "out-of-stock",
-      "label": "재고 없음",
-      "stockLevel": "재고 없음"
+      "status": "in-stock",
+      "label": "재고 있음",
+      "stockLevel": "소량"
     },
     "SRP6060FA-5R6M": {
       "status": "out-of-stock",
@@ -56670,9 +56670,9 @@
       "stockLevel": "재고 없음"
     },
     "TSM2313CX": {
-      "status": "out-of-stock",
-      "label": "재고 없음",
-      "stockLevel": "재고 없음"
+      "status": "in-stock",
+      "label": "재고 있음",
+      "stockLevel": "100+"
     },
     "TSOM MODULE": {
       "status": "out-of-stock",
