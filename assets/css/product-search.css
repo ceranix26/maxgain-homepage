@@ -389,19 +389,18 @@ body.search-page .search-box .quote-list-link {
   text-decoration: underline;
   text-underline-offset: 4px;
 }
-.product-row-button, .product-detail-part strong, .linked-stock strong { user-select: text; font-variant-numeric: tabular-nums; }
+.product-row-button, .product-detail-part strong { user-select: text; font-variant-numeric: tabular-nums; }
 .product-row-button:hover { text-decoration: underline; text-underline-offset: .2rem; }
 body.search-page .product-detail-part { gap: 2px; margin-bottom: 8px; }
-.product-detail-stock { display: flex; align-items: center; gap: 8px; margin: 0; }
+.product-detail-stock { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 0; }
 #productDetailContent .product-detail-stock .stock-in { color: #076733; }
 #productDetailContent .product-detail-stock .stock-out { color: #a73b32; }
 .stock-level { font-weight: 700; }
 .detail-stock-date, .result-availability small { color: #53616b; font-size: .79rem; }
 .result-availability small { display: block; margin-top: 4px; line-height: 1.4; }
-.linked-parts { padding-block: .75rem; border-bottom: 1px solid var(--line); }
-.linked-stock { display: flex; flex-wrap: wrap; align-items: baseline; gap: 3px 12px; }
-.linked-stock small { width: 100%; font-weight: 700; color: #53616b; }
-.linked-parts p, .product-detail-candidates p { margin-top: 6px; font-size: .86rem; line-height: 1.5; color: #53616b; }
+.product-detail-part.linked-part strong { font-size: 1rem; }
+.product-detail-overview-info:has(.linked-part) .product-detail-stock { margin-top: 12px; }
+.product-detail-candidates p { margin-top: 6px; font-size: .86rem; line-height: 1.5; color: #53616b; }
 .product-detail-panel .quote-list-status { color: #14623e; font-weight: 600; margin-bottom: .5rem; }
 .search-page .quote-actions .btn, .search-page .quote-actions a { min-height: 44px; padding: 8px 12px; font-size: .9rem; text-align: center; }
 .search-page .quote-actions button { background: white; }

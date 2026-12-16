@@ -1,4 +1,5 @@
-import { createKeywordMatcher, familyLabel } from './product-keywords.mjs?vert=20261216';
+import { createKeywordMatcher, familyLabel } from './product-keywords.mjs?v=stock-20261216';
+import { groupStock } from './spec-facets-core.mjs?v=stock-20261216';
 
 (() => {
   const $ = id => document.getElementById(id), keywordInput = $('keyword'), summary = $('searchSummary'), results = $('results'), featuredTrack = $('featuredTrack'), featuredViewport = $('featuredViewport');
@@ -186,7 +187,6 @@ import { createKeywordMatcher, familyLabel } from './product-keywords.mjs?vert=2
       product.partNumbers.push(partNumber);
       product.inventoryPartNumbers.push(partNumber);
       product.stockEntries.push({
-        partNumber,
         status: info?.status,
         stockLevel: info?.stockLevel || ''
       });
@@ -200,7 +200,12 @@ import { createKeywordMatcher, familyLabel } from './product-keywords.mjs?vert=2
           ? partNumbers.primary.trim() : product.partNumber);
       product.partNumber = declaredPrimary;
       product.partNumbers.push(declaredPrimary);
-      product.partNumbers.push(...(Array.isArray(partNumbers?.legacy) ? partNumbers.legacy : []));
+      const approved = approvedFacetForItem(product);
+      const catalogLegacy = approved && !approved.synthetic && approved.row.canonicalPartNumber === declaredPrimary
+        ? approved.row.legacyPartNumbers : [];
+      const legacy = [...(Array.isArray(partNumbers?.legacy) ? partNumbers.legacy : []), ...catalogLegacy];
+      product.legacyKeys = new Set(legacy.map(partNumberKey).filter(key => key && key !== partNumberKey(declaredPrimary)));
+      product.partNumbers.push(...legacy);
       product.partNumbers.push(...(Array.isArray(partNumbers?.aliases) ? partNumbers.aliases : []));
       product.partNumbers.push(...(aliasesByPrimary.get(partNumberKey(declaredPrimary)) || []));
       product.partNumbers = [...new Map(product.partNumbers
@@ -208,11 +213,9 @@ import { createKeywordMatcher, familyLabel } from './product-keywords.mjs?vert=2
         .map(value => [partNumberKey(value), value.trim()])).values()];
       product.searchTerms = [...new Set(product.partNumbers.map(normalize))];
       product.normalized = normalize(declaredPrimary);
-      // Availability is keyed to the published part number. Linked numbers
-      // are searchable together, but they are not necessarily interchangeable.
-      const primary = product.stockEntries.find(entry => entry.partNumber === declaredPrimary);
-      product.status = primary?.status || 'unknown';
-      product.stockLevel = primary?.stockLevel || '';
+      // These are different names for one product. Candidate part numbers never enter the group.
+      Object.assign(product, groupStock(product.stockEntries));
+      delete product.stockEntries;
     }
     if (!exclusionDiagnosticLogged) {
       console.info(`Excluded non-product entries: ${excludedPartNumbers.size}`);
@@ -395,20 +398,17 @@ import { createKeywordMatcher, familyLabel } from './product-keywords.mjs?vert=2
     if (related) query.set('related', related);
     return '/contact?' + query;
   }
-  function stockFor(item, part) {
-    return item.stockEntries.find(entry => entry.partNumber === part) || { status: 'unknown' };
-  }
-  function linkedStock(item, legacy) {
-    const rows = item.partNumbers.filter(part => partNumberKey(part) !== partNumberKey(item.partNumber));
-    if (!rows.length) return '';
+  function linkedNumbers(item) {
+    const numbers = item.partNumbers.filter(part => partNumberKey(part) !== partNumberKey(item.partNumber));
     const requested = requestedPart(item);
-    return `<div class="linked-parts">${rows.map(part => {
-      const entry = stockFor(item, part);
-      const label = legacy.some(value => partNumberKey(value) === partNumberKey(part))
-        ? msg('이전 품번', 'Previous part number') : msg('연결된 품번', 'Linked part number');
-      return `<div class="linked-stock"><small>${label}${requested === part ? msg(' · 요청 품번', ' · Requested') : ''}</small>
-        <strong>${esc(part)}</strong><div>${stockBadge(entry)} ${entry.status === 'in-stock' ? esc(entry.stockLevel) : ''}</div></div>`;
-    }).join('')}<p>${msg('품번별 재고입니다. 대체 공급 가능 여부는 문의해 주세요.', 'Availability is shown separately. Please ask us to confirm interchangeability.')}</p></div>`;
+    return numbers.map(part => {
+      const label = item.legacyKeys.has(partNumberKey(part))
+        ? msg('이전 품번 (Legacy)', 'Legacy part number') : msg('연결된 품번', 'Linked part number');
+      return `<div class="product-detail-part linked-part">
+        <span>${label}${requested === part ? msg(' · 요청 품번', ' · Requested') : ''}</span>
+        <strong>${esc(part)}</strong>
+      </div>`;
+    }).join('');
   }
   let loadDisplay, clearFilters;
   function renderProductDetail(item) {
@@ -448,9 +448,6 @@ import { createKeywordMatcher, familyLabel } from './product-keywords.mjs?vert=2
       ['manufacturer', msg('제조사', 'Manufacturer'), approved?.row.manufacturer || display?.manufacturer || manufacturerMap[partNumberKey(item.partNumber)] || details?.manufacturer],
       ['category', msg('카테고리', 'Category'), localizedFamily(approved?.row.family || details?.category)]
     ].filter(([, , value]) => typeof value === 'string' && value.trim());
-    const legacyPartNumbers = Array.isArray(details?.partNumbers?.legacy)
-      ? details.partNumbers.legacy.filter(value => typeof value === 'string' && value.trim())
-      : [];
     const getDocument = document => {
       const url = typeof document?.url === 'string' ? document.url.trim() : '';
       try {
@@ -566,23 +563,25 @@ import { createKeywordMatcher, familyLabel } from './product-keywords.mjs?vert=2
     const productImage = safeImageSource
       ? `<div style="display:grid;justify-items:end;gap:4px;max-width:160px;min-width:0"><img class="product-detail-image" src="${esc(safeImageSource)}" alt="${esc(`${item.partNumber} ${msg('제품 이미지', 'product image')}`)}">${imageLabels.map(label => `<small>${esc(label)}</small>`).join('')}</div>`
       : '';
-    const linked = linkedStock(item, legacyPartNumbers);
+    const linked = linkedNumbers(item);
     const candidateTitle = msg('관련 품번 후보', 'Related part numbers');
     productDetailContent.innerHTML = `
       <div class="product-detail-overview${productImage ? ' has-product-image' : ''}">
         <div class="product-detail-overview-info">
           <div class="product-detail-part">
-            <span>${linked ? msg('대표 품번', 'Primary part number') : msg('품번', 'Part number')}</span>
+            <span>${item.legacyKeys.size ? msg('대표 품번 (GPN)', 'Global part number (GPN)') : msg('품번', 'Part number')}</span>
             <strong>${esc(item.partNumber)}</strong>
           </div>
-          <div class="product-detail-stock">${stockBadge(item)}
-            ${inStock && item.stockLevel ? `<span class="stock-level">${esc(item.stockLevel)}</span>` : ''}
+          ${linked}
+          <div class="product-detail-stock">
+            ${linked ? `<span class="stock-label">${msg('통합 재고', 'Shared stock')}</span>` : ''}
+            ${stockBadge(item)}
+            ${inStock && item.stockLevel ? `<span class="stock-level">${esc(item.stockLevel === "소량" ? msg("소량", "Limited stock") : item.stockLevel)}</span>` : ''}
           </div>
           ${inventoryDate ? `<small class="detail-stock-date">${msg('재고 기준', 'Stock as of')} ${esc(inventoryTimestamp())} (KST)</small>` : ''}
         </div>
         ${productImage}
       </div>
-      ${linked}
       <div class="quote-actions">
         <a class="detail-inquiry" href="${esc(inquiryURL(item))}">${msg('이 품목 견적 문의', 'Request a quote for this part')}</a>
         <button type="button" class="btn btn-outline" id="addQuoteItem">${msg('견적 목록에 담기', 'Add to quote list')}</button>
@@ -706,9 +705,7 @@ import { createKeywordMatcher, familyLabel } from './product-keywords.mjs?vert=2
     results.innerHTML = `<table class="results-table"><thead><tr>${headers.map(header => `<th scope="col">${header}</th>`).join('')}</tr></thead><tbody>${records.map(({ item, meta }) => {
       const selectedRow = item.partNumber === selectedPartNumber;
       const part = requestedPart(item);
-      const stock = stockFor(item, part);
-      const other = item.stockEntries.some(entry => entry.partNumber !== part && entry.status === 'in-stock');
-      const stockHint = other ? msg('연결 품번 재고 있음', 'Linked part in stock') : '';
+      const stockHint = item.partNumbers.length > 1 ? msg('통합 재고', 'Shared stock') : '';
       return `<tr class="${selectedRow ? 'is-selected' : ''}">
         <td class="result-part"><button class="product-row-button" type="button" data-part-number="${esc(item.partNumber)}" aria-pressed="${selectedRow}" aria-controls="searchDetail">${esc(part)}</button></td>
         <td class="result-manufacturer">${esc(meta.manufacturer || msg('제조사 미등록', 'Manufacturer not listed'))}</td>
@@ -717,7 +714,7 @@ import { createKeywordMatcher, familyLabel } from './product-keywords.mjs?vert=2
           <span class="mobile-manufacturer">${esc(meta.manufacturer || msg('제조사 미등록', 'Manufacturer not listed'))} · </span>
           <span class="result-category">${esc(meta.category)}${meta.category && meta.specSummary ? ' · ' : ''}</span><span class="result-spec-summary">${esc(meta.specSummary || (!meta.category && msg('제품 정보 미등록', 'Product information unavailable')) || '')}</span>
         </td>
-        <td class="result-availability">${stockBadge(stock)}${stockHint ? `<small>${stockHint}</small>` : ''}</td>
+        <td class="result-availability">${stockBadge(item)}${stockHint ? `<small>${stockHint}</small>` : ''}</td>
       </tr>`;
     }).join('')}</tbody></table>`;
     renderProductDetail(visible.find(item => item.partNumber === selectedPartNumber) || null);
@@ -835,7 +832,7 @@ import { createKeywordMatcher, familyLabel } from './product-keywords.mjs?vert=2
     try {
       const modules = Promise.allSettled([
         import('./catalog-display-specs-ui.mjs?v=ux-20261216'),
-        import('./spec-facets-ui.mjs?v=ux-20261216')
+        import('./spec-facets-ui.mjs?v=stock-20261216')
       ]);
       const inventoryPromise = fetch('data/inventory-status.json').then(async response => {
         if (!response.ok) throw new Error(`HTTP ${response.status}`);

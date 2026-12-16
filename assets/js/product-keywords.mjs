@@ -1,4 +1,4 @@
-import { canonicalDecimal } from './spec-facets-core.mjs?v=catalog-v2-1214';
+import { canonicalDecimal } from './spec-facets-core.mjs?v=stock-20261216';
 
 // Keep the original, approved family key for links and filtering in either language.
 const englishNames = new Map([

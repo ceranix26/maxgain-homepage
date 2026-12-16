@@ -4,7 +4,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { runInNewContext } from 'node:vm';
 import { createKeywordMatcher, familyLabel } from '../assets/js/product-keywords.mjs';
-import { canonicalDecimal } from '../assets/js/spec-facets-core.mjs';
+import { canonicalDecimal, groupStock } from '../assets/js/spec-facets-core.mjs';
 
 test('same capacitance across units, without numeric substring matches', () => {
   const row = { family: 'MLCC', value: canonicalDecimal('1e-9') + ':F' };
@@ -63,4 +63,16 @@ test('quote list keeps the requested part, related number and even invalid draft
     assert.equal(list.read()[0].quantity, value);
     assert.equal(list.read()[0].partNumber, 'REQUESTED');
   }
+});
+
+test('GPN and Legacy share availability and retain the published band without adding bands', () => {
+  const available = stockLevel => ({status: 'in-stock', stockLevel});
+  const empty = {status: 'out-of-stock', stockLevel: '재고 없음'};
+  const unknown = {status: 'unknown', stockLevel: ''};
+  assert.deepEqual(groupStock([empty, available('1,000+')]), available('1,000+'));
+  assert.deepEqual(groupStock([available('1,000+'), empty]), available('1,000+'));
+  assert.deepEqual(groupStock([available('500+'), available('1,000+')]), available('500+'));
+  assert.deepEqual(groupStock([available(''), available('100+')]), available('100+'));
+  assert.deepEqual(groupStock([unknown, empty]), unknown);
+  assert.deepEqual(groupStock([empty, empty]), {status: 'out-of-stock', stockLevel: ''});
 });

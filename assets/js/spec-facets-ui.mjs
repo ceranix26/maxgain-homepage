@@ -1,6 +1,6 @@
 import { facets } from './catalog-parts.mjs?v=ux-20261216';
-import { applySelection, getStepOptions, joinApprovedFacets } from './spec-facets-core.mjs?v=catalog-v2-1214';
-import { familyLabel, familyMatches } from './product-keywords.mjs?vert=20261216';
+import { applySelection, getStepOptions, joinApprovedFacets } from './spec-facets-core.mjs?v=stock-20261216';
+import { familyLabel, familyMatches } from './product-keywords.mjs?v=stock-20261216';
 
 const status = document.getElementById('specFacetsStatus');
 const steps = document.getElementById('specFacetsSteps');

@@ -233,6 +233,17 @@ function isApprovedAlias(alias) {
     alias.evidence.every(evidence => evidence.reviewStatus === 'APPROVED');
 }
 
+// The inventory feed publishes bands, not quantities. Retain the first
+// populated in-stock band in feed order, just as the part search does.
+export function groupStock(entries) {
+  if (entries.some(entry => entry.status === 'in-stock')) {
+    const band = entries.find(entry => entry.status === 'in-stock' && entry.stockLevel);
+    return {status: 'in-stock', stockLevel: band?.stockLevel || ''};
+  }
+  const out = entries.length > 0 && entries.every(entry => entry.status === 'out-of-stock');
+  return {status: out ? 'out-of-stock' : 'unknown', stockLevel: ''};
+}
+
 export function joinApprovedFacets(inventory, index, { expectedKind } = {}) {
   validateInventory(inventory);
   validateFacetIndex(index, { expectedKind });
@@ -241,13 +252,16 @@ export function joinApprovedFacets(inventory, index, { expectedKind } = {}) {
   const counts = { catalogRecords: Object.keys(index.items).length, unreviewed: 0, noActiveInventoryMatch: 0, usable: 0 };
   for (const [canonicalPartNumber, item] of Object.entries(index.items)) {
     if (!isSelectable(item)) { counts.unreviewed += 1; continue; }
-    const matched = [...new Set([canonicalPartNumber, ...item.aliases.filter(isApprovedAlias).map(alias => alias.partNumber)].map(partKey))]
+    // A verified Legacy number remains searchable even without its own stock record.
+    const legacyPartNumbers = item.aliases.filter(isApprovedAlias).map(alias => alias.partNumber);
+    const matched = [...new Set([canonicalPartNumber, ...legacyPartNumbers].map(partKey))]
       .map(key => stock.get(key)).filter(Boolean);
     if (!matched.length) { counts.noActiveInventoryMatch += 1; continue; }
     const f = item.facets;
     const quantity = f.capacitance || f.resistance;
     rows.push({
       canonicalPartNumber,
+      legacyPartNumbers,
       inventoryPartNumbers: matched.map(entry => entry.part),
       manufacturer: item.manufacturer,
       family: f.family.normalized,
@@ -259,7 +273,7 @@ export function joinApprovedFacets(inventory, index, { expectedKind } = {}) {
       toleranceLabel: f.tolerance ? formatTolerance(f.tolerance) : undefined,
       frequency: f.frequency ? frequencyKey(f.frequency) : undefined,
       frequencyLabel: f.frequency ? `${decimalText(f.frequency.minMHz)}–${decimalText(f.frequency.maxMHz)} MHz` : undefined,
-      status: matched.some(entry => entry.value.status === 'in-stock') ? 'in-stock' : matched.some(entry => entry.value.status === 'unknown') ? 'unknown' : 'out-of-stock'
+      status: groupStock(matched.map(entry => entry.value)).status
     });
   }
   counts.usable = rows.length;
