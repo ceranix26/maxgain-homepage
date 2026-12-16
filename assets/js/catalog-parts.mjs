@@ -1,9 +1,24 @@
 const base = 'data/catalog-v2/';
 let edition;
+async function catalogBytes(url, options) {
+  // A connection switch may interrupt the response body as well as the request.
+  async function read() {
+    const response = await fetch(url, options);
+    if (!response.ok) throw Error('Catalog file ' + response.status);
+    return response.arrayBuffer();
+  }
+  try {
+    return await read();
+  } catch (error) {
+    if (!(error instanceof TypeError)) throw error;
+    await new Promise(resolve => setTimeout(resolve, 250));
+    return read();
+  }
+}
+
 async function loadManifest() {
-  const response = await fetch(base + 'catalog-parts.v2.json', {cache:'no-store'});
-  if (!response.ok) throw Error('Catalog manifest ' + response.status);
-  const manifest = await response.json();
+  const bytes = await catalogBytes(base + 'catalog-parts.v2.json', {cache: 'no-store'});
+  const manifest = JSON.parse(new TextDecoder().decode(bytes));
   if (manifest.version !== 2) throw Error('Invalid catalog version');
   return manifest;
 }
@@ -14,9 +29,7 @@ const cache = new Map();
 export function shard(file) {
   if (!/^(display|facet)-[a-f0-9]{64}\.json$/.test(file)) throw Error('Invalid part file');
   if (!cache.has(file)) cache.set(file, (async () => {
-    const response = await fetch(base + file);
-    if (!response.ok) throw Error('Catalog file ' + response.status);
-    const bytes = await response.arrayBuffer();
+    const bytes = await catalogBytes(base + file);
     const hash = new Uint8Array(await crypto.subtle.digest('SHA-256', bytes));
     if (!file.includes(Array.from(hash, n => n.toString(16).padStart(2,'0')).join(''))) throw Error('Invalid catalog digest');
     return JSON.parse(new TextDecoder().decode(bytes));

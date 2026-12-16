@@ -12,21 +12,32 @@
     const reviewStatus = document.getElementById('quoteReviewStatus');
     const quoteList = window.maxgainQuoteList;
     const params = new URLSearchParams(location.search);
-    const partNumber = params.get('partNumber');
-    const quoteMode = params.get('mode') === 'quote';
+
+    function queryText(key, limit) {
+        const value = params.get(key) || '';
+        return value.length <= limit && !/[\r\n]/.test(value) ? value.trim() : '';
+    }
+
+    const mode = params.get('mode');
+    const quoteMode = mode === 'quote';
+    const partNumber = queryText('partNumber', part.maxLength);
+    const requirements = mode === 'sourcing' ? queryText('requirements', part.maxLength) : '';
+    const related = partNumber && !requirements ? queryText('related', 120) : '';
+    const relatedPart = document.getElementById('relatedPart');
+    const productLink = document.getElementById('inquirySourceLink');
+    const quoteHint = document.getElementById('quoteHint');
     const source = params.get('source') || '';
-    const group = params.get('group') || '';
+    const group = queryText('group', 120);
+    const groupEn = queryText('groupEn', 120) || group;
     const manufacturerNames = {
         'johanson-technology': 'Johanson Technology', 'johanson-dielectrics': 'Johanson Dielectrics',
         'crystal-optech': 'Crystal-Optech', mentech: 'Mentech', viking: 'Viking',
         'sjm-prewell': 'SJM Prewell', sumida: 'SUMIDA'
     };
-    const manufacturerPath = /^\/manufacturers\/([a-z-]+)\/[a-z0-9-]+$/.exec(source);
-    const productContext = !quoteMode && !partNumber &&
-        ['product', 'quotation'].includes(params.get('mode')) &&
-        manufacturerPath && Object.hasOwn(manufacturerNames, manufacturerPath[1]) &&
-        group.trim() && group.length <= 120 && !/[\r\n]/.test(group)
-        ? { source, group, manufacturer: manufacturerNames[manufacturerPath[1]] } : null;
+    const manufacturerPath = /^\/manufacturers\/([a-z-]+)(?:\/([a-z0-9-]+))?$/.exec(source);
+    const manufacturer = !partNumber && ['product', 'quotation'].includes(mode) &&
+        manufacturerPath && Object.hasOwn(manufacturerNames, manufacturerPath[1])
+        ? manufacturerNames[manufacturerPath[1]] : '';
     let rows = quoteMode ? quoteList?.read() || [] : [];
     let sending = false;
     let completed = false;
@@ -36,6 +47,60 @@
         reviewStatus.textContent = saved ? '' :
             message('목록을 이 탭에 저장하지 못했습니다.', 'Could not save the list in this tab.');
     }
+
+    function showError(input) {
+        let error = document.getElementById(input.id + '-error');
+        if (input.validity.valid) {
+            error?.remove();
+            input.removeAttribute('aria-invalid');
+            input.removeAttribute('aria-errormessage');
+            return;
+        }
+
+        if (!error) {
+            error = document.createElement('small');
+            error.id = input.id + '-error';
+            error.className = 'field-error';
+            error.setAttribute('role', 'alert');
+            input.closest('.field, .quote-item-quantity').append(error);
+            input.setAttribute('aria-invalid', 'true');
+            input.setAttribute('aria-errormessage', error.id);
+        }
+        let text = message('필수 항목입니다.', 'This field is required.');
+        if (input.validity.customError) text = input.validationMessage;
+        else if (input.validity.typeMismatch) text = message('이메일 주소를 확인해 주세요.', 'Check your email address.');
+        else if (input.type === 'checkbox') text = message('문의하려면 동의가 필요합니다.', 'Consent is required to send your inquiry.');
+        if (error.textContent !== text) error.textContent = text;
+    }
+
+    function checkQuantity(input) {
+        let problem = '';
+        if (input.value && !quoteList.validQuantity(input.value)) {
+            const misplacedComma = input.value.includes(',') && quoteList.validQuantity(input.value.replaceAll(',', ''));
+            problem = misplacedComma
+                ? message('쉼표는 세 자리마다 넣어 주세요. 예) 1000 또는 1,000', 'Group digits in threes. Example: 1000 or 1,000.')
+                : message('1부터 999,999,999까지 정수로 입력하세요. 예) 1000', 'Enter a whole number from 1 to 999,999,999. Example: 1000.');
+        }
+        input.setCustomValidity(problem);
+        if (problem || input.hasAttribute('aria-invalid')) showError(input);
+    }
+
+    function checkRequired(input) {
+        if (input.type === 'text' || input.type === 'textarea') {
+            input.setCustomValidity(input.required && input.value && !input.value.trim()
+                ? message('공백만 입력할 수 없습니다.', 'Enter more than just spaces.') : '');
+        }
+        if (input.hasAttribute('aria-invalid')) showError(input);
+    }
+
+    form.addEventListener('invalid', event => showError(event.target), true);
+    form.addEventListener('input', event => {
+        if (!list.contains(event.target) && event.target !== quantity) checkRequired(event.target);
+    });
+    form.addEventListener('focusout', event => {
+        const input = event.target;
+        if (input.willValidate && !input.validity.valid) showError(input);
+    });
 
     function renderQuote() {
         document.getElementById('quoteEmpty').hidden = rows.length !== 0;
@@ -47,7 +112,7 @@
             const info = document.createElement('div');
             info.className = 'quote-item-info';
             const name = document.createElement('strong');
-            name.textContent = item.partNumber;
+            name.textContent = item.related ? message('요청 품번 ', 'Requested part ') + item.partNumber : item.partNumber;
             info.append(name);
             if (item.manufacturer) {
                 const manufacturer = document.createElement('small');
@@ -55,21 +120,31 @@
                 info.append(manufacturer);
             }
 
+            if (item.related) {
+                const reference = document.createElement('small');
+                reference.textContent = message('연결된 품번 ', 'Related part ') + item.related;
+                info.append(reference);
+            }
+
+            const field = document.createElement('div');
+            field.className = 'quote-item-quantity';
             const label = document.createElement('label');
-            label.textContent = message('수량 (필수)', 'Quantity (required)');
+            label.textContent = message('수량 *', 'Quantity *');
             const input = document.createElement('input');
+            label.htmlFor = input.id = row.id + '-quantity';
             input.type = 'text';
             input.inputMode = 'numeric';
-            input.maxLength = 9;
-            input.pattern = '[1-9][0-9]{0,8}';
+            input.maxLength = 50;
             input.required = true;
             input.value = item.quantity;
             input.setAttribute('aria-label', message(item.partNumber + ' 수량', item.partNumber + ' quantity'));
             input.addEventListener('input', () => {
-                item.quantity = quoteList.validQuantity(input.value) ? input.value : '';
+                item.quantity = quoteList.normalizeQuantity(input.value);
                 saveQuote();
+                checkQuantity(input);
             });
-            label.append(input);
+            input.addEventListener('blur', () => { input.value = item.quantity; });
+            field.append(label, input);
 
             const remove = document.createElement('button');
             remove.className = 'btn btn-outline';
@@ -83,10 +158,47 @@
                 (list.children[index]?.querySelector('input') || list.lastElementChild?.querySelector('input') ||
                     review.querySelector('a')).focus();
             });
-            row.append(info, label, remove);
+            row.append(info, field, remove);
             list.append(row);
+            checkQuantity(input);
         });
         button.disabled = sending || completed || !rows.length;
+    }
+
+    function updateRequirements() {
+        const sourcing = kind.value === 'sourcing';
+        part.required = sourcing;
+        relatedPart.hidden = !related || related === partNumber || part.value !== partNumber;
+        relatedPart.textContent = relatedPart.hidden ? '' : message('연결된 품번 ', 'Related part ') + related;
+        if (relatedPart.hidden) part.removeAttribute('aria-describedby');
+        else part.setAttribute('aria-describedby', relatedPart.id);
+        if (sourcing) {
+            part.labels[0].textContent = message('필요한 사양 또는 품번 *', 'Required specifications or part number *');
+        } else if (!relatedPart.hidden) {
+            part.labels[0].textContent = message('요청 품번', 'Requested part number');
+        } else {
+            part.labels[0].textContent = message('제조사 / 품번 / 필요한 사양', 'Manufacturer / part number / specifications');
+        }
+
+        // Preserve general inquiries without a quantity. A complete quote can supply its own message.
+        const hasRequest = part.value.trim() && part.value.trim() !== productLink.textContent;
+        // In a single quote preserve free-form estimates, but flag malformed grouped numbers.
+        if (quoteList && kind.value === 'quotation' && /^[0-9,]+$/.test(quantity.value) && quantity.value.includes(',')) {
+            checkQuantity(quantity);
+        } else {
+            quantity.setCustomValidity('');
+            if (quantity.hasAttribute('aria-invalid')) showError(quantity);
+        }
+        const singleQuote = kind.value === 'quotation' && hasRequest && quoteList?.validQuantity(quantity.value);
+        quoteHint.hidden = quoteMode || kind.value !== 'quotation' || !!singleQuote;
+        if (quoteHint.hidden) notes.removeAttribute('aria-describedby');
+        else notes.setAttribute('aria-describedby', quoteHint.id);
+        notes.required = !quoteMode && !singleQuote;
+        notes.labels[0].textContent = notes.required
+            ? message('문의 내용 *', 'Message *')
+            : message('추가 요청 사항 (선택)', 'Additional requests (optional)');
+        checkRequired(part);
+        checkRequired(notes);
     }
 
     if (quoteMode) {
@@ -95,11 +207,10 @@
         document.getElementById('singleQuantityField').hidden = quantity.disabled = true;
         kind.value = 'quotation';
         kind.disabled = true;
-        notes.required = false;
-        const notesLabel = notes.labels[0];
-        notesLabel.dataset.ko = '추가 요청 사항';
-        notesLabel.dataset.en = 'Additional requests';
-        notesLabel.textContent = message(notesLabel.dataset.ko, notesLabel.dataset.en);
+        kind.required = false;
+        kind.labels[0].dataset.ko = '문의 유형';
+        kind.labels[0].dataset.en = 'Inquiry type';
+        kind.labels[0].textContent = message('문의 유형', 'Inquiry type');
         renderQuote();
         const id = location.hash.slice(1);
         if (/^quote-item-\d{1,2}$/.test(id)) {
@@ -109,7 +220,6 @@
         }
         window.addEventListener('maxgain:languagechange', () => {
             if (!sending && !completed) {
-                reviewStatus.textContent = '';
                 renderQuote();
             }
         });
@@ -119,49 +229,80 @@
                 renderQuote();
             }
         });
-    } else if (productContext) {
-        part.value = `${productContext.manufacturer} / ${productContext.group}`;
-        if (params.get('mode') === 'quotation') kind.value = 'quotation';
-        const link = document.getElementById('inquirySourceLink');
-        link.href = productContext.source;
-        link.textContent = part.value;
+    } else if (manufacturer) {
+        if (mode === 'quotation') kind.value = 'quotation';
+        productLink.href = source;
+        let edited = false;
+        part.addEventListener('input', () => { edited = true; });
         document.getElementById('inquirySource').hidden = false;
-    } else if (partNumber) {
-        part.value = partNumber.slice(0, part.maxLength);
-        if (params.get('mode') === 'sourcing') {
-            kind.value = 'sourcing';
-            part.required = true;
-        } else if (!params.has('mode')) {
-            kind.value = 'quotation';
-            if (!location.hash && window.matchMedia('(max-width: 860px)').matches) {
-                requestAnimationFrame(() => form.scrollIntoView({ block: 'start', behavior: 'instant' }));
-            }
-        }
+        const syncProduct = () => {
+            const family = manufacturerPath[2] && message(group, groupEn);
+            const label = family ? manufacturer + ' / ' + family : manufacturer;
+            if (!edited && part.value === productLink.textContent) part.value = label;
+            productLink.textContent = label;
+        };
+        syncProduct();
+        window.addEventListener('maxgain:languagechange', syncProduct);
+    } else if (mode === 'sourcing') {
+        part.value = requirements || partNumber;
+        kind.value = 'sourcing';
+    } else if (partNumber || mode === 'quotation') {
+        part.value = partNumber;
+        if (!mode || mode === 'quotation') kind.value = 'quotation';
     }
+
+    if (!location.hash && (quoteMode || part.value || kind.value) && window.matchMedia('(max-width: 860px)').matches) {
+        requestAnimationFrame(() => document.querySelector('.contact-form-card h2').scrollIntoView({
+            block: 'start', behavior: 'instant'
+        }));
+    }
+    kind.addEventListener('change', updateRequirements);
+    part.addEventListener('input', updateRequirements);
+    quantity.addEventListener('input', updateRequirements);
+    quantity.addEventListener('blur', () => {
+        if (quoteList) quantity.value = quoteList.normalizeQuantity(quantity.value);
+    });
+    window.addEventListener('pageshow', updateRequirements);
+    window.addEventListener('maxgain:languagechange', () => {
+        updateRequirements();
+        form.querySelectorAll('.form-grid [aria-invalid="true"]').forEach(checkRequired);
+    });
+    updateRequirements();
 
     form.addEventListener('submit', async event => {
         event.preventDefault();
-        if (sending || completed || !form.reportValidity()) return;
+        if (sending || completed) return;
+        updateRequirements();
+        if (!form.reportValidity()) return;
         if (quoteMode && (!rows.length || rows.some(row => !quoteList.validQuantity(row.quantity)))) return;
 
         const body = new FormData(form);
-        if (productContext) {
-            const contextLine = '열어본 제품 소개: ' + new URL(productContext.source, location.origin).href;
-            body.set('message', notes.value + '\n\n' + contextLine);
-        }
         if (quoteMode) {
             body.set('inquiry_type', 'quotation');
             const items = rows.map((item, index) => [
-                (index + 1) + '. ' + item.partNumber, item.manufacturer, '수량 ' + item.quantity
+                (index + 1) + '. ' + (item.related ? '요청 품번 ' : '') + item.partNumber,
+                item.related && '연결된 품번 ' + item.related, item.manufacturer,
+                '수량 ' + quoteList.normalizeQuantity(item.quantity)
             ].filter(Boolean).join(' / ')).join('\n');
             const details = '견적 품목\n' + items;
             body.set('message', notes.value.trim() ? details + '\n\n' + notes.value : details);
+        } else {
+            const count = quoteList?.normalizeQuantity(quantity.value) ?? quantity.value;
+            body.set('quantity', count);
+            const lines = [];
+            if (notes.value.trim()) lines.push(notes.value);
+            if (!relatedPart.hidden) {
+                lines.push('요청 품번 ' + part.value + ' / 연결된 품번 ' + related + (count ? ' / 수량 ' + count : ''));
+            } else if (!lines.length) {
+                lines.push('견적 요청: ' + part.value + ' / 수량 ' + count);
+            }
+            if (manufacturer) lines.push('관련 페이지: ' + new URL(source, location.origin).href);
+            body.set('message', lines.join('\n\n'));
         }
 
         sending = true;
         button.disabled = true;
         if (quoteMode) review.disabled = true;
-        const originalLabel = button.textContent;
         button.textContent = message('전송 중...', 'Sending...');
         status.className = 'form-status';
         status.textContent = '';
@@ -174,6 +315,7 @@
             });
             if (!response.ok) throw new Error('Form submission failed');
             form.reset();
+            if (!quoteMode) updateRequirements();
             if (quoteMode) {
                 rows = [];
                 completed = true;
@@ -196,7 +338,7 @@
             sending = false;
             if (quoteMode) review.disabled = false;
             button.disabled = completed || (quoteMode && !rows.length);
-            button.textContent = originalLabel;
+            button.textContent = message(button.dataset.ko, button.dataset.en);
         }
     });
 })();

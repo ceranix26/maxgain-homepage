@@ -1,4 +1,4 @@
-// Public display-only contract. These values never participate in keyword or facet matching.
+// Only validated specification labels and values may supplement keyword search. Facet eligibility is separate.
 const own = (object, key) => Object.hasOwn(object, key);
 const object = value => value !== null && typeof value === 'object' && !Array.isArray(value);
 const text = value => typeof value === 'string' && value.trim() && !/[\u0000-\u001f]/.test(value);

@@ -4,34 +4,38 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>Product Search | MAXGAIN SYSTEMS</title>
+  <title data-ko="제품 검색 | MAXGAIN SYSTEMS" data-en="Product Search | MAXGAIN SYSTEMS">제품 검색 | MAXGAIN SYSTEMS</title>
   <link rel="stylesheet" href="assets/css/style.css">
-  <link rel="stylesheet" href="assets/css/product-search.css?v=ux-20261212">
-  <link rel="stylesheet" href="assets/css/spec-facets.css?v=20261203-lists">
+  <link rel="stylesheet" href="assets/css/product-search.css?v=ux-20261216">
+  <link rel="stylesheet" href="assets/css/spec-facets.css?v=ux-20261216">
   <link rel="stylesheet" href="assets/css/catalog-display-specs.css">
-  <link rel="stylesheet" href="assets/css/quote-list.css">
+  <link rel="stylesheet" href="assets/css/quote-list.css?v=ux-20261216">
     <link rel="canonical" href="https://www.maxgain.co.kr/product-search">
 </head>
 
-<body>
-  <header class="header">
-    <div class="container nav"><a class="brand" href="/"><img src="assets/images/maxgain-logo.png"
-          alt="MAXGAIN SYSTEMS"></a><button class="menu-btn" aria-label="메뉴 열기" aria-expanded="false">☰</button>
-      <nav class="nav-links"><a href="/about" data-ko="회사소개" data-en="About">회사소개</a><a href="/manufacturers"
-          data-ko="제조사" data-en="Manufacturers">제조사</a><a href="/product-search" class="active" data-ko="제품 검색"
-          data-en="Product Search">제품 검색</a><a href="/resources" data-ko="자료실" data-en="Resources">자료실</a><a
-          href="/contact" data-ko="문의" data-en="Contact">문의</a>
-        <div class="lang"><button class="active" data-lang="ko">KO</button><button data-lang="en">EN</button></div>
-      </nav>
-    </div>
-  </header>
-  <main>
+<body class="search-page">
+  <a class="skip-content" href="#main-content" data-ko="본문으로 건너뛰기" data-en="Skip to content">본문으로 건너뛰기</a>
+    <header class="header">
+        <div class="container nav">
+            <a class="brand" href="/"><img src="/assets/images/maxgain-logo.png" alt="MAXGAIN SYSTEMS"></a>
+            <button class="menu-btn" type="button" aria-label="메뉴 열기" aria-controls="site-navigation" aria-expanded="false">☰</button>
+            <nav class="nav-links" id="site-navigation" aria-label="주 메뉴" data-aria-ko="주 메뉴" data-aria-en="Main menu">
+                <a href="/about" data-ko="회사소개" data-en="About">회사소개</a>
+                <a href="/manufacturers" data-ko="제조사" data-en="Manufacturers">제조사</a>
+                <a href="/product-search" class="active" aria-current="page" data-ko="제품 검색" data-en="Product Search">제품 검색</a>
+                <a href="/resources" data-ko="자료실" data-en="Resources">자료실</a>
+                <a href="/contact" data-ko="문의" data-en="Contact">문의</a>
+                <div class="lang">
+                    <button type="button" class="active" data-lang="ko" lang="ko" aria-label="한국어">KO</button>
+                    <button type="button" data-lang="en" lang="en" aria-label="English">EN</button>
+                </div>
+            </nav>
+        </div>
+    </header>
+  <main id="main-content" tabindex="-1">
     <section class="subhero">
       <div class="container">
-        <div class="breadcrumb">HOME / PRODUCT SEARCH</div>
         <h1 data-ko="제품 검색" data-en="Product Search">제품 검색</h1>
-        <p data-ko="품번으로 제품을 찾아 재고를 확인하세요."
-          data-en="Search by part number to check availability.">품번으로 제품을 찾아 재고를 확인하세요.</p>
         <p id="inventoryAsOf" hidden></p>
       </div>
     </section>
@@ -40,15 +44,15 @@
         <section class="search-box" aria-label="제품 검색" data-aria-ko="제품 검색" data-aria-en="Product search">
           <label for="keyword" data-ko="품번·키워드 검색" data-en="Part number or keyword search">품번·키워드 검색</label>
           <div class="search-input-row">
-            <input id="keyword" type="search" aria-describedby="keywordHelp" placeholder="예: 품번, 0402, X7R" data-placeholder-ko="예: 품번, 0402, X7R" data-placeholder-en="e.g. part number, 0402, X7R" autocomplete="off" spellcheck="false">
+            <input id="keyword" type="search" maxlength="300" aria-describedby="keywordHelp" placeholder="예: 품번, 0402, X7R" data-placeholder-ko="예: 품번, 0402, X7R" data-placeholder-en="e.g. part number, 0402, X7R" autocomplete="off" spellcheck="false">
             <button class="btn btn-primary" id="searchBtn" type="button" data-ko="검색" data-en="Search">검색</button>
           </div>
-          <p id="keywordHelp" data-ko="품번, 등록된 이전 품번, 제조사, 규격값으로 검색할 수 있습니다." data-en="Search by part number, registered previous part number, manufacturer, or specification value.">품번, 등록된 이전 품번, 제조사, 규격값으로 검색할 수 있습니다.</p>
+          <p id="keywordHelp" data-ko="이전 품번, 제조사, 규격으로도 검색할 수 있습니다. 예) 0402 X7R, 1 nF" data-en="Try a previous part number, manufacturer or specifications such as 0402 X7R or 1 nF.">이전 품번, 제조사, 규격으로도 검색할 수 있습니다. 예) 0402 X7R, 1 nF</p>
+          <button type="button" id="specFacetsTitle" aria-controls="specPanel" aria-expanded="false" data-ko="규격으로 찾기" data-en="Find by specifications">규격으로 찾기</button>
           <a class="btn btn-outline quote-list-link" id="quoteListLink" href="/contact?mode=quote" hidden>견적 목록 (0)</a>
         </section>
 
-        <section class="spec-facets" aria-labelledby="specFacetsTitle">
-          <h2 id="specFacetsTitle" data-ko="규격으로 찾기" data-en="Find by specifications">규격으로 찾기</h2>
+        <section class="spec-facets" id="specPanel" aria-labelledby="specFacetsTitle" hidden>
           <p id="specFacetsStatus" role="status" aria-live="polite">규격 정보를 불러오는 중입니다.</p>
           <div id="specFacetsSteps"></div>
           <div id="specFacetsActive" class="spec-facets-active" hidden></div>
@@ -59,8 +63,8 @@
         <section class="results-section" aria-labelledby="resultsTitle">
           <div class="results-heading">
             <div>
-              <h2 id="resultsTitle" data-ko="제품 검색 결과" data-en="Search Results">제품 검색 결과</h2>
-              <p id="searchSummary" aria-live="polite" data-ko="재고 정보를 불러오는 중입니다." data-en="Loading stock information...">재고 정보를 불러오는 중입니다.</p>
+              <h2 tabindex="-1" id="resultsTitle" data-ko="제품 검색 결과" data-en="Search Results">제품 검색 결과</h2>
+              <p id="searchSummary" aria-live="polite">재고 정보를 불러오는 중입니다.</p>
             </div>
           </div>
           <div class="search-pages" id="searchPages" hidden>
@@ -74,12 +78,15 @@
             </div>
           </div>
           <div id="results" class="results-table-wrap"></div>
-          <a class="btn btn-outline sourcing-link" id="sourcingInquiry" hidden
-            data-ko="이 품번으로 소싱 문의" data-en="Ask us to source this part">이 품번으로 소싱 문의</a>
+          <div id="searchRecovery" hidden>
+            <button type="button" id="retrySpecs" class="btn btn-outline" data-ko="규격으로 다시 찾기" data-en="Try specification filters">규격으로 다시 찾기</button>
+            <a class="btn btn-primary sourcing-link" id="sourcingInquiry" hidden
+              data-ko="이 조건으로 소싱 문의" data-en="Ask us to source a matching part">이 조건으로 소싱 문의</a>
+          </div>
         </section>
 
         <section class="product-detail-panel" id="searchDetail" aria-labelledby="productDetailTitle">
-          <div class="detail-heading"><div><span class="section-kicker" data-ko="선택 제품" data-en="Selected Product">선택 제품</span><h2 tabindex="-1" id="productDetailTitle" data-ko="제품 상세 정보" data-en="Product Details">제품 상세 정보</h2></div></div>
+          <div class="detail-heading"><div><h2 tabindex="-1" id="productDetailTitle" data-ko="제품 상세 정보" data-en="Product Details">제품 상세 정보</h2></div></div>
           <button type="button" class="btn btn-outline search-detail-close" id="closeSearchDetail" data-ko="검색 결과로 돌아가기" data-en="Back to results">검색 결과로 돌아가기</button>
           <p id="quoteListStatus" class="quote-list-status" role="status"></p>
           <div id="productDetailContent"><p data-ko="검색 결과에서 제품을 선택하면 상세 정보를 확인할 수 있습니다." data-en="Select a product in the results to view its details.">검색 결과에서 제품을 선택하면 상세 정보를 확인할 수 있습니다.</p></div>
@@ -107,44 +114,42 @@
       </div>
     </section>
   </main>
-  <footer>
-    <div class="container">
-      <div class="footer-grid">
-        <div><img class="footer-logo" src="assets/images/maxgain-logo.png" alt="MAXGAIN SYSTEMS">
-          <p data-ko="전자부품 유통 · 글로벌 소싱 · 대체품 및 단종품 대응"
-            data-en="Electronic component distribution, global sourcing and obsolete part support">전자부품 유통 · 글로벌 소싱 ·
-            대체품 및 단종품 대응</p>
+  <footer class="site-footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div>
+                    <img class="footer-logo" src="/assets/images/maxgain-logo.png" alt="MAXGAIN SYSTEMS">
+                    <p data-ko="전자부품 유통 · 글로벌 소싱 · 대체품 및 단종품 대응" data-en="Electronic component distribution, global sourcing and support for alternative and obsolete parts">전자부품 유통 · 글로벌 소싱 · 대체품 및 단종품 대응</p>
+                </div>
+                <div>
+                    <h2 class="footer-title" data-ko="바로가기" data-en="Quick links">바로가기</h2>
+                    <ul class="footer-links">
+                        <li><a href="/about" data-ko="회사소개" data-en="About">회사소개</a></li>
+                        <li><a href="/manufacturers" data-ko="제조사" data-en="Manufacturers">제조사</a></li>
+                        <li><a href="/product-search" class="active" aria-current="page" data-ko="제품 검색" data-en="Product Search">제품 검색</a></li>
+                        <li><a href="/resources" data-ko="자료실" data-en="Resources">자료실</a></li>
+                        <li><a href="/contact" data-ko="문의" data-en="Contact">문의</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h2 class="footer-title" data-ko="연락처" data-en="Contact">연락처</h2>
+                    <ul class="footer-links">
+                        <li><a href="mailto:sales@maxgain.co.kr">sales@maxgain.co.kr</a></li>
+                        <li><a href="tel:+8224303927" data-ko="전화 02-430-3927" data-en="Tel. +82 2 430 3927">전화 02-430-3927</a></li>
+                        <li data-ko="팩스 02-430-3928" data-en="Fax +82 2 430 3928">팩스 02-430-3928</li>
+                        <li data-ko="서울 구로구 경인로53길 15, 업무A동 508호" data-en="Room 508, Building A, 15 Gyeongin-ro 53-gil, Guro-gu, Seoul">서울 구로구 경인로53길 15, 업무A동 508호</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="legal">
+                <span>© 2026 MAXGAIN SYSTEMS. All rights reserved.</span>
+                <span><a href="/privacy" data-ko="개인정보처리방침" data-en="Privacy Policy">개인정보처리방침</a> · <a href="/terms" data-ko="이용약관" data-en="Terms of Use">이용약관</a></span>
+            </div>
         </div>
-        <div>
-          <h3 class="footer-title" data-ko="바로가기" data-en="Quick Links">바로가기</h3>
-          <ul class="footer-links">
-            <li><a href="/about">About</a></li>
-            <li><a href="/manufacturers">Manufacturers</a></li>
-            <li><a href="/product-search">Product Search</a></li>
-            <li><a href="/resources">Resources</a></li>
-            <li><a href="/contact">Contact</a></li>
-          </ul>
-        </div>
-        <div>
-          <h3 class="footer-title" data-ko="연락처" data-en="Contact">연락처</h3>
-          <ul class="footer-links">
-            <li>sales@maxgain.co.kr</li>
-            <li>Tel. 02-430-3927</li>
-            <li>Fax. 02-430-3928</li>
-            <li data-ko="서울 구로구 경인로53길 15, 업무A동 508호"
-              data-en="Room 508, Building A, 15 Gyeongin-ro 53-gil, Guro-gu, Seoul">서울 구로구 경인로53길 15, 업무A동 508호</li>
-          </ul>
-        </div>
-      </div>
-      <div class="legal"><span>© 2026 MAXGAIN SYSTEMS. All rights reserved.</span><span><a href="/privacy">Privacy
-            Policy</a> · <a href="/terms">Terms</a></span></div>
-    </div>
-  </footer>
+    </footer>
   <script src="assets/js/main.js"></script>
-  <script src="assets/js/quote-list.js"></script>
-  <script src="assets/js/product-search.js?v=catalog-v2-1214"></script>
-  <script type="module" src="assets/js/spec-facets-ui.mjs?v=catalog-v2-1214"></script>
-  <script type="module" src="assets/js/catalog-display-specs-ui.mjs?v=catalog-v2-1214"></script>
+  <script src="assets/js/quote-list.js?v=ux-20261216"></script>
+  <script type="module" src="assets/js/product-search.js?v=ux-20261216"></script>
 </body>
 
 </html>

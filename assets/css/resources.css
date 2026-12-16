@@ -1,0 +1,96 @@
+.resource-grid, .resource-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 315px), 1fr));
+    gap: 18px;
+}
+
+.resource-card, .doc-card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    padding: clamp(20px, 3vw, 28px);
+    border: 1px solid var(--line);
+    border-radius: 4px;
+    background: #fff;
+    overflow-wrap: anywhere;
+    word-break: keep-all;
+}
+
+.resource-card[hidden] { display: none; }
+.resource-card:is(:hover, :focus-within), .doc-card:is(:hover, :focus-within) {
+    border-color: #c97a45;
+    box-shadow: 0 5px 16px rgba(52, 50, 53, .08);
+}
+
+.resource-card h2, .doc-card h2 {
+    margin: 12px 0 8px;
+    color: var(--charcoal);
+    line-height: 1.35;
+    font-size: 1.22rem;
+}
+
+.resource-card p, .doc-card p {
+    margin-bottom: 20px;
+    color: #53616b;
+}
+
+.resource-total, .resource-meta {
+    color: #a84300;
+    font-size: .875rem;
+    font-weight: 700;
+}
+
+.resource-meta {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+.resource-meta span + span { color: #53616b; }
+.doc-card .btn { align-self: flex-start; margin-top: auto; text-align: center; }
+
+.resource-card .resource-summary {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 14px;
+    margin-top: auto;
+    padding-top: 16px;
+    border-top: 1px solid var(--line);
+    font-size: .9rem;
+}
+
+.resource-card a {
+    color: #a84300;
+    font-weight: 700;
+}
+.resource-card a::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+}
+.resource-card a:hover { text-decoration: underline; }
+
+.toolbar {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+    align-items: end;
+    margin: 24px 0 16px;
+}
+.toolbar .field { flex: 1 1 240px; min-width: 0; }
+.toolbar .field :is(input, select) { width: 100%; min-height: 52px; border-radius: 3px; }
+.resource-card a:focus-visible, .toolbar :is(input, select):focus-visible {
+    outline: 3px solid #a84300;
+    outline-offset: 2px;
+}
+
+#resourceCount { color: #53616b; margin-bottom: 16px; }
+.empty {
+    grid-column: 1/-1;
+    padding: 30px;
+    border: 1px solid var(--line);
+    border-radius: 4px;
+    text-align: center;
+    color: #53616b;
+    background: #fff;
+}

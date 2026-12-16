@@ -15,6 +15,13 @@ function syncLocalizedControls(language) {
     );
   }
 
+  for (const element of document.querySelectorAll('[data-alt-ko][data-alt-en]')) {
+    element.alt = language === 'en' ? element.dataset.altEn : element.dataset.altKo;
+  }
+  for (const element of document.querySelectorAll('[data-aria-ko][data-aria-en]')) {
+    element.setAttribute('aria-label', language === 'en' ? element.dataset.ariaEn : element.dataset.ariaKo);
+  }
+
   const heroVideo = document.querySelector('.hero-video');
   if (heroVideo) {
     heroVideo.setAttribute(
@@ -29,6 +36,17 @@ if (menu && nav) {
     const open = nav.classList.toggle('open');
     menu.setAttribute('aria-expanded', open);
     syncLocalizedControls(document.documentElement.lang);
+  });
+}
+
+// Keep the fixed, expanded menu from covering the next keyboard target.
+if (nav?.id === 'site-navigation') {
+  document.addEventListener('focusin', event => {
+    if (nav.classList.contains('open') && !event.target.closest('.header')) {
+      nav.classList.remove('open');
+      menu.setAttribute('aria-expanded', 'false');
+      syncLocalizedControls(document.documentElement.lang);
+    }
   });
 }
 

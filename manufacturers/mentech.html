@@ -5,7 +5,7 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <meta name="description" content="Mentech | MAXGAIN SYSTEMS">
-    <title>Mentech | MAXGAIN SYSTEMS</title>
+    <title data-ko="Mentech | MAXGAIN SYSTEMS" data-en="Mentech | MAXGAIN SYSTEMS">Mentech | MAXGAIN SYSTEMS</title>
     <link rel="stylesheet" href="../assets/css/style.css">
     <link rel="stylesheet" href="../assets/css/manufacturer-detail.css">
     <link rel="stylesheet" href="../assets/css/mentech.css">
@@ -13,26 +13,30 @@
 </head>
 
 <body>
+    <a class="skip-content" href="#main-content" data-ko="본문으로 건너뛰기" data-en="Skip to content">본문으로 건너뛰기</a>
     <header class="header">
-        <div class="container nav"><a class="brand" href="/"><img src="../assets/images/maxgain-logo.png"
-                    alt="MAXGAIN SYSTEMS"></a><button class="menu-btn" aria-label="메뉴 열기"
-                aria-expanded="false">☰</button>
-            <nav class="nav-links"><a href="/about" data-ko="회사소개" data-en="About">회사소개</a><a
-                    href="/manufacturers" data-ko="제조사" data-en="Manufacturers">제조사</a><a
-                    href="/product-search" data-ko="제품 검색" data-en="Product Search">제품 검색</a><a
-                    href="/resources" data-ko="자료실" data-en="Resources">자료실</a><a href="/contact"
-                    data-ko="문의" data-en="Contact">문의</a>
-                <div class="lang"><button class="active" data-lang="ko">KO</button><button data-lang="en">EN</button>
+        <div class="container nav">
+            <a class="brand" href="/"><img src="/assets/images/maxgain-logo.png" alt="MAXGAIN SYSTEMS"></a>
+            <button class="menu-btn" type="button" aria-label="메뉴 열기" aria-controls="site-navigation" aria-expanded="false">☰</button>
+            <nav class="nav-links" id="site-navigation" aria-label="주 메뉴" data-aria-ko="주 메뉴" data-aria-en="Main menu">
+                <a href="/about" data-ko="회사소개" data-en="About">회사소개</a>
+                <a href="/manufacturers" class="active" aria-current="location" data-ko="제조사" data-en="Manufacturers">제조사</a>
+                <a href="/product-search" data-ko="제품 검색" data-en="Product Search">제품 검색</a>
+                <a href="/resources" data-ko="자료실" data-en="Resources">자료실</a>
+                <a href="/contact" data-ko="문의" data-en="Contact">문의</a>
+                <div class="lang">
+                    <button type="button" class="active" data-lang="ko" lang="ko" aria-label="한국어">KO</button>
+                    <button type="button" data-lang="en" lang="en" aria-label="English">EN</button>
                 </div>
             </nav>
         </div>
     </header>
-    <main>
+    <main id="main-content" tabindex="-1">
         <section class="maker-hero">
             <div class="container maker-hero-grid">
                 <div class="maker-logo"><img src="../assets/images/manufacture/mentech.png" alt="Mentech"></div>
                 <div>
-                    <div class="maker-label">MANUFACTURING PARTNER</div>
+                    <div class="maker-label" data-ko="제조사" data-en="MANUFACTURING PARTNER">제조사</div>
                     <h1>Mentech</h1>
                     <p data-ko="트랜스포머와 인덕터를 중심으로 한 고성능 자성부품"
                         data-en="High-performance magnetic components centered on transformers and inductors">트랜스포머와
@@ -44,17 +48,16 @@
             <div class="container">
                 <div class="mt-split">
                     <div>
-                        <div class="eyebrow">OVERVIEW</div>
-                        <h2 class="title">Magnetic Components & Solutions</h2>
+                        <div class="eyebrow" data-ko="제조사 소개" data-en="OVERVIEW">제조사 소개</div>
+                        <h2 class="title" data-ko="자성 부품과 솔루션" data-en="Magnetic Components &amp; Solutions">자성 부품과 솔루션</h2>
                     </div>
                     <div class="mt-copy">
                         <p data-ko="Mentech는 트랜스포머와 인덕터를 설계·제조하며, 전력용과 통신용 자성부품을 제공합니다." data-en="Mentech designs and manufactures transformers and inductors, offering Power Magnetic Components and Telecom Magnetic Components product lines.">Mentech는 트랜스포머와 인덕터를 설계·제조하며, 전력용과 통신용 자성부품을 제공합니다.</p>
                         <p data-ko="공식 Product Center에는 Planar Transformer, Molding Inductor, Common Mode Choke, Automotive Transformer, Chip LAN Transformer, RF Transformer 등 다양한 제품이 분류되어 있습니다." data-en="The official Product Center classifies a wide range of products such as Planar Transformers, Molding Inductors, Common Mode Chokes, Automotive Transformers, Chip LAN Transformers and RF Transformers.">공식 Product Center에는 Planar Transformer, Molding Inductor, Common Mode Choke, Automotive
                             Transformer, Chip LAN Transformer, RF Transformer 등 다양한 제품이 분류되어 있습니다.</p>
                         <div class="mt-tags">
-                            <span>Transformers</span><span>Inductors</span><span>Telecom</span><span>Automotive</span><span>Power
-                                Electronics</span><span>Custom Design</span></div>
-                        <div class="mt-actions"><a class="btn btn-primary" href="/contact" data-ko="제품 문의" data-en="Product Inquiry">제품 문의</a><a
+                            <span data-ko="트랜스포머" data-en="Transformers">트랜스포머</span><span data-ko="인덕터" data-en="Inductors">인덕터</span><span data-ko="통신" data-en="Telecom">통신</span><span data-ko="자동차" data-en="Automotive">자동차</span><span data-ko="전력전자" data-en="Power Electronics">전력전자</span><span data-ko="맞춤 설계" data-en="Custom Design">맞춤 설계</span></div>
+                        <div class="mt-actions"><a class="btn btn-primary" href="/contact?mode=product&amp;source=%2Fmanufacturers%2Fmentech" data-ko="제품 문의" data-en="Product inquiry">제품 문의</a> <a class="btn btn-outline" href="/resources/mentech/mentech" data-ko="Mentech 자료실" data-en="Mentech resources">Mentech 자료실</a><a
                                 class="btn btn-outline" href="https://www.mentech-magnetic.com/" target="_blank"
                                 rel="noopener noreferrer" data-ko="Mentech 공식 사이트" data-en="Mentech Official Site">Mentech 공식 사이트</a></div>
                     </div>
@@ -85,38 +88,41 @@
         <div class="container cta-row">
             <div>
                 <h2 data-ko="Mentech 제품이 필요하신가요?" data-en="Need a Mentech product?">Mentech 제품이 필요하신가요?</h2>
-                <p data-ko="Part Number, 수량 또는 요구 사양을 보내주시면 확인 후 회신드리겠습니다."
-                    data-en="Send the part number, quantity or specifications and we will review your request.">Part
-                    Number, 수량 또는 요구 사양을 보내주시면 확인 후 회신드리겠습니다.</p>
+                <p data-ko="품번이나 필요한 사양을 알려 주세요. 확인 후 답변드리겠습니다." data-en="Send us the part number or required specifications. We will review your request and get back to you.">품번이나 필요한 사양을 알려 주세요. 확인 후 답변드리겠습니다.</p>
             </div>
-            <div class="cta-actions"><a class="btn btn-dark" href="/contact" data-ko="제품 문의" data-en="Product Inquiry">제품 문의</a><a class="btn btn-outline"
-                    href="/product-search" data-ko="제품 검색" data-en="Product Search">제품 검색</a></div>
+            <div class="cta-actions"><a class="btn btn-dark" href="/contact?mode=quotation&amp;source=%2Fmanufacturers%2Fmentech" data-ko="Mentech 견적 문의" data-en="Request a Mentech quote">Mentech 견적 문의</a><a class="btn btn-outline" href="/product-search?q=Mentech" data-ko="Mentech 제품 검색" data-en="Search Mentech products">Mentech 제품 검색</a></div>
         </div>
     </section>
-    <footer>
+    <footer class="site-footer">
         <div class="container">
             <div class="footer-grid">
-                <div><img class="footer-logo" src="../assets/images/maxgain-logo.png" alt="MAXGAIN SYSTEMS">
-                    <p data-ko="전자부품 유통 · 글로벌 소싱 · 대체품 및 단종품 대응" data-en="Electronic component distribution · Global sourcing · Alternative and obsolete part support">전자부품 유통 · 글로벌 소싱 · 대체품 및 단종품 대응</p>
+                <div>
+                    <img class="footer-logo" src="/assets/images/maxgain-logo.png" alt="MAXGAIN SYSTEMS">
+                    <p data-ko="전자부품 유통 · 글로벌 소싱 · 대체품 및 단종품 대응" data-en="Electronic component distribution, global sourcing and support for alternative and obsolete parts">전자부품 유통 · 글로벌 소싱 · 대체품 및 단종품 대응</p>
                 </div>
                 <div>
-                    <h3 class="footer-title" data-ko="바로가기" data-en="Quick Links">바로가기</h3>
+                    <h2 class="footer-title" data-ko="바로가기" data-en="Quick links">바로가기</h2>
                     <ul class="footer-links">
                         <li><a href="/about" data-ko="회사소개" data-en="About">회사소개</a></li>
-                        <li><a href="/manufacturers" data-ko="제조사" data-en="Manufacturers">제조사</a></li>
+                        <li><a href="/manufacturers" class="active" aria-current="location" data-ko="제조사" data-en="Manufacturers">제조사</a></li>
                         <li><a href="/product-search" data-ko="제품 검색" data-en="Product Search">제품 검색</a></li>
                         <li><a href="/resources" data-ko="자료실" data-en="Resources">자료실</a></li>
                         <li><a href="/contact" data-ko="문의" data-en="Contact">문의</a></li>
                     </ul>
                 </div>
                 <div>
-                    <h3 class="footer-title" data-ko="연락처" data-en="Contact">연락처</h3>
+                    <h2 class="footer-title" data-ko="연락처" data-en="Contact">연락처</h2>
                     <ul class="footer-links">
-                        <li>sales@maxgain.co.kr</li>
-                        <li>Tel. 02-430-3927</li>
+                        <li><a href="mailto:sales@maxgain.co.kr">sales@maxgain.co.kr</a></li>
+                        <li><a href="tel:+8224303927" data-ko="전화 02-430-3927" data-en="Tel. +82 2 430 3927">전화 02-430-3927</a></li>
+                        <li data-ko="팩스 02-430-3928" data-en="Fax +82 2 430 3928">팩스 02-430-3928</li>
                         <li data-ko="서울 구로구 경인로53길 15, 업무A동 508호" data-en="Room 508, Building A, 15 Gyeongin-ro 53-gil, Guro-gu, Seoul">서울 구로구 경인로53길 15, 업무A동 508호</li>
                     </ul>
                 </div>
+            </div>
+            <div class="legal">
+                <span>© 2026 MAXGAIN SYSTEMS. All rights reserved.</span>
+                <span><a href="/privacy" data-ko="개인정보처리방침" data-en="Privacy Policy">개인정보처리방침</a> · <a href="/terms" data-ko="이용약관" data-en="Terms of Use">이용약관</a></span>
             </div>
         </div>
     </footer>

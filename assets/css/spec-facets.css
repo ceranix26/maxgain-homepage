@@ -1,37 +1,88 @@
 .spec-facets {
   margin: 24px 0;
   padding: 20px;
-  border: 1px solid #cad8df;
-  border-radius: 12px;
-  background: #f6fafb;
+  border: 1px solid var(--line);
+  border-radius: 5px;
+  background: #fff;
 }
 
 .spec-facets h2 { margin: 0 0 8px; }
-.spec-facets p { margin: 0 0 14px; }
+.spec-facets p { margin: 0 0 14px; color: #535f68; font-size: .92rem; word-break: keep-all; }
+#specFacetsSearchHint { margin: 12px 0 0; }
 #specFacetsSteps {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 10rem), 1fr));
+  display: flex;
+  flex-wrap: wrap;
   align-items: start;
   gap: 12px;
 }
 
+.spec-facets-tools {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  flex: 1 1 100%;
+}
+
+.spec-facets-tools button {
+  min-height: 40px;
+  padding: 6px 14px;
+  border: 1px solid #abb5bb;
+  border-radius: 3px;
+  background: white;
+  color: var(--charcoal);
+  font-size: .92rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.spec-facets-tools .spec-facets-skip {
+  margin-inline-start: auto;
+  padding-inline: 2px;
+  border-color: transparent;
+  color: #a84300;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
 .spec-facets-step {
+  flex: 1 1 12rem;
   min-inline-size: 0;
   margin: 0;
   padding: 6px;
-  border: 1px solid #cad8df;
-  border-radius: 10px;
+  border: 1px solid var(--line);
+  border-radius: 5px;
 }
 
-.spec-facets-step legend { padding: 0 6px; font-weight: 700; }
+.spec-facets-step legend { padding: 0 6px; font-weight: 700; font-size: .95rem; }
+
+.spec-facets-step:only-of-type .spec-facets-choices {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 15rem), 1fr));
+  column-gap: 10px;
+}
+
+#specFamilyFilter, .spec-facets-step select {
+  width: 100%;
+  min-width: 0;
+  min-height: 42px;
+  margin-bottom: 6px;
+  padding: 6px 10px;
+  border: 1px solid #abb5bb;
+  border-radius: 3px;
+  color: var(--charcoal);
+  background: white;
+}
+
+#specFamilyFilter::placeholder { color: #5e6973; }
 
 .spec-facets-choices {
-  max-block-size: 12rem;
+  max-block-size: 14rem;
   overflow-y: auto;
-  scrollbar-color: #819ba6 #edf4f6;
-  border-radius: 6px;
-  background: #fff;
+  scrollbar-color: #8696a1 #edf4f6;
 }
+
+.spec-facets-choices[data-facet="family"] { max-block-size: calc(14rem - 48px); }
 
 .spec-facets-choices button {
   display: flex;
@@ -44,26 +95,44 @@
   border: 0;
   border-block-end: 1px solid #e1e9ec;
   background: #fff;
-  color: #192a30;
-  font: inherit;
+  color: var(--charcoal);
+  font-size: .92rem;
   text-align: start;
+  word-break: keep-all;
   overflow-wrap: anywhere;
   cursor: pointer;
 }
 
+.spec-facets-choices button[hidden] { display: none; }
 .spec-facets-choices button:last-child { border-block-end: 0; }
-.spec-facets-choices button:hover { background: #eaf3f6; }
-.spec-facets-choices button[aria-pressed="true"] { color: #fff; background: #07576f; }
-.spec-facets-choices button:focus-visible, .spec-facets-choices:focus-visible {
-  outline: 2px solid #007ca8;
-  outline-offset: -2px;
+.spec-facets-choices button:hover, .spec-facets-tools button:hover { background: #f5f6f7; }
+.spec-facets-choices button[aria-pressed="true"], .spec-facets-tools button[aria-pressed="true"] {
+  color: #fff;
+  background: var(--charcoal);
+  border-color: var(--charcoal);
+  box-shadow: inset 4px 0 var(--orange);
 }
 
-.spec-facets-choices button[aria-pressed="true"]:focus-visible { outline-color: #fff; }
+#specFacetsSteps :focus-visible {
+  outline: 2px solid #a84300;
+  outline-offset: -2px;
+}
+#specFacetsSteps button[aria-pressed="true"]:focus-visible {
+  outline-color: #fff;
+  outline-offset: -4px;
+}
 .spec-facets-choice-count { flex: none; font-size: .875em; font-variant-numeric: tabular-nums; }
+.spec-facets-active button { max-width: 100%; word-break: keep-all; overflow-wrap: anywhere; }
 
 @media (max-width: 560px) {
   .spec-facets { padding: 14px; }
-  #specFacetsSteps { grid-template-columns: minmax(0, 1fr); }
-  .spec-facets-choices { max-block-size: 9rem; }
+  #specFacetsSteps { gap: 8px; }
+  .spec-facets-step { flex-basis: 100%; }
+  .spec-facets-step:has(select) { padding-block: 0; border: 0; }
+  .spec-facets-step:has(select) legend { padding: 0; }
+  .spec-facets-step select { margin-bottom: 0; }
+  #specFacetsActive .btn { min-height: 40px; padding: 4px 10px; font-size: .9rem; }
+  .spec-facets-tools button { font-size: .84rem; }
+  .spec-facets-tools button[value] { padding-inline: 9px; }
+  .spec-facets-choices, .spec-facets-choices[data-facet="family"] { max-block-size: 9rem; }
 }

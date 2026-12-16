@@ -5,7 +5,7 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <meta name="description" content="MAXGAIN SYSTEMS 회사소개, 기업 철학 및 연혁">
-    <title>About | MAXGAIN SYSTEMS</title>
+    <title data-ko="회사소개 | MAXGAIN SYSTEMS" data-en="About | MAXGAIN SYSTEMS">회사소개 | MAXGAIN SYSTEMS</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link
@@ -17,45 +17,51 @@
 </head>
 
 <body>
+    <a class="skip-content" href="#main-content" data-ko="본문으로 건너뛰기" data-en="Skip to content">본문으로 건너뛰기</a>
     <header class="header">
-        <div class="container nav"><a class="brand" href="/"><img src="assets/images/maxgain-logo.png"
-                    alt="MAXGAIN SYSTEMS"></a><button class="menu-btn" aria-label="메뉴 열기"
-                aria-expanded="false">☰</button>
-            <nav class="nav-links"><a href="/about" data-ko="회사소개" data-en="About">회사소개</a><a
-                    href="/manufacturers" data-ko="제조사" data-en="Manufacturers">제조사</a><a href="/product-search"
-                    data-ko="제품 검색" data-en="Product Search">제품 검색</a><a href="/resources" data-ko="자료실"
-                    data-en="Resources">자료실</a><a href="/contact" data-ko="문의" data-en="Contact">문의</a>
-                <div class="lang"><button class="active" data-lang="ko">KO</button><button data-lang="en">EN</button>
+        <div class="container nav">
+            <a class="brand" href="/"><img src="/assets/images/maxgain-logo.png" alt="MAXGAIN SYSTEMS"></a>
+            <button class="menu-btn" type="button" aria-label="메뉴 열기" aria-controls="site-navigation" aria-expanded="false">☰</button>
+            <nav class="nav-links" id="site-navigation" aria-label="주 메뉴" data-aria-ko="주 메뉴" data-aria-en="Main menu">
+                <a href="/about" class="active" aria-current="page" data-ko="회사소개" data-en="About">회사소개</a>
+                <a href="/manufacturers" data-ko="제조사" data-en="Manufacturers">제조사</a>
+                <a href="/product-search" data-ko="제품 검색" data-en="Product Search">제품 검색</a>
+                <a href="/resources" data-ko="자료실" data-en="Resources">자료실</a>
+                <a href="/contact" data-ko="문의" data-en="Contact">문의</a>
+                <div class="lang">
+                    <button type="button" class="active" data-lang="ko" lang="ko" aria-label="한국어">KO</button>
+                    <button type="button" data-lang="en" lang="en" aria-label="English">EN</button>
                 </div>
             </nav>
         </div>
     </header>
-    <main>
+    <main id="main-content" tabindex="-1">
         <section class="subhero">
             <div class="container">
                 <div class="breadcrumb">ABOUT MAXGAIN</div>
-                <h1 data-ko="신뢰와 협업으로 함께 성장합니다" data-en="Growing Together Through Trust and Partnership">신뢰와 협업으로 함께
-                    성장합니다</h1>
-                <p data-ko="1992년 설립 이후 전자부품을 유통하며 고객의 조달과 생산을 지원해 왔습니다."
-                    data-en="Since its establishment in 1992, MAXGAIN SYSTEMS has worked with customers through electronic component distribution and supply.">1992년 설립 이후 전자부품을 유통하며 고객의 조달과 생산을 지원해 왔습니다.</p>
+                <h1 data-ko="생산에 필요한 전자부품을 찾아 공급합니다" data-en="We source and supply electronic components for your production needs.">생산에 필요한 전자부품을 찾아 공급합니다</h1>
+                <p data-ko="품번으로 재고를 확인하거나, 필요한 사양과 수량을 알려 주세요." data-en="Check stock by part number or tell us the specifications and quantities you need.">품번으로 재고를 확인하거나, 필요한 사양과 수량을 알려 주세요.</p>
+                <div class="about-actions">
+                    <a class="btn btn-dark" href="/product-search" data-ko="제품 검색" data-en="Search parts">제품 검색</a>
+                    <a href="/applications/" data-ko="적용 분야 살펴보기" data-en="Explore applications">적용 분야 살펴보기</a>
+                </div>
             </div>
         </section>
         <section class="about-intro">
             <div class="container about-intro-grid">
                 <div>
                     <div class="about-kicker">COMPANY</div>
-                    <h2 data-ko="고객의 생산에 필요한 부품을 공급합니다."
-                        data-en="Supporting procurement and production through trust.">고객의 생산에 필요한 부품을 공급합니다.</h2>
+                    <h2 data-ko="대표 인사말" data-en="A message from our CEO">대표 인사말</h2>
                 </div>
                 <div class="about-copy">
                     <p data-ko="시장이 변하는 동안에도 고객의 관심과 협력 덕분에 성장해 왔습니다."
-                        data-en="Since 1992, MAXGAIN SYSTEMS has grown through changing markets with the interest and cooperation of its customers.">시장이 변하는 동안에도 고객의 관심과 협력 덕분에 성장해 왔습니다.</p>
+                        data-en="As markets have changed, we have grown with the support of our customers.">시장이 변하는 동안에도 고객의 관심과 협력 덕분에 성장해 왔습니다.</p>
                     <p data-ko="고객의 생산에 필요한 제품을 발굴하고 공급합니다. 가격 경쟁력과 품질을 갖춘 부품을 제공하기 위해 노력합니다."
-                        data-en="We work to discover new products and supply components that practically support customer production, while pursuing competitive pricing and quality.">고객의 생산에 필요한 제품을 발굴하고 공급합니다. 가격 경쟁력과 품질을 갖춘 부품을 제공하기 위해 노력합니다.</p>
+                        data-en="We source components for your production needs and work to offer reliable quality at competitive prices.">고객의 생산에 필요한 제품을 발굴하고 공급합니다. 가격 경쟁력과 품질을 갖춘 부품을 제공하기 위해 노력합니다.</p>
                     <p data-ko="앞으로도 성실과 신뢰를 바탕으로 고객과 함께하는 파트너가 되겠습니다."
-                        data-en="We will continue to be a partner to our customers based on sincerity and trust.">앞으로도
+                        data-en="We look forward to continuing to earn your trust.">앞으로도
                         성실과 신뢰를 바탕으로 고객과 함께하는 파트너가 되겠습니다.</p>
-                    <div class="about-sign" data-ko="(주) 맥스게인 시스템즈 대표이사 허 경" data-en="MAXGAIN SYSTEMS CEO : Kevin Huh">(주) 맥스게인 시스템즈 대표이사 허 경</div>
+                    <div class="about-sign" data-ko="(주) 맥스게인 시스템즈 대표이사 허 경" data-en="Kevin Huh, CEO of MAXGAIN SYSTEMS">(주) 맥스게인 시스템즈 대표이사 허 경</div>
                 </div>
             </div>
         </section>
@@ -173,42 +179,42 @@
         <div class="container cta-row">
             <div>
                 <h2 data-ko="필요한 부품을 찾고 계신가요?" data-en="Looking for a component?">필요한 부품을 찾고 계신가요?</h2>
-                <p data-ko="Part Number와 수량을 보내주시면 확인 후 회신드리겠습니다."
-                    data-en="Send the part number and quantity and we will review your request.">Part Number와 수량을 보내주시면
-                    확인 후 회신드리겠습니다.</p>
-            </div><a class="btn btn-dark" href="/contact" data-ko="견적 문의" data-en="Request a Quote">견적 문의</a>
+                <p data-ko="품번과 예상 수량을 알려 주세요. 품번을 모르시면 필요한 사양을 적어 주세요."
+                    data-en="Tell us the part number and estimated quantity. If you don’t know the part number, describe what you need.">품번과 예상 수량을 알려 주세요. 품번을 모르시면 필요한 사양을 적어 주세요.</p>
+            </div><a class="btn btn-dark" href="/contact?mode=quotation" data-ko="견적 문의" data-en="Request a Quote">견적 문의</a>
         </div>
     </section>
-    <footer>
+    <footer class="site-footer">
         <div class="container">
             <div class="footer-grid">
-                <div><img class="footer-logo" src="assets/images/maxgain-logo.png" alt="MAXGAIN SYSTEMS">
-                    <p data-ko="전자부품 유통 · 글로벌 소싱 · 대체품 및 단종품 대응"
-                        data-en="Electronic component distribution, global sourcing and obsolete part support">전자부품 유통 ·
-                        글로벌 소싱 · 대체품 및 단종품 대응</p>
+                <div>
+                    <img class="footer-logo" src="/assets/images/maxgain-logo.png" alt="MAXGAIN SYSTEMS">
+                    <p data-ko="전자부품 유통 · 글로벌 소싱 · 대체품 및 단종품 대응" data-en="Electronic component distribution, global sourcing and support for alternative and obsolete parts">전자부품 유통 · 글로벌 소싱 · 대체품 및 단종품 대응</p>
                 </div>
                 <div>
-                    <h3 class="footer-title" data-ko="바로가기" data-en="Quick Links">바로가기</h3>
+                    <h2 class="footer-title" data-ko="바로가기" data-en="Quick links">바로가기</h2>
                     <ul class="footer-links">
-                        <li><a href="/about">About</a></li>
-                        <li><a href="/manufacturers">Manufacturers</a></li>
-                        <li><a href="/product-search">Product Search</a></li>
-                        <li><a href="/resources">Resources</a></li>
-                        <li><a href="/contact">Contact</a></li>
+                        <li><a href="/about" class="active" aria-current="page" data-ko="회사소개" data-en="About">회사소개</a></li>
+                        <li><a href="/manufacturers" data-ko="제조사" data-en="Manufacturers">제조사</a></li>
+                        <li><a href="/product-search" data-ko="제품 검색" data-en="Product Search">제품 검색</a></li>
+                        <li><a href="/resources" data-ko="자료실" data-en="Resources">자료실</a></li>
+                        <li><a href="/contact" data-ko="문의" data-en="Contact">문의</a></li>
                     </ul>
                 </div>
                 <div>
-                    <h3 class="footer-title" data-ko="연락처" data-en="Contact">연락처</h3>
+                    <h2 class="footer-title" data-ko="연락처" data-en="Contact">연락처</h2>
                     <ul class="footer-links">
-                        <li>sales@maxgain.co.kr</li>
-                        <li>Tel. 02-430-3927</li>
-                        <li>Fax. 02-430-3928</li>
+                        <li><a href="mailto:sales@maxgain.co.kr">sales@maxgain.co.kr</a></li>
+                        <li><a href="tel:+8224303927" data-ko="전화 02-430-3927" data-en="Tel. +82 2 430 3927">전화 02-430-3927</a></li>
+                        <li data-ko="팩스 02-430-3928" data-en="Fax +82 2 430 3928">팩스 02-430-3928</li>
                         <li data-ko="서울 구로구 경인로53길 15, 업무A동 508호" data-en="Room 508, Building A, 15 Gyeongin-ro 53-gil, Guro-gu, Seoul">서울 구로구 경인로53길 15, 업무A동 508호</li>
                     </ul>
                 </div>
             </div>
-            <div class="legal"><span>© 2026 MAXGAIN SYSTEMS. All rights reserved.</span><span><a
-                        href="/privacy">Privacy Policy</a> · <a href="/terms">Terms</a></span></div>
+            <div class="legal">
+                <span>© 2026 MAXGAIN SYSTEMS. All rights reserved.</span>
+                <span><a href="/privacy" data-ko="개인정보처리방침" data-en="Privacy Policy">개인정보처리방침</a> · <a href="/terms" data-ko="이용약관" data-en="Terms of Use">이용약관</a></span>
+            </div>
         </div>
     </footer>
     <script src="assets/js/main.js"></script>

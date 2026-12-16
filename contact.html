@@ -5,9 +5,9 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <meta name="description" content="MAXGAIN SYSTEMS 견적, 샘플, 기술 및 납기 문의">
-    <title>Contact | MAXGAIN SYSTEMS</title>
+    <title data-ko="견적 및 문의 | MAXGAIN SYSTEMS" data-en="Contact &amp; RFQ | MAXGAIN SYSTEMS">견적 및 문의 | MAXGAIN SYSTEMS</title>
     <link rel="stylesheet" href="assets/css/style.css">
-    <link rel="stylesheet" href="assets/css/quote-list.css?v=ux-20261212">
+    <link rel="stylesheet" href="assets/css/quote-list.css?v=ux-20261216">
     <style>
         .contact-layout {
             display: grid;
@@ -25,12 +25,43 @@
             box-shadow: none
         }
 
-        .contact-panel {
+        .contact-panel,
+        .contact-form-card {
+            min-width: 0;
             padding: 30px
         }
 
-        .contact-form-card {
-            padding: 30px
+        .required-note {
+            margin-bottom: 1rem;
+            color: #53616b;
+            font-size: .88rem
+        }
+
+        .privacy-link {
+            align-self: start;
+            margin-left: 28px;
+            font-size: .88rem;
+            text-decoration: underline;
+            color: #a84300;
+            text-underline-offset: 3px
+        }
+
+        #quoteHint,
+        #relatedPart {
+            overflow-wrap: anywhere;
+            color: #53616b
+        }
+
+        #contactForm .field-error {
+            color: #9a302b;
+            font-size: .88rem;
+            line-height: 1.5;
+            word-break: keep-all;
+            overflow-wrap: anywhere
+        }
+
+        #contactForm [aria-invalid="true"] {
+            border-color: #9a302b
         }
 
         .contact-panel h2,
@@ -76,6 +107,7 @@
         }
 
         .field {
+            min-width: 0;
             display: flex;
             flex-direction: column;
             gap: 7px
@@ -226,27 +258,31 @@
 </head>
 
 <body>
+    <a class="skip-content" href="#main-content" data-ko="본문으로 건너뛰기" data-en="Skip to content">본문으로 건너뛰기</a>
     <header class="header">
-        <div class="container nav"><a class="brand" href="/"><img src="assets/images/maxgain-logo.png"
-                    alt="MAXGAIN SYSTEMS"></a><button class="menu-btn" aria-label="메뉴 열기"
-                aria-expanded="false">☰</button>
-            <nav class="nav-links"><a href="/about" data-ko="회사소개" data-en="About">회사소개</a><a
-                    href="/manufacturers" data-ko="제조사" data-en="Manufacturers">제조사</a><a href="/product-search"
-                    data-ko="제품 검색" data-en="Product Search">제품 검색</a><a href="/resources" data-ko="자료실"
-                    data-en="Resources">자료실</a><a href="/contact" class="active" data-ko="문의"
-                    data-en="Contact">문의</a>
-                <div class="lang"><button class="active" data-lang="ko">KO</button><button data-lang="en">EN</button>
+        <div class="container nav">
+            <a class="brand" href="/"><img src="/assets/images/maxgain-logo.png" alt="MAXGAIN SYSTEMS"></a>
+            <button class="menu-btn" type="button" aria-label="메뉴 열기" aria-controls="site-navigation" aria-expanded="false">☰</button>
+            <nav class="nav-links" id="site-navigation" aria-label="주 메뉴" data-aria-ko="주 메뉴" data-aria-en="Main menu">
+                <a href="/about" data-ko="회사소개" data-en="About">회사소개</a>
+                <a href="/manufacturers" data-ko="제조사" data-en="Manufacturers">제조사</a>
+                <a href="/product-search" data-ko="제품 검색" data-en="Product Search">제품 검색</a>
+                <a href="/resources" data-ko="자료실" data-en="Resources">자료실</a>
+                <a href="/contact" class="active" aria-current="page" data-ko="문의" data-en="Contact">문의</a>
+                <div class="lang">
+                    <button type="button" class="active" data-lang="ko" lang="ko" aria-label="한국어">KO</button>
+                    <button type="button" data-lang="en" lang="en" aria-label="English">EN</button>
                 </div>
             </nav>
         </div>
     </header>
-    <main>
+    <main id="main-content" tabindex="-1">
         <section class="subhero">
             <div class="container">
                 <div class="breadcrumb">HOME / CONTACT & RFQ</div>
                 <h1 data-ko="견적 및 문의" data-en="Contact & RFQ">견적 및 문의</h1>
-                <p data-ko="제조사, 품번, 필요한 사양, 예상 수량, 희망 납기를 알려주시면 검토에 도움이 됩니다."
-                    data-en="For faster review, include the manufacturer, part number, required specifications, estimated quantity and requested delivery date.">제조사, 품번, 필요한 사양, 예상 수량, 희망 납기를 알려주시면 검토에 도움이 됩니다.</p>
+                <p data-ko="품번과 예상 수량을 알려 주세요. 품번을 모르시면 필요한 사양을 적어 주세요. 제조사와 희망 납기도 함께 적어 주시면 검토에 도움이 됩니다."
+                    data-en="Tell us the part number and estimated quantity. If you don’t know the part number, describe the specifications you need. Include the manufacturer and target delivery date if available.">품번과 예상 수량을 알려 주세요. 품번을 모르시면 필요한 사양을 적어 주세요. 제조사와 희망 납기도 함께 적어 주시면 검토에 도움이 됩니다.</p>
             </div>
         </section>
         <section class="section soft">
@@ -272,6 +308,7 @@
                 <div class="contact-form-card">
                     <div class="eyebrow">INQUIRY</div>
                     <h2 data-ko="문의 보내기" data-en="Send an Inquiry">문의 보내기</h2>
+                    <p class="required-note" data-ko="* 표시가 있는 항목은 필수입니다." data-en="Fields marked * are required.">* 표시가 있는 항목은 필수입니다.</p>
                     <form id="contactForm" action="https://formspree.io/f/mnppayeb" method="POST">
                         <input type="hidden" name="_subject" value="MAXGAIN SYSTEMS 홈페이지 문의">
                         <div class="honeypot" aria-hidden="true"><label>Website<input type="text" name="_gotcha"
@@ -284,7 +321,7 @@
                             <p id="quoteReviewStatus" role="status"></p>
                         </fieldset>
                         <p id="inquirySource" class="inquiry-source" hidden>
-                            <span data-ko="열어본 제품 소개" data-en="Product page viewed">열어본 제품 소개</span>
+                            <span data-ko="관련 페이지" data-en="Related page">관련 페이지</span>
                             <a id="inquirySourceLink"></a>
                         </p>
                         <div class="form-grid">
@@ -309,17 +346,25 @@
                             <div id="singleQuantityField" class="field"><label for="quantity" data-ko="예상 수량" data-en="Estimated Quantity">예상
                                     수량</label><input id="quantity" name="quantity" maxlength="50"></div>
                             <div id="singlePartField" class="field full"><label for="part" data-ko="제조사 / 품번 / 필요한 사양"
-                                    data-en="Manufacturer / Part Number / Specification">제조사 / 품번 / 필요한 사양</label><input id="part" name="product_details" maxlength="300"></div>
+                                    data-en="Manufacturer / Part Number / Specification">제조사 / 품번 / 필요한 사양</label><input id="part" name="product_details" maxlength="300">
+                                <small id="relatedPart" hidden></small>
+                            </div>
                             <div class="field full"><label for="delivery" data-ko="희망 납기"
                                     data-en="Requested Delivery Date">희망 납기</label><input id="delivery"
                                     name="requested_delivery" maxlength="100"></div>
                             <div class="field full"><label for="message" data-ko="문의 내용 *" data-en="Message *">문의 내용
-                                    *</label><textarea id="message" name="message" required maxlength="4000"></textarea>
+                                    *</label>
+                                <small id="quoteHint" hidden data-ko="품번과 수량(정수)을 입력하면 문의 내용은 생략할 수 있습니다."
+                                    data-en="You can skip the message if you enter a part number and a whole number for the quantity.">품번과 수량(정수)을 입력하면 문의 내용은 생략할 수 있습니다.</small>
+                                <textarea id="message" name="message" required maxlength="4000"></textarea>
                             </div>
-                            <div class="field full"><label class="consent"><input type="checkbox" name="privacy_consent"
+                            <div class="field full"><label class="consent"><input id="consent" type="checkbox" name="privacy_consent"
                                         value="동의" required><span data-ko="문의 회신을 위해 입력한 정보의 수집 및 이용에 동의합니다. *"
                                         data-en="I consent to the collection and use of the information provided for responding to this inquiry. *">문의
-                                        회신을 위해 입력한 정보의 수집 및 이용에 동의합니다. *</span></label></div>
+                                        회신을 위해 입력한 정보의 수집 및 이용에 동의합니다. *</span></label>
+                                <a class="privacy-link" href="/privacy" target="_blank" rel="noopener noreferrer"
+                                    data-ko="개인정보처리방침 보기 (새 탭)" data-en="View privacy policy (new tab)">개인정보처리방침 보기 (새 탭)</a>
+                            </div>
                             <div class="field full"><button id="submitBtn" class="btn btn-primary" type="submit"
                                     data-ko="문의 보내기" data-en="Send Inquiry">문의 보내기</button>
                                 <div id="formStatus" class="form-status" role="status" aria-live="polite"></div>
@@ -347,41 +392,42 @@
             </div>
         </section>
     </main>
-    <footer>
+    <footer class="site-footer">
         <div class="container">
             <div class="footer-grid">
-                <div><img class="footer-logo" src="assets/images/maxgain-logo.png" alt="MAXGAIN SYSTEMS">
-                    <p data-ko="전자부품 유통 · 글로벌 소싱 · 대체품 및 단종품 대응"
-                        data-en="Electronic component distribution, global sourcing and obsolete part support">전자부품 유통 ·
-                        글로벌 소싱 · 대체품 및 단종품 대응</p>
+                <div>
+                    <img class="footer-logo" src="/assets/images/maxgain-logo.png" alt="MAXGAIN SYSTEMS">
+                    <p data-ko="전자부품 유통 · 글로벌 소싱 · 대체품 및 단종품 대응" data-en="Electronic component distribution, global sourcing and support for alternative and obsolete parts">전자부품 유통 · 글로벌 소싱 · 대체품 및 단종품 대응</p>
                 </div>
                 <div>
-                    <h3 class="footer-title" data-ko="바로가기" data-en="Quick Links">바로가기</h3>
+                    <h2 class="footer-title" data-ko="바로가기" data-en="Quick links">바로가기</h2>
                     <ul class="footer-links">
-                        <li><a href="/about">About</a></li>
-                        <li><a href="/manufacturers">Manufacturers</a></li>
-                        <li><a href="/product-search">Product Search</a></li>
-                        <li><a href="/resources">Resources</a></li>
-                        <li><a href="/contact">Contact</a></li>
+                        <li><a href="/about" data-ko="회사소개" data-en="About">회사소개</a></li>
+                        <li><a href="/manufacturers" data-ko="제조사" data-en="Manufacturers">제조사</a></li>
+                        <li><a href="/product-search" data-ko="제품 검색" data-en="Product Search">제품 검색</a></li>
+                        <li><a href="/resources" data-ko="자료실" data-en="Resources">자료실</a></li>
+                        <li><a href="/contact" class="active" aria-current="page" data-ko="문의" data-en="Contact">문의</a></li>
                     </ul>
                 </div>
                 <div>
-                    <h3 class="footer-title" data-ko="연락처" data-en="Contact">연락처</h3>
+                    <h2 class="footer-title" data-ko="연락처" data-en="Contact">연락처</h2>
                     <ul class="footer-links">
-                        <li>sales@maxgain.co.kr</li>
-                        <li>Tel. 02-430-3927</li>
-                        <li>Fax. 02-430-3928</li>
+                        <li><a href="mailto:sales@maxgain.co.kr">sales@maxgain.co.kr</a></li>
+                        <li><a href="tel:+8224303927" data-ko="전화 02-430-3927" data-en="Tel. +82 2 430 3927">전화 02-430-3927</a></li>
+                        <li data-ko="팩스 02-430-3928" data-en="Fax +82 2 430 3928">팩스 02-430-3928</li>
                         <li data-ko="서울 구로구 경인로53길 15, 업무A동 508호" data-en="Room 508, Building A, 15 Gyeongin-ro 53-gil, Guro-gu, Seoul">서울 구로구 경인로53길 15, 업무A동 508호</li>
                     </ul>
                 </div>
             </div>
-            <div class="legal"><span>© 2026 MAXGAIN SYSTEMS. All rights reserved.</span><span><a
-                        href="/privacy">Privacy Policy</a> · <a href="/terms">Terms</a></span></div>
+            <div class="legal">
+                <span>© 2026 MAXGAIN SYSTEMS. All rights reserved.</span>
+                <span><a href="/privacy" data-ko="개인정보처리방침" data-en="Privacy Policy">개인정보처리방침</a> · <a href="/terms" data-ko="이용약관" data-en="Terms of Use">이용약관</a></span>
+            </div>
         </div>
     </footer>
     <script src="assets/js/main.js"></script>
-    <script src="assets/js/quote-list.js"></script>
-    <script src="assets/js/contact.js?v=ux-20261212"></script>
+    <script src="assets/js/quote-list.js?v=ux-20261216"></script>
+    <script src="assets/js/contact.js?v=ux-20261216"></script>
 </body>
 
 </html>

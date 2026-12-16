@@ -1,3 +1,5 @@
+import { createKeywordMatcher, familyLabel } from './product-keywords.mjs?vert=20261216';
+
 (() => {
   const $ = id => document.getElementById(id), keywordInput = $('keyword'), summary = $('searchSummary'), results = $('results'), featuredTrack = $('featuredTrack'), featuredViewport = $('featuredViewport');
   let inventoryItems = [], featuredItems = [], productSpecs = {}, productAliasMap = {}, productAliasData = { aliases: {} }, productCandidates = {}, manufacturerMap = {}, productItemGroups = {}, productByPartNumberKey = new Map(), inventorySource = {}, loaded = false, featuredAutoTimer = null, featuredAutoPaused = false, selectedPartNumber = '', exclusionDiagnosticLogged = false, currentMatches = [], approvedFacetByInventoryPart = new Map(), approvedCanonicalByPart = new Map(), displaySpecsByInventoryPart = new Map();
@@ -11,21 +13,26 @@
   const pageControls = $('searchPages');
   const workspace = $('searchWorkspace');
   const narrowDetail = window.matchMedia('(max-width: 1049px)');
-  let restored = {};
-  try { restored = JSON.parse(sessionStorage.getItem(searchStateKey)) || {}; } catch {}
   const params = new URLSearchParams(location.search);
-  const linkedFamily = params.get('family');
-  const linkedKeyword = params.get('q');
+  const linkedFacets = Object.fromEntries(['family', 'size', 'value', 'tolerance', 'frequency']
+    .filter(key => params.has(key)).map(key => [key, params.get(key)]));
+  const facetToggle = $('specFacetsTitle');
+  const facetPanel = $('specPanel');
+  const fromSpecs = location.hash === '#specFacetsTitle';
   const navigation = performance.getEntriesByType('navigation')[0]?.type;
   const returning = navigation === 'reload' || navigation === 'back_forward';
-  const entryState = returning && (history.state?.productSearch ||
-    (restored.url === location.href && restored));
-  if (entryState) {
-    restored = entryState;
-  } else if (linkedKeyword !== null) {
-    restored = { keyword: linkedKeyword.trim() };
-  } else if (linkedFamily !== null) {
-    restored = { facets: { family: linkedFamily } };
+  let restored = {};
+  try { restored = JSON.parse(sessionStorage.getItem(searchStateKey)) || {}; } catch {}
+  if (returning && history.state?.productSearch?.url === location.href) {
+    restored = history.state.productSearch;
+  } else if (params.has('q') || linkedFacets.family || fromSpecs || (returning && restored.url !== location.href)) {
+    restored = {
+      keyword: params.get('q')?.trim().slice(0, 300) || '',
+      facets: params.has('q') ? {} : linkedFacets,
+      selected: params.get('part'), page: Number(params.get('page')),
+      pageSize: Number(params.get('limit')), detailOpen: params.has('part') && params.get('view') !== 'list',
+      filtersOpen: fromSpecs || Boolean(linkedFacets.family && params.get('filters') !== 'closed')
+    };
   }
   let pageSize = restored.pageSize === 50 ? 50 : 25;
   let currentPage = Number.isSafeInteger(restored.page) && restored.page > 0 ? restored.page : 1;
@@ -33,18 +40,53 @@
   let facetSelection = {};
   let detailOpen = restored.detailOpen === true;
   let inventoryDate = null;
+  let facetsReady = false;
+  let facetsFailed = false;
+  let searchIndexReady = false;
+  let searchIndexFailed = false;
+  let indexPromise;
   $('searchPageSize').value = String(pageSize);
   keywordInput.value = searchTerm;
   selectedPartNumber = typeof restored.selected === 'string' ? restored.selected : '';
 
+  function toggleFacets(open) {
+    facetPanel.hidden = !open;
+    facetToggle.setAttribute('aria-expanded', String(open));
+  }
+  toggleFacets(restored.filtersOpen ?? Boolean(restored.facets?.family));
+  facetToggle.addEventListener('click', () => { toggleFacets(facetPanel.hidden); rememberSearch(); });
+  $('retrySpecs').addEventListener('click', () => {
+    toggleFacets(true);
+    (facetPanel.querySelector('input, button') || facetToggle).focus();
+    facetToggle.scrollIntoView({ block: 'start' });
+  });
+
   function rememberSearch() {
-    if (!loaded) return;
+    if (!loaded || !facetsReady) return;
+    const activeCount = Object.keys(facetSelection).length;
+    facetToggle.textContent = msg(facetToggle.dataset.ko, facetToggle.dataset.en) + (activeCount ? ` (${activeCount})` : '');
+    const url = new URL(location.href);
+    for (const key of ['q', 'family', 'size', 'value', 'tolerance', 'frequency', 'limit', 'page', 'part', 'view', 'filters']) {
+      url.searchParams.delete(key);
+    }
+    if (searchTerm) url.searchParams.set('q', searchTerm);
+    if (facetSelection.family) {
+      for (const [key, value] of Object.entries(facetSelection)) if (value) url.searchParams.set(key, value);
+      if (facetPanel.hidden) url.searchParams.set('filters', 'closed');
+    }
+    if (pageSize !== 25) url.searchParams.set('limit', pageSize);
+    if (currentPage > 1) url.searchParams.set('page', currentPage);
+    if (selectedPartNumber) {
+      url.searchParams.set('part', selectedPartNumber);
+      if (!detailOpen) url.searchParams.set('view', 'list');
+    }
+    if (url.hash === '#specFacetsTitle' && (facetPanel.hidden || facetSelection.family)) url.hash = '';
     const state = {
-      url: location.href, keyword: searchTerm, facets: facetSelection, pageSize, page: currentPage,
-      selected: selectedPartNumber, detailOpen, top: window.scrollY
+      url: url.href, keyword: searchTerm, facets: facetSelection, pageSize, page: currentPage,
+      selected: selectedPartNumber, detailOpen, filtersOpen: !facetPanel.hidden, top: window.scrollY
     };
     try { sessionStorage.setItem(searchStateKey, JSON.stringify(state)); } catch {}
-    try { history.replaceState({ ...history.state, productSearch: state }, ''); } catch {}
+    try { history.replaceState({ ...history.state, productSearch: state }, '', url); } catch {}
   }
   function restorePosition() {
     if (Number.isFinite(restored.top)) {
@@ -144,6 +186,7 @@
       product.partNumbers.push(partNumber);
       product.inventoryPartNumbers.push(partNumber);
       product.stockEntries.push({
+        partNumber,
         status: info?.status,
         stockLevel: info?.stockLevel || ''
       });
@@ -165,13 +208,11 @@
         .map(value => [partNumberKey(value), value.trim()])).values()];
       product.searchTerms = [...new Set(product.partNumbers.map(normalize))];
       product.normalized = normalize(declaredPrimary);
-      product.status = product.stockEntries.some(entry => entry.status === 'in-stock')
-        ? 'in-stock'
-        : product.stockEntries.every(entry => entry.status === 'out-of-stock')
-          ? 'out-of-stock'
-          : 'unknown';
-      product.stockLevel = product.stockEntries.find(entry => entry.status === 'in-stock' && entry.stockLevel)?.stockLevel || '';
-      delete product.stockEntries;
+      // Availability is keyed to the published part number. Linked numbers
+      // are searchable together, but they are not necessarily interchangeable.
+      const primary = product.stockEntries.find(entry => entry.partNumber === declaredPrimary);
+      product.status = primary?.status || 'unknown';
+      product.stockLevel = primary?.stockLevel || '';
     }
     if (!exclusionDiagnosticLogged) {
       console.info(`Excluded non-product entries: ${excludedPartNumbers.size}`);
@@ -235,10 +276,17 @@
     }
     return { manufacturer: display?.manufacturer || facet.row.manufacturer, specifications: [...values.values()] };
   }
-  function setDisplaySpecs(joined) {
-    if (!(joined instanceof Map)) throw new Error('Display specifications map required');
-    displaySpecsByInventoryPart = joined;
-    if (currentMatches.length) renderMatchedResults();
+  function prepareKeywordIndex() {
+    if (indexPromise || !loadDisplay) return;
+    indexPromise = loadDisplay().then(joined => {
+      displaySpecsByInventoryPart = joined;
+      searchIndexReady = true;
+    }).catch(error => {
+      console.warn('Supplemental specification search unavailable', error);
+      searchIndexFailed = true;
+    }).finally(() => {
+      if (searchTerm && !facetSelection.family) renderSearch(true);
+    });
   }
   function specKey(label) {
     const key = String(label).toLowerCase().replace(/[^a-z0-9가-힣]+/g, ' ').trim();
@@ -317,6 +365,7 @@
       }
     }
     approvedFacetByInventoryPart = next;
+    facetsReady = true;
     if (!synthetic) {
       approvedCanonicalByPart = new Map([...next].map(([part, match]) => [part, match.row.canonicalPartNumber]));
       refreshInventoryProducts();
@@ -330,7 +379,38 @@
     if (item.status === 'out-of-stock') return `<span class="stock-badge stock-out">${msg('재고 없음', 'Out of stock')}</span>`;
     return `<span class="stock-badge stock-unknown">${msg('재고 확인 필요', 'Availability unverified')}</span>`;
   }
-  let loadDisplay;
+  const localizedFamily = value => familyLabel(value, lang() === 'en');
+  function requestedPart(item) {
+    return item.partNumbers.find(part => partNumberKey(part) === partNumberKey(searchTerm)) || item.partNumber;
+  }
+  function relatedPart(item) {
+    const requested = requestedPart(item);
+    if (requested !== item.partNumber) return item.partNumber;
+    const others = item.partNumbers.filter(part => partNumberKey(part) !== partNumberKey(requested));
+    return others.length === 1 ? others[0] : '';
+  }
+  function inquiryURL(item) {
+    const query = new URLSearchParams({partNumber: requestedPart(item)});
+    const related = relatedPart(item);
+    if (related) query.set('related', related);
+    return '/contact?' + query;
+  }
+  function stockFor(item, part) {
+    return item.stockEntries.find(entry => entry.partNumber === part) || { status: 'unknown' };
+  }
+  function linkedStock(item, legacy) {
+    const rows = item.partNumbers.filter(part => partNumberKey(part) !== partNumberKey(item.partNumber));
+    if (!rows.length) return '';
+    const requested = requestedPart(item);
+    return `<div class="linked-parts">${rows.map(part => {
+      const entry = stockFor(item, part);
+      const label = legacy.some(value => partNumberKey(value) === partNumberKey(part))
+        ? msg('이전 품번', 'Previous part number') : msg('연결된 품번', 'Linked part number');
+      return `<div class="linked-stock"><small>${label}${requested === part ? msg(' · 요청 품번', ' · Requested') : ''}</small>
+        <strong>${esc(part)}</strong><div>${stockBadge(entry)} ${entry.status === 'in-stock' ? esc(entry.stockLevel) : ''}</div></div>`;
+    }).join('')}<p>${msg('품번별 재고입니다. 대체 공급 가능 여부는 문의해 주세요.', 'Availability is shown separately. Please ask us to confirm interchangeability.')}</p></div>`;
+  }
+  let loadDisplay, clearFilters;
   function renderProductDetail(item) {
     quoteListStatus.textContent = '';
     workspace.classList.toggle('has-open-detail', Boolean(item) && detailOpen);
@@ -338,7 +418,20 @@
       productDetailContent.innerHTML = `<p>${msg('제품을 선택하면 상세 규격을 확인할 수 있습니다.', 'Select a product to view detailed specifications.')}</p>`;
       return;
     }
-    if (loadDisplay) loadDisplay(item.inventoryPartNumbers).catch(error => console.error('Catalog detail unavailable', error));
+    if (loadDisplay && !searchIndexReady) {
+      const missing = item.inventoryPartNumbers.filter(part => !displaySpecsByInventoryPart.has(part));
+      if (missing.length) loadDisplay(missing).then(joined => {
+        const added = missing.some(part => joined.has(part));
+        displaySpecsByInventoryPart = joined;
+        if (added && selectedPartNumber === item.partNumber) {
+          const focused = productDetailContent.contains(document.activeElement) && document.activeElement.id;
+          const notice = quoteListStatus.textContent;
+          renderProductDetail(item);
+          quoteListStatus.textContent = notice;
+          if (focused) $(focused)?.focus({ preventScroll: true });
+        }
+      }).catch(error => console.warn('Catalog detail unavailable', error));
+    }
     const inStock = item.status === 'in-stock', details = getPartNumberDetails(item.partNumber), approved = approvedFacetForItem(item), display = displaySpecsForItem(item);
     const specs = details?.specs && typeof details.specs === 'object' && !Array.isArray(details.specs)
       ? Object.entries(details.specs).filter(([name, value]) => name && ['string', 'number', 'boolean'].includes(typeof value) && String(value).trim() !== '')
@@ -353,14 +446,11 @@
       (remainingSpecs.length ? `<details class="product-detail-other"><summary>${msg('전체 규격 더 보기', 'More specifications')}</summary>${specRowsHtml(remainingSpecs)}</details>` : '');
     const metadata = [
       ['manufacturer', msg('제조사', 'Manufacturer'), approved?.row.manufacturer || display?.manufacturer || manufacturerMap[partNumberKey(item.partNumber)] || details?.manufacturer],
-      ['category', msg('카테고리', 'Category'), approved?.row.family || details?.category]
+      ['category', msg('카테고리', 'Category'), localizedFamily(approved?.row.family || details?.category)]
     ].filter(([, , value]) => typeof value === 'string' && value.trim());
     const legacyPartNumbers = Array.isArray(details?.partNumbers?.legacy)
       ? details.partNumbers.legacy.filter(value => typeof value === 'string' && value.trim())
       : [];
-    if (legacyPartNumbers.length) {
-      metadata.push(['legacy', msg('이전 품번', 'Legacy Part Number'), legacyPartNumbers.join(', ')]);
-    }
     const getDocument = document => {
       const url = typeof document?.url === 'string' ? document.url.trim() : '';
       try {
@@ -381,7 +471,7 @@
     const technicalDocuments = [
       sourceDocument && {
         ...sourceDocument,
-        label: msg('공식 Datasheet', 'Official Datasheet')
+        label: msg('공식 데이터시트', 'Official datasheet')
       },
       ecdDocument && {
         ...ecdDocument,
@@ -410,7 +500,7 @@
       const facets = approved.source.facets;
       const quantity = facets.capacitance || facets.resistance;
       const values = [
-        [msg('제품군', 'Product family'), approved.row.family],
+        [msg('제품군', 'Product family'), localizedFamily(approved.row.family)],
         facets.size && [msg('크기', 'Size'), approved.row.sizeLabel],
         quantity && [facets.capacitance ? msg('정전용량', 'Capacitance') : msg('저항값', 'Resistance'), approved.row.valueLabel],
         facets.tolerance && [msg('허용오차', 'Tolerance'), approved.row.toleranceLabel],
@@ -426,7 +516,7 @@
         : msg('규격', 'Specifications');
       return `<section class="approved-facet-detail"><h3>${title}</h3>${specRows(values)}</section>`;
     })() : '';
-    const candidateSpecHtml = { links: '', body: '' };
+    let candidateSpecBody = '';
     if (candidateSpecList.length) {
       const names = [...new Set(candidateSpecList.flatMap(candidate => Object.keys(candidate.specs)))];
       const common = [], differing = [];
@@ -436,8 +526,8 @@
         if (same || candidateSpecList.length === 1) common.push([name, values[0]]);
         else differing.push(name);
       });
-      candidateSpecHtml.body = (common.length ? `<h3 class="product-detail-subtitle">${msg('공통 규격', 'Common specifications')}</h3>${specRows(common)}` : '') +
-        (differing.length ? `<h3 class="product-detail-subtitle">${msg('변경된 Part Number별 차이', 'Differences by Part Number')}</h3><div class="product-detail-diff"><table><thead><tr><th></th>${candidateSpecList.map(candidate => `<th>${esc(candidate.partNumber)}</th>`).join('')}</tr></thead><tbody>${differing.map(name => `<tr><th>${esc(name)}</th>${candidateSpecList.map(candidate => `<td>${esc(candidate.specs[name] ?? '-')}</td>`).join('')}</tr>`).join('')}</tbody></table></div>` : '');
+      candidateSpecBody = (common.length ? `<h3 class="product-detail-subtitle">${candidateSpecList.length > 1 ? msg('후보 공통 규격', 'Shared specifications') : msg('후보 규격', 'Candidate specifications')}</h3>${specRows(common)}` : '') +
+        (differing.length ? `<h3 class="product-detail-subtitle">${msg('후보별 규격 차이', 'Differences between candidates')}</h3><div class="product-detail-diff"><table><thead><tr><th></th>${candidateSpecList.map(candidate => `<th>${esc(candidate.partNumber)}</th>`).join('')}</tr></thead><tbody>${differing.map(name => `<tr><th>${esc(name)}</th>${candidateSpecList.map(candidate => `<td>${esc(candidate.specs[name] ?? '-')}</td>`).join('')}</tr>`).join('')}</tbody></table></div>` : '');
     }
     const imageData = typeof details?.image === 'string'
       ? { value: details.image.trim(), source: '', type: '' }
@@ -476,7 +566,39 @@
     const productImage = safeImageSource
       ? `<div style="display:grid;justify-items:end;gap:4px;max-width:160px;min-width:0"><img class="product-detail-image" src="${esc(safeImageSource)}" alt="${esc(`${item.partNumber} ${msg('제품 이미지', 'product image')}`)}">${imageLabels.map(label => `<small>${esc(label)}</small>`).join('')}</div>`
       : '';
-    productDetailContent.innerHTML = `<div class="product-detail-overview${productImage ? ' has-product-image' : ''}"><div class="product-detail-overview-info"><div class="product-detail-part"><span>${msg('품번', 'Part Number')}</span><strong>${esc(item.partNumber)}</strong></div><div class="product-detail-stock"><span>${msg('재고 상태', 'Stock status')}</span>${stockBadge(item)}${inStock && item.stockLevel ? `<span class="stock-level">${esc(item.stockLevel)}</span>` : ''}</div>${inventoryDate ? `<small class="detail-stock-date">${msg('재고 기준', 'Stock as of')} ${esc(inventoryTimestamp())} (KST)</small>` : ''}</div>${productImage}</div>${metadata.length ? `<div class="product-detail-meta">${metadata.map(([, label, value]) => `<div class="product-detail-spec"><strong>${label}</strong><span>${esc(value.trim())}</span></div>`).join('')}</div>` : ''}<div class="quote-actions"><a class="detail-inquiry" href="/contact?partNumber=${encodeURIComponent(item.partNumber)}">${msg('이 품목 견적 문의', 'Request a quote for this part')}</a><button type="button" class="btn btn-outline" id="addQuoteItem">${msg('견적 목록에 담기', 'Add to quote list')}</button><a class="btn btn-outline quote-list-link" id="detailQuoteList" href="/contact?mode=quote" hidden></a></div>${candidateLinks.length ? `<div class="product-detail-documents product-detail-candidates"><h3>${msg('변경된 Part Number', 'Changed Part Number')}</h3>${candidateLinks.map(candidate => `<a href="${esc(candidate.url)}" target="_blank" rel="noopener noreferrer">${esc(candidate.partNumber)}${candidate.electrode ? ` (${candidate.electrode})` : ''}</a>`).join('')}${candidateSpecHtml.links}</div>` : ''}${approvedFacetHtml}${candidateSpecHtml.body}${specSections || candidateSpecHtml.body || approvedFacetHtml ? specSections : `<p class="product-detail-pending">${msg('표시할 규격 정보가 없습니다. 필요한 규격은 문의해 주세요.', 'No specifications are available to display. Contact us for the specifications you need.')}</p>`}${technicalDocuments.length ? `<div class="product-detail-documents"><h3>${msg('기술 자료', 'Technical Documents')}</h3>${technicalDocuments.map(document => `<a href="${esc(document.url)}" title="${esc(document.title)}" target="_blank" rel="noopener noreferrer">${document.label}</a>`).join('')}</div>` : ''}`;
+    const linked = linkedStock(item, legacyPartNumbers);
+    const candidateTitle = msg('관련 품번 후보', 'Related part numbers');
+    productDetailContent.innerHTML = `
+      <div class="product-detail-overview${productImage ? ' has-product-image' : ''}">
+        <div class="product-detail-overview-info">
+          <div class="product-detail-part">
+            <span>${linked ? msg('대표 품번', 'Primary part number') : msg('품번', 'Part number')}</span>
+            <strong>${esc(item.partNumber)}</strong>
+          </div>
+          <div class="product-detail-stock">${stockBadge(item)}
+            ${inStock && item.stockLevel ? `<span class="stock-level">${esc(item.stockLevel)}</span>` : ''}
+          </div>
+          ${inventoryDate ? `<small class="detail-stock-date">${msg('재고 기준', 'Stock as of')} ${esc(inventoryTimestamp())} (KST)</small>` : ''}
+        </div>
+        ${productImage}
+      </div>
+      ${linked}
+      <div class="quote-actions">
+        <a class="detail-inquiry" href="${esc(inquiryURL(item))}">${msg('이 품목 견적 문의', 'Request a quote for this part')}</a>
+        <button type="button" class="btn btn-outline" id="addQuoteItem">${msg('견적 목록에 담기', 'Add to quote list')}</button>
+        <a class="btn btn-outline quote-list-link" id="detailQuoteList" href="/contact?mode=quote" hidden></a>
+      </div>
+      ${metadata.length ? `<div class="product-detail-meta">${metadata.map(([, label, value]) =>
+        `<div class="product-detail-spec"><strong>${label}</strong><span>${esc(value.trim())}</span></div>`).join('')}</div>` : ''}
+      ${candidateLinks.length ? `<div class="product-detail-documents product-detail-candidates">
+        <h3>${candidateTitle}</h3>
+        <p>${msg('주문 전에 호환 여부를 확인해 주세요.', 'Confirm compatibility before ordering.')}</p>
+        ${candidateLinks.map(candidate => `<a href="${esc(candidate.url)}" target="_blank" rel="noopener noreferrer">${esc(candidate.partNumber)}${candidate.electrode ? ` (${candidate.electrode})` : ''}</a>`).join('')}
+      </div>` : ''}
+      ${approvedFacetHtml}${candidateSpecBody}${specSections}
+      ${specSections || candidateSpecBody || approvedFacetHtml ? '' : `<p class="product-detail-pending">${msg('표시할 규격 정보가 없습니다. 필요한 규격은 문의해 주세요.', 'No specifications are available to display. Contact us for the specifications you need.')}</p>`}
+      ${technicalDocuments.length ? `<div class="product-detail-documents"><h3>${msg('기술 자료', 'Technical documents')}</h3>
+        ${technicalDocuments.map(document => `<a href="${esc(document.url)}" title="${esc(document.title)}" target="_blank" rel="noopener noreferrer">${document.label}</a>`).join('')}</div>` : ''}`;
     updateQuoteListLink();
     productDetailContent.querySelector('.product-detail-image')?.addEventListener('error', event => {
       event.currentTarget.parentElement.hidden = true;
@@ -528,7 +650,7 @@
     const approved = approvedFacetForItem(item);
     const display = displaySpecsForItem(item);
     const manufacturer = approved?.row.manufacturer || display?.manufacturer || manufacturerMap[partNumberKey(item.partNumber)] || details.manufacturer || '';
-    const category = approved?.row.family || (typeof details.category === 'string' ? details.category : '');
+    const category = localizedFamily(approved?.row.family || (typeof details.category === 'string' ? details.category : ''));
     const specs = details.specs && typeof details.specs === 'object' ? details.specs : {};
     const itemGroupCodes = [...new Set([item.partNumber, ...(item.inventoryPartNumbers || []), ...(item.partNumbers || [])]
       .flatMap(part => productItemGroups[partNumberKey(part)] || []))];
@@ -542,12 +664,10 @@
   function productSearchFields(item) {
     const details = getPartNumberDetails(item.partNumber) || {};
     const meta = productMeta(item);
-    const searchableManufacturer = approvedFacetForItem(item)?.row.manufacturer ||
-      manufacturerMap[partNumberKey(item.partNumber)] || details.manufacturer || '';
     const specs = details.specs && typeof details.specs === 'object' && !Array.isArray(details.specs)
       ? Object.entries(details.specs).flatMap(([name, value]) => [name, value])
       : [];
-    return [...item.searchTerms, searchableManufacturer, meta.category, ...specs, ...meta.itemGroupCodes];
+    return [...item.searchTerms, meta.manufacturer, details.category, ...specs, ...meta.itemGroupCodes];
   }
   function renderMatchedResults() {
     const total = currentMatches.length;
@@ -559,7 +679,11 @@
       selectedPartNumber = total === 1 ? visible[0].partNumber : '';
       detailOpen = total === 1;
     }
-    pageControls.hidden = !total;
+    pageControls.hidden = total <= 25;
+    workspace.classList.toggle('single-result', total === 1);
+    workspace.classList.toggle('no-results', !total);
+    if (!total) detailOpen = false;
+    rememberSearch();
     $('searchPrev').disabled = currentPage === 1;
     $('searchNext').disabled = currentPage === pageCount;
     $('searchPagePosition').textContent = `${currentPage} / ${pageCount}`;
@@ -571,6 +695,9 @@
     const count = total.toLocaleString();
     const range = `${(offset + 1).toLocaleString()}–${(offset + visible.length).toLocaleString()}`;
     summary.textContent = msg(`검색 결과 ${count}건 · ${range} 표시`, `${count} search results · Showing ${range}`);
+    if (total === 1) summary.textContent = msg('검색 결과 1건', '1 result');
+    $('productDetailTitle').textContent = total === 1 && narrowDetail.matches
+      ? msg('검색 결과 1건', '1 result') : msg('제품 상세 정보', 'Product details');
     const records = visible.map(item => ({ item, meta: productMeta(item) }));
     const showItemGroup = records.some(({ meta }) => meta.itemGroupCodes.length);
     const headers = [msg('품번', 'Part Number'), msg('제조사', 'Manufacturer'),
@@ -578,27 +705,50 @@
       msg('제품 정보', 'Product information'), msg('재고 상태', 'Availability')];
     results.innerHTML = `<table class="results-table"><thead><tr>${headers.map(header => `<th scope="col">${header}</th>`).join('')}</tr></thead><tbody>${records.map(({ item, meta }) => {
       const selectedRow = item.partNumber === selectedPartNumber;
-      return `<tr class="${selectedRow ? 'is-selected' : ''}"><td><button class="product-row-button" type="button" data-part-number="${esc(item.partNumber)}" aria-pressed="${selectedRow}">${esc(item.partNumber)}</button></td><td class="result-manufacturer">${esc(meta.manufacturer || msg('정보 없음', 'Not listed'))}</td>${showItemGroup ? `<td class="result-category">${meta.itemGroupCodes.length ? meta.itemGroupCodes.map(esc).join(', ') : '—'}</td>` : ''}<td><span class="result-category">${esc(meta.category || '')}</span>${meta.category && meta.specSummary ? ' · ' : ''}<span class="result-spec-summary">${esc(meta.specSummary)}</span>${!meta.category && !meta.specSummary && !displaySpecsForItem(item) ? `<span class="result-spec-summary">${msg('제품 정보 미등록', 'Product information unavailable')}</span>` : ''}</td><td>${stockBadge(item)}</td></tr>`;
+      const part = requestedPart(item);
+      const stock = stockFor(item, part);
+      const other = item.stockEntries.some(entry => entry.partNumber !== part && entry.status === 'in-stock');
+      const stockHint = other ? msg('연결 품번 재고 있음', 'Linked part in stock') : '';
+      return `<tr class="${selectedRow ? 'is-selected' : ''}">
+        <td class="result-part"><button class="product-row-button" type="button" data-part-number="${esc(item.partNumber)}" aria-pressed="${selectedRow}" aria-controls="searchDetail">${esc(part)}</button></td>
+        <td class="result-manufacturer">${esc(meta.manufacturer || msg('제조사 미등록', 'Manufacturer not listed'))}</td>
+        ${showItemGroup ? `<td class="result-category result-group" data-label="${msg('품목그룹', 'Item group')}">${meta.itemGroupCodes.map(esc).join(', ')}</td>` : ''}
+        <td class="result-description${meta.specSummary ? ' has-summary' : ''}">
+          <span class="mobile-manufacturer">${esc(meta.manufacturer || msg('제조사 미등록', 'Manufacturer not listed'))} · </span>
+          <span class="result-category">${esc(meta.category)}${meta.category && meta.specSummary ? ' · ' : ''}</span><span class="result-spec-summary">${esc(meta.specSummary || (!meta.category && msg('제품 정보 미등록', 'Product information unavailable')) || '')}</span>
+        </td>
+        <td class="result-availability">${stockBadge(stock)}${stockHint ? `<small>${stockHint}</small>` : ''}</td>
+      </tr>`;
     }).join('')}</tbody></table>`;
     renderProductDetail(visible.find(item => item.partNumber === selectedPartNumber) || null);
   }
   function hideSourcingInquiry() {
+    $('searchRecovery').hidden = true;
     sourcingInquiry.hidden = true;
     sourcingInquiry.removeAttribute('href');
   }
   function updateQuoteListLink() {
-    const count = quoteList?.read().length || 0;
+    const entries = quoteList?.read() || [];
+    const count = entries.length;
     quoteListLink.hidden = !count;
     quoteListLink.textContent = msg(`견적 목록 (${count})`, `Quote list (${count})`);
     const detailLink = $('detailQuoteList');
-    if (detailLink) {
-      detailLink.hidden = !count;
-      detailLink.textContent = quoteListLink.textContent;
-    }
+    const item = currentMatches.find(row => row.partNumber === selectedPartNumber);
+    if (!item || !detailLink) return;
+    const manufacturer = productMeta(item).manufacturer;
+    const index = entries.findIndex(row => row.partNumber === requestedPart(item) && row.manufacturer === manufacturer);
+    const added = index !== -1;
+    const add = $('addQuoteItem');
+    add.disabled = added;
+    add.textContent = added ? msg('목록에 담김', 'Added to list') : msg('견적 목록에 담기', 'Add to quote list');
+    detailLink.hidden = !count;
+    detailLink.textContent = added ? msg('수량 입력하기', 'Enter quantity') : quoteListLink.textContent;
+    detailLink.href = '/contact?mode=quote' + (added ? '#quote-item-' + (index + 1) : '');
   }
   function showFacetResults(rows, conditions = {}, restore = false) {
     hideSourcingInquiry();
     searchTerm = keywordInput.value = '';
+    if (!restore) toggleFacets(true);
     facetSelection = { ...conditions };
     const exactInventoryKeys = new Set(rows.flatMap(row => row.inventoryPartNumbers));
     currentMatches = inventoryItems.filter(item => item.inventoryPartNumbers.some(part => exactInventoryKeys.has(part)));
@@ -607,11 +757,16 @@
     if (!currentMatches.length) summary.textContent = msg('조건에 맞는 품목이 없습니다. 필터 조건을 바꿔 보세요.', 'No parts match. Try changing the filter criteria.');
     if (restore) restorePosition();
   }
-  function renderSearch(preserveSelection = false) {
+  function renderSearch(preserveSelection = false, keepFilters = false) {
     hideSourcingInquiry();
     if (!preserveSelection) {
+      if (searchIndexFailed && loadDisplay) {
+        searchIndexFailed = false;
+        indexPromise = undefined;
+      }
       searchTerm = keywordInput.value.trim();
-      window.__maxgainFacetSearch?.onNormalSearch();
+      if (!keepFilters) toggleFacets(false);
+      clearFilters?.();
       facetSelection = {};
       restored = {};
       currentPage = 1;
@@ -619,11 +774,15 @@
       detailOpen = false;
     }
     const raw = searchTerm, keyword = normalize(raw);
-    if (!loaded || !keyword) {
-      currentMatches = []; selectedPartNumber = ''; renderMatchedResults();
-      summary.textContent = !loaded
-        ? (inventoryLoadFailed ? inventoryErrorMessage() : msg('재고 정보를 불러오는 중입니다.', 'Loading inventory data.'))
-        : msg(`검색 가능한 품목 ${inventoryItems.length.toLocaleString()}건`, `Search across ${inventoryItems.length.toLocaleString()} part numbers.`);
+    if (!loaded || !facetsReady) {
+      summary.textContent = inventoryLoadFailed ? inventoryErrorMessage() : msg('품목을 불러오는 중입니다.', 'Loading parts…');
+      return;
+    }
+    if (!keyword) {
+      currentMatches = [];
+      selectedPartNumber = '';
+      renderMatchedResults();
+      summary.textContent = msg(`품번·키워드 검색 대상 ${inventoryItems.length.toLocaleString()}건`, `Search across ${inventoryItems.length.toLocaleString()} part numbers.`);
       return;
     }
     const exact = inventoryItems.filter(item => {
@@ -631,38 +790,53 @@
       const facet = approvedFacetForItem(item);
       return facet && !facet.synthetic && normalize(facet.row.canonicalPartNumber) === keyword;
     });
-    const partMatches = exact.length ? [] : inventoryItems.filter(item => item.searchTerms.some(term =>
-      term.includes(keyword) && !(term.endsWith('-AEC') && normalize(term.slice(0, -4)) === keyword)
-    ));
-    const partMatchKeys = new Set(partMatches.map(item => partNumberKey(item.partNumber)));
-    const specificationMatches = exact.length ? [] : inventoryItems.filter(item =>
-      !partMatchKeys.has(partNumberKey(item.partNumber)) &&
-      productSearchFields(item).some(value => normalize(value).includes(keyword))
-    );
-    currentMatches = exact.length ? exact : [...partMatches, ...specificationMatches]
+    if (!exact.length && !searchIndexReady && !searchIndexFailed) {
+      rememberSearch();
+      if (loadDisplay) prepareKeywordIndex();
+      currentMatches = [];
+      workspace.classList.remove('has-open-detail');
+      workspace.classList.add('no-results');
+      results.replaceChildren();
+      pageControls.hidden = true;
+      summary.textContent = msg('품번과 규격을 검색하고 있습니다.', 'Searching part numbers and specifications…');
+      return;
+    }
+    const matches = createKeywordMatcher(raw);
+    currentMatches = exact.length ? exact : inventoryItems.filter(item => {
+      const facet = approvedFacetForItem(item);
+      const specs = searchIndexReady ? displaySpecsForItem(item)?.specifications : undefined;
+      return matches(productSearchFields(item), facet?.synthetic ? undefined : facet?.row, specs);
+    })
       .sort((a, b) => {
         const rank = item => item.searchTerms.some(term => term.startsWith(keyword)) ? 0 :
           item.searchTerms.some(term => term.includes(keyword)) ? 1 : 2;
         return rank(a) - rank(b) || a.partNumber.localeCompare(b.partNumber);
       });
+    renderMatchedResults();
     if (!currentMatches.length) {
-      selectedPartNumber = ''; renderMatchedResults();
-      summary.textContent = msg('일치하는 품목이 없습니다. 검색어를 바꿔 보세요.', 'No matching parts. Try another search term.');
+      summary.textContent = msg(`“${raw}”에 맞는 품목을 찾지 못했습니다. 품번을 확인하거나 필요한 사양을 알려 주세요.`,
+        `No matches for “${raw}”. Check the part number or send us your requirements.`);
+      $('searchRecovery').hidden = false;
       if (raw.length <= 300) {
-        sourcingInquiry.href = '/contact?' + new URLSearchParams({ mode: 'sourcing', partNumber: raw });
+        sourcingInquiry.href = '/contact?' + new URLSearchParams({ mode: 'sourcing', requirements: raw });
         sourcingInquiry.hidden = false;
       }
-      results.innerHTML = ''; return;
     }
-    renderMatchedResults();
+    if (!exact.length && (searchIndexFailed || facetsFailed)) {
+      summary.textContent += msg(' 일부 규격을 불러오지 못했습니다. 잠시 후 다시 검색해 주세요.', ' Some specifications are unavailable. Please reload and try again.');
+    }
+    restorePosition();
   }
   function cardStep() { const card = featuredTrack.querySelector('.featured-card'); return card ? card.getBoundingClientRect().width + 16 : featuredViewport.clientWidth * .9; }
   function scrollFeatured(direction, count = 5) { featuredViewport.scrollBy({ left: direction * cardStep() * count, behavior: 'smooth' }); }
   function stopFeaturedAutoSlide() { if (featuredAutoTimer) { clearInterval(featuredAutoTimer); featuredAutoTimer = null; } }
   function startFeaturedAutoSlide() { stopFeaturedAutoSlide(); if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return; featuredAutoTimer = setInterval(() => { if (featuredAutoPaused) return; const card = featuredTrack.querySelector('.featured-card'); if (!card) return; const step = cardStep(), maxScroll = featuredViewport.scrollWidth - featuredViewport.clientWidth; if (featuredViewport.scrollLeft >= maxScroll - step * .5) { featuredViewport.scrollTo({ left: 0, behavior: 'smooth' }); } else { featuredViewport.scrollBy({ left: step, behavior: 'smooth' }); } }, 4000); }
-  function syncSearchAriaLabels() { document.querySelectorAll('[data-aria-ko][data-aria-en]').forEach(element => element.setAttribute('aria-label', lang() === 'en' ? element.dataset.ariaEn : element.dataset.ariaKo)); }
   async function initialize() {
     try {
+      const modules = Promise.allSettled([
+        import('./catalog-display-specs-ui.mjs?v=ux-20261216'),
+        import('./spec-facets-ui.mjs?v=ux-20261216')
+      ]);
       const inventoryPromise = fetch('data/inventory-status.json').then(async response => {
         if (!response.ok) throw new Error(`HTTP ${response.status}`);
         const data = await response.json();
@@ -681,8 +855,8 @@
       ]);
       const help = $('keywordHelp');
       if (Object.values(productItemGroups).some(groups => groups.length)) {
-        help.dataset.ko = '품번, 등록된 이전 품번, 제조사, 규격값, 품목그룹 코드로 검색할 수 있습니다.';
-        help.dataset.en = 'Search by part number, registered previous part number, manufacturer, specification value, or item group code.';
+        help.dataset.ko = '이전 품번, 제조사, 품목그룹 코드, 규격도 검색됩니다. 예) 0402 X7R, 1 nF';
+        help.dataset.en = 'Try a previous part number, manufacturer, item group code or specifications such as 0402 X7R or 1 nF.';
         help.textContent = msg(help.dataset.ko, help.dataset.en);
       }
       const asOf = new Date(inventoryData.updatedAt || '');
@@ -700,9 +874,38 @@
       }
       inventorySource = inventoryData.items || {};
       loaded = true;
-      refreshInventoryProducts();
-      window.__maxgainFacetSearchReady = { inventoryData, showFacetResults, setApprovedFacets, setDisplaySpecs, installDetailLoader(load) { loadDisplay=load; if(currentMatches.length) renderMatchedResults(); }, showNormalSearch: () => renderSearch(), restoredFacets: restored.facets, restorePosition, facetUnavailable() { renderSearch(true); restorePosition(); } };
-      document.dispatchEvent(new Event('maxgain-facet-search-ready'));
+      const [displayModule, filtersModule] = await modules;
+      if (displayModule.status === 'fulfilled') {
+        loadDisplay = displayModule.value.createDisplayLoader(inventoryData);
+      } else {
+        searchIndexFailed = true;
+        console.warn('Display specifications unavailable', displayModule.reason);
+      }
+
+      const search = {
+        inventoryData, showFacetResults, setApprovedFacets,
+        showNormalSearch: () => renderSearch(false, true),
+        restoredFacets: restored.facets,
+        restorePosition() {
+          if (!searchTerm || !indexPromise || searchIndexReady || searchIndexFailed) restorePosition();
+        },
+        facetUnavailable() {
+          facetsFailed = !facetsReady;
+          facetsReady = true;
+          if (!inventoryItems.length) refreshInventoryProducts();
+          if (restored.facets?.family) renderSearch(true);
+          if (!searchTerm) restorePosition();
+        }
+      };
+      if (filtersModule.status === 'fulfilled') {
+        clearFilters = filtersModule.value.clearSelection;
+        await filtersModule.value.initializeFilters(search);
+      } else {
+        console.warn('Filter module unavailable', filtersModule.reason);
+        $('specFacetsStatus').textContent = msg('규격 필터를 불러오지 못했습니다. 검색창에서 제품을 찾아보세요.',
+          'Specification filters are unavailable. Please search by part number.');
+        search.facetUnavailable();
+      }
       startFeaturedAutoSlide();
     } catch (error) {
       inventoryLoadFailed = true;
@@ -718,13 +921,9 @@
     const item = currentMatches.find(row => row.partNumber === selectedPartNumber);
     if (!item) return;
     const manufacturer = productMeta(item).manufacturer;
-    const result = quoteList?.add(item.partNumber, typeof manufacturer === 'string' ? manufacturer : '');
-    if (result?.status === 'duplicate') {
-      location.href = quoteListLink.href + '#quote-item-' + (result.index + 1);
-      return;
-    }
+    const result = quoteList?.add(requestedPart(item), typeof manufacturer === 'string' ? manufacturer : '', relatedPart(item));
     updateQuoteListLink();
-    quoteListStatus.textContent = result?.status === 'added'
+    quoteListStatus.textContent = (result?.status === 'added' || result?.status === 'duplicate')
       ? msg('견적 목록에 담았습니다.', 'Added to your quote list.')
       : result?.status === 'full'
         ? msg(`견적 목록에는 최대 ${quoteList.limit}개 품목을 담을 수 있습니다.`, `The quote list holds up to ${quoteList.limit} parts.`)
@@ -732,11 +931,10 @@
   });
   keywordInput.addEventListener('input', hideSourcingInquiry);
   window.addEventListener('pageshow', updateQuoteListLink);
-  window.addEventListener('maxgain:languagechange', updateQuoteListLink);
   updateQuoteListLink();
   results.addEventListener('click', event => {
     const button = event.target.closest('.product-row-button');
-    if (!button) return;
+    if (!button || (event.detail && window.getSelection()?.containsNode(button, true) && !window.getSelection().isCollapsed)) return;
     selectedPartNumber = button.dataset.partNumber;
     detailOpen = true;
     results.querySelectorAll('.product-row-button').forEach(row => {
@@ -745,12 +943,19 @@
       row.closest('tr').classList.toggle('is-selected', selected);
     });
     renderProductDetail(currentMatches.find(item => item.partNumber === selectedPartNumber));
-    if (narrowDetail.matches) $('productDetailTitle').focus();
+    rememberSearch();
+    $('searchDetail').scrollTop = 0;
+    if (narrowDetail.matches) {
+      $('productDetailTitle').focus({preventScroll: true});
+      $('searchDetail').scrollIntoView({block: 'start', behavior: 'instant'});
+    }
   });
   $('closeSearchDetail').addEventListener('click', () => {
     detailOpen = false;
     workspace.classList.remove('has-open-detail');
-    [...results.querySelectorAll('.product-row-button')].find(button => button.dataset.partNumber === selectedPartNumber)?.focus();
+    rememberSearch();
+    [...results.querySelectorAll('.product-row-button')].find(button => button.dataset.partNumber === selectedPartNumber)?.focus({preventScroll: true});
+    results.querySelector('.is-selected')?.scrollIntoView({block: 'center', behavior: 'instant'});
   });
   function movePage(increment) {
     currentPage += increment;
@@ -770,5 +975,23 @@
   });
   window.addEventListener('pagehide', rememberSearch);
   $('searchBtn').addEventListener('click', () => renderSearch());
-  keywordInput.addEventListener('keydown', e => { if (e.key === 'Enter') renderSearch(); }); $('featuredPrev').addEventListener('click', () => scrollFeatured(-1)); $('featuredNext').addEventListener('click', () => scrollFeatured(1)); featuredViewport.addEventListener('mouseenter', () => { featuredAutoPaused = true; }); featuredViewport.addEventListener('mouseleave', () => { featuredAutoPaused = false; }); featuredViewport.addEventListener('touchstart', () => { featuredAutoPaused = true; }, { passive: true }); featuredViewport.addEventListener('touchend', () => { featuredAutoPaused = false; }, { passive: true }); featuredViewport.addEventListener('focusin', () => { featuredAutoPaused = true; }); featuredViewport.addEventListener('focusout', () => { featuredAutoPaused = false; }); document.addEventListener('visibilitychange', () => { featuredAutoPaused = document.hidden; }); syncSearchAriaLabels(); document.querySelectorAll('[data-lang]').forEach(button => button.addEventListener('click', () => setTimeout(() => { renderFeatured(); if (facetSelection.family && currentMatches.length) renderMatchedResults(); else if (!facetSelection.family) renderSearch(true); syncSearchAriaLabels(); }, 0))); initialize();
+  keywordInput.addEventListener('keydown', e => {
+    if (e.key === 'Enter' && !e.isComposing) renderSearch();
+  });
+  $('featuredPrev').addEventListener('click', () => scrollFeatured(-1));
+  $('featuredNext').addEventListener('click', () => scrollFeatured(1));
+  featuredViewport.addEventListener('mouseenter', () => { featuredAutoPaused = true; });
+  featuredViewport.addEventListener('mouseleave', () => { featuredAutoPaused = false; });
+  featuredViewport.addEventListener('touchstart', () => { featuredAutoPaused = true; }, { passive: true });
+  featuredViewport.addEventListener('touchend', () => { featuredAutoPaused = false; }, { passive: true });
+  featuredViewport.addEventListener('focusin', () => { featuredAutoPaused = true; });
+  featuredViewport.addEventListener('focusout', () => { featuredAutoPaused = false; });
+  document.addEventListener('visibilitychange', () => { featuredAutoPaused = document.hidden; });
+  window.addEventListener('maxgain:languagechange', () => {
+    renderFeatured();
+    updateQuoteListLink();
+    if (facetSelection.family) renderMatchedResults();
+    else renderSearch(true);
+  });
+  initialize();
 })();

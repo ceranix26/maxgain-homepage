@@ -4,145 +4,32 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width,initial-scale=1">
-    <title>Resources | MAXGAIN SYSTEMS</title>
+    <title data-ko="자료실 | MAXGAIN SYSTEMS" data-en="Resources | MAXGAIN SYSTEMS">자료실 | MAXGAIN SYSTEMS</title>
     <link rel="stylesheet" href="assets/css/style.css">
-    <style>
-        .resource-grid {
-            display: grid;
-            grid-template-columns: repeat(3, minmax(0, 1fr));
-            gap: 18px
-        }
-
-        .resource-card,
-        .doc-card {
-            background: #fff;
-            border: 1px solid #d9dde0;
-            border-radius: 4px;
-            padding: 28px;
-            box-shadow: none
-        }
-
-        .resource-card {
-            display: flex;
-            flex-direction: column;
-            min-height: 210px;
-            transition: border-color .2s ease, box-shadow .2s ease
-        }
-
-        .resource-card:hover,
-        .doc-card:hover {
-            border-color: #c97a45;
-            box-shadow: 0 5px 16px rgba(52, 50, 53, .08)
-        }
-
-        .resource-card h3,
-        .doc-card h3 {
-            color: #343235;
-            margin: 10px 0;
-            line-height: 1.35
-        }
-
-        .resource-card p {
-            color: #53616b;
-            flex: 1;
-            line-height: 1.65
-        }
-
-        .kicker {
-            color: #a84300;
-            font-size: .78rem;
-            font-weight: 800;
-            letter-spacing: .08em
-        }
-
-        .resource-list {
-            display: grid;
-            grid-template-columns: repeat(3, minmax(0, 1fr));
-            gap: 18px
-        }
-
-        .toolbar {
-            display: flex;
-            gap: 12px;
-            flex-wrap: wrap;
-            align-items: end;
-            margin: 24px 0
-        }
-
-        .toolbar .field {
-            flex: 1 1 260px
-        }
-
-        .type {
-            display: inline-flex;
-            padding: 5px 9px;
-            border-radius: 3px;
-            background: #f5f6f7;
-            color: #343235;
-            font-size: .78rem;
-            font-weight: 700
-        }
-
-        .empty {
-            grid-column: 1/-1;
-            padding: 30px;
-            border: 1px solid #d9dde0;
-            border-radius: 4px;
-            text-align: center;
-            color: #53616b;
-            background: #f5f6f7
-        }
-
-        .back {
-            margin-bottom: 22px
-        }
-
-        .toolbar .field input,
-        .toolbar .field select {
-            border-radius: 3px
-        }
-
-        .toolbar .field input:focus-visible,
-        .toolbar .field select:focus-visible {
-            outline: 3px solid #a84300;
-            outline-offset: 2px
-        }
-
-        @media(max-width:900px) {
-
-            .resource-grid,
-            .resource-list {
-                grid-template-columns: repeat(2, 1fr)
-            }
-        }
-
-        @media(max-width:600px) {
-
-            .resource-grid,
-            .resource-list {
-                grid-template-columns: 1fr
-            }
-        }
-    </style>
+    <link rel="stylesheet" href="/assets/css/resources.css">
     <link rel="canonical" href="https://www.maxgain.co.kr/resources">
 </head>
 
 <body>
+    <a class="skip-content" href="#main-content" data-ko="본문으로 건너뛰기" data-en="Skip to content">본문으로 건너뛰기</a>
     <header class="header">
-        <div class="container nav"><a class="brand" href="/"><img src="assets/images/maxgain-logo.png"
-                    alt="MAXGAIN SYSTEMS"></a><button class="menu-btn" aria-label="메뉴 열기"
-                aria-expanded="false">☰</button>
-            <nav class="nav-links"><a href="/about" data-ko="회사소개" data-en="About">회사소개</a><a
-                    href="/manufacturers" data-ko="제조사" data-en="Manufacturers">제조사</a><a href="/product-search"
-                    data-ko="제품 검색" data-en="Product Search">제품 검색</a><a href="/resources" class="active"
-                    data-ko="자료실" data-en="Resources">자료실</a><a href="/contact" data-ko="문의"
-                    data-en="Contact">문의</a>
-                <div class="lang"><button class="active" data-lang="ko">KO</button><button data-lang="en">EN</button>
+        <div class="container nav">
+            <a class="brand" href="/"><img src="/assets/images/maxgain-logo.png" alt="MAXGAIN SYSTEMS"></a>
+            <button class="menu-btn" type="button" aria-label="메뉴 열기" aria-controls="site-navigation" aria-expanded="false">☰</button>
+            <nav class="nav-links" id="site-navigation" aria-label="주 메뉴" data-aria-ko="주 메뉴" data-aria-en="Main menu">
+                <a href="/about" data-ko="회사소개" data-en="About">회사소개</a>
+                <a href="/manufacturers" data-ko="제조사" data-en="Manufacturers">제조사</a>
+                <a href="/product-search" data-ko="제품 검색" data-en="Product Search">제품 검색</a>
+                <a href="/resources" class="active" aria-current="page" data-ko="자료실" data-en="Resources">자료실</a>
+                <a href="/contact" data-ko="문의" data-en="Contact">문의</a>
+                <div class="lang">
+                    <button type="button" class="active" data-lang="ko" lang="ko" aria-label="한국어">KO</button>
+                    <button type="button" data-lang="en" lang="en" aria-label="English">EN</button>
                 </div>
             </nav>
         </div>
     </header>
-    <main>
+    <main id="main-content" tabindex="-1">
         <section class="subhero">
             <div class="container">
                 <div class="breadcrumb">HOME / RESOURCES</div>
@@ -154,96 +41,101 @@
         <section class="section soft">
             <div class="container">
                 <div class="resource-grid">
-                    <article class="resource-card"><span class="kicker">RESOURCE LIBRARY</span>
-                        <h3 data-ko="Johanson Technology" data-en="Johanson Technology">Johanson Technology</h3>
-                        <p data-ko="RF·마이크로파 부품 카탈로그와 적용 가이드"
-                            data-en="Johanson Technology catalogs, datasheets and technical resources">RF·마이크로파 부품 카탈로그와 적용 가이드</p><a class="btn btn-primary"
-                            href="/resources/johanson-technology/johanson-technology" data-ko="자료 보기"
-                            data-en="View Resources">자료 보기</a>
+                    <article class="resource-card" data-source="/data/resources/johanson-technology/resources.json">
+                        <span class="resource-total"></span>
+                        <h2 data-ko="Johanson Technology" data-en="Johanson Technology">Johanson Technology</h2>
+                        <p data-ko="RF·마이크로파 부품과 칩 안테나" data-en="RF and microwave components, chip antennas">RF·마이크로파 부품과 칩 안테나</p>
+                        <p class="resource-summary"></p>
+                        <a href="/resources/johanson-technology/johanson-technology" data-ko="Johanson Technology 자료 보기 →" data-en="View Johanson Technology resources →">Johanson Technology 자료 보기 →</a>
                     </article>
-                    <article class="resource-card"><span class="kicker">RESOURCE LIBRARY</span>
-                        <h3 data-ko="Johanson Dielectrics" data-en="Johanson Dielectrics">Johanson Dielectrics</h3>
-                        <p data-ko="전력전자·세라믹 커패시터 카탈로그와 기술 자료"
-                            data-en="Johanson Dielectrics catalogs, datasheets and technical resources">전력전자·세라믹 커패시터 카탈로그와 기술 자료</p><a class="btn btn-primary"
-                            href="/resources/johanson-dielectrics/johanson-dielectrics" data-ko="자료 보기"
-                            data-en="View Resources">자료 보기</a>
+                    <article class="resource-card" data-source="/data/resources/johanson-dielectrics/resources.json">
+                        <span class="resource-total"></span>
+                        <h2 data-ko="Johanson Dielectrics" data-en="Johanson Dielectrics">Johanson Dielectrics</h2>
+                        <p data-ko="전력전자용 세라믹 커패시터와 EMI 필터" data-en="Ceramic capacitors for power electronics, EMI filters">전력전자용 세라믹 커패시터와 EMI 필터</p>
+                        <p class="resource-summary"></p>
+                        <a href="/resources/johanson-dielectrics/johanson-dielectrics" data-ko="Johanson Dielectrics 자료 보기 →" data-en="View Johanson Dielectrics resources →">Johanson Dielectrics 자료 보기 →</a>
                     </article>
-                    <article class="resource-card"><span class="kicker">RESOURCE LIBRARY</span>
-                        <h3 data-ko="Viking" data-en="Viking">Viking</h3>
-                        <p data-ko="저항기·인덕터 카탈로그"
-                            data-en="Viking catalogs, datasheets and technical resources">저항기·인덕터 카탈로그</p>
-                        <a class="btn btn-primary" href="/resources/viking/viking" data-ko="자료 보기"
-                            data-en="View Resources">자료 보기</a>
+                    <article class="resource-card" data-source="/data/resources/viking/resources.json">
+                        <span class="resource-total"></span>
+                        <h2 data-ko="Viking" data-en="Viking">Viking</h2>
+                        <p data-ko="저항기와 인덕터" data-en="Resistors and inductors">저항기와 인덕터</p>
+                        <p class="resource-summary"></p>
+                        <a href="/resources/viking/viking" data-ko="Viking 자료 보기 →" data-en="View Viking resources →">Viking 자료 보기 →</a>
                     </article>
-                    <article class="resource-card"><span class="kicker">RESOURCE LIBRARY</span>
-                        <h3 data-ko="Crystal-Optech" data-en="Crystal-Optech">Crystal-Optech</h3>
-                        <p data-ko="제품 카탈로그와 광학 기술 자료"
-                            data-en="Crystal-Optech catalogs, product information and technical resources">제품 카탈로그와 광학 기술 자료</p><a class="btn btn-primary"
-                            href="/resources/crystal-optech/crystal-optech" data-ko="자료 보기"
-                            data-en="View Resources">자료 보기</a>
+                    <article class="resource-card" data-source="/data/resources/crystal-optech/resources.json">
+                        <span class="resource-total"></span>
+                        <h2 data-ko="Crystal-Optech" data-en="Crystal-Optech">Crystal-Optech</h2>
+                        <p data-ko="광학 부품과 차량용 광전자 제품" data-en="Optical components and automotive optoelectronics">광학 부품과 차량용 광전자 제품</p>
+                        <p class="resource-summary"></p>
+                        <a href="/resources/crystal-optech/crystal-optech" data-ko="Crystal-Optech 자료 보기 →" data-en="View Crystal-Optech resources →">Crystal-Optech 자료 보기 →</a>
                     </article>
-                    <article class="resource-card"><span class="kicker">RESOURCE LIBRARY</span>
-                        <h3 data-ko="Mentech" data-en="Mentech">Mentech</h3>
-                        <p data-ko="자성부품 카탈로그와 제품 사양서" data-en="Mentech datasheets and technical resources">자성부품 카탈로그와 제품 사양서</p><a class="btn btn-primary"
-                            href="/resources/mentech/mentech" data-ko="자료 보기" data-en="View Resources">자료 보기</a>
+                    <article class="resource-card" data-source="/data/resources/mentech/resources.json">
+                        <span class="resource-total"></span>
+                        <h2 data-ko="Mentech" data-en="Mentech">Mentech</h2>
+                        <p data-ko="인덕터, 트랜스포머와 LAN 자성부품" data-en="Inductors, transformers and LAN magnetics">인덕터, 트랜스포머와 LAN 자성부품</p>
+                        <p class="resource-summary"></p>
+                        <a href="/resources/mentech/mentech" data-ko="Mentech 자료 보기 →" data-en="View Mentech resources →">Mentech 자료 보기 →</a>
                     </article>
-                    <article class="resource-card"><span class="kicker">RESOURCE LIBRARY</span>
-                        <h3 data-ko="SJM Prewell" data-en="SJM Prewell">SJM Prewell</h3>
-                        <p data-ko="RF 제품 카탈로그와 데이터시트"
-                            data-en="SJM Prewell catalogs, datasheets and technical resources">RF 제품 카탈로그와 데이터시트</p><a class="btn btn-primary" href="/resources/sjm-prewell/sjm-prewell"
-                            data-ko="자료 보기" data-en="View Resources">자료 보기</a>
+                    <article class="resource-card" data-source="/data/resources/sjm-prewell/resources.json">
+                        <span class="resource-total"></span>
+                        <h2 data-ko="SJM Prewell" data-en="SJM Prewell">SJM Prewell</h2>
+                        <p data-ko="RF 증폭기, 믹서와 전력 분배기" data-en="RF amplifiers, mixers and power dividers">RF 증폭기, 믹서와 전력 분배기</p>
+                        <p class="resource-summary"></p>
+                        <a href="/resources/sjm-prewell/sjm-prewell" data-ko="SJM Prewell 자료 보기 →" data-en="View SJM Prewell resources →">SJM Prewell 자료 보기 →</a>
                     </article>
-                    <article class="resource-card"><span class="kicker">RESOURCE LIBRARY</span>
-                        <h3 data-ko="SUMIDA" data-en="SUMIDA">SUMIDA</h3>
-                        <p data-ko="제품 카탈로그와 공식 제품 정보"
-                            data-en="SUMIDA catalogs, datasheets and technical resources">제품 카탈로그와 공식 제품 정보</p>
-                        <a class="btn btn-primary" href="/resources/sumida/sumida" data-ko="자료 보기"
-                            data-en="View Resources">자료 보기</a>
+                    <article class="resource-card" data-source="/data/resources/sumida/resources.json">
+                        <span class="resource-total"></span>
+                        <h2 data-ko="SUMIDA" data-en="SUMIDA">SUMIDA</h2>
+                        <p data-ko="파워 인덕터, 코일과 트랜스포머" data-en="Power inductors, coils and transformers">파워 인덕터, 코일과 트랜스포머</p>
+                        <p class="resource-summary"></p>
+                        <a href="/resources/sumida/sumida" data-ko="SUMIDA 자료 보기 →" data-en="View SUMIDA resources →">SUMIDA 자료 보기 →</a>
                     </article>
-                    <article class="resource-card"><span class="kicker">RESOURCE LIBRARY</span>
-                        <h3 data-ko="기타 자료" data-en="Other Resources">기타 자료</h3>
-                        <p data-ko="기타 기술 및 참고 자료" data-en="Other technical and reference resources">기타 기술 및 참고 자료</p><a
-                            class="btn btn-primary" href="/resources/other/other" data-ko="자료 보기"
-                            data-en="View Resources">자료 보기</a>
+                    <article class="resource-card" data-source="/data/resources/other/resources.json" hidden>
+                        <span class="resource-total"></span>
+                        <h2 data-ko="기타 자료" data-en="Other Resources">기타 자료</h2>
+                        <p data-ko="기타 기술 및 참고 자료" data-en="Other technical and reference materials">기타 기술 및 참고 자료</p>
+                        <p class="resource-summary"></p>
+                        <a href="/resources/other/other" data-ko="기타 자료 보기 →" data-en="View other resources →">기타 자료 보기 →</a>
                     </article>
                 </div>
             </div>
         </section>
     </main>
-    <footer>
+    <footer class="site-footer">
         <div class="container">
             <div class="footer-grid">
-                <div><img class="footer-logo" src="assets/images/maxgain-logo.png" alt="MAXGAIN SYSTEMS">
-                    <p data-ko="전자부품 유통 · 글로벌 소싱 · 대체품 및 단종품 대응"
-                        data-en="Electronic component distribution, global sourcing and obsolete part support">전자부품 유통 ·
-                        글로벌 소싱 · 대체품 및 단종품 대응</p>
+                <div>
+                    <img class="footer-logo" src="/assets/images/maxgain-logo.png" alt="MAXGAIN SYSTEMS">
+                    <p data-ko="전자부품 유통 · 글로벌 소싱 · 대체품 및 단종품 대응" data-en="Electronic component distribution, global sourcing and support for alternative and obsolete parts">전자부품 유통 · 글로벌 소싱 · 대체품 및 단종품 대응</p>
                 </div>
                 <div>
-                    <h3 class="footer-title" data-ko="바로가기" data-en="Quick Links">바로가기</h3>
+                    <h2 class="footer-title" data-ko="바로가기" data-en="Quick links">바로가기</h2>
                     <ul class="footer-links">
-                        <li><a href="/about">About</a></li>
-                        <li><a href="/manufacturers">Manufacturers</a></li>
-                        <li><a href="/product-search">Product Search</a></li>
-                        <li><a href="/resources">Resources</a></li>
-                        <li><a href="/contact">Contact</a></li>
+                        <li><a href="/about" data-ko="회사소개" data-en="About">회사소개</a></li>
+                        <li><a href="/manufacturers" data-ko="제조사" data-en="Manufacturers">제조사</a></li>
+                        <li><a href="/product-search" data-ko="제품 검색" data-en="Product Search">제품 검색</a></li>
+                        <li><a href="/resources" class="active" aria-current="page" data-ko="자료실" data-en="Resources">자료실</a></li>
+                        <li><a href="/contact" data-ko="문의" data-en="Contact">문의</a></li>
                     </ul>
                 </div>
                 <div>
-                    <h3 class="footer-title" data-ko="연락처" data-en="Contact">연락처</h3>
+                    <h2 class="footer-title" data-ko="연락처" data-en="Contact">연락처</h2>
                     <ul class="footer-links">
-                        <li>sales@maxgain.co.kr</li>
-                        <li>Tel. 02-430-3927</li>
-                        <li>Fax. 02-430-3928</li>
-                        <li data-ko="서울 구로구 경인로53길 15, 업무A동 508호"
-                            data-en="Room 508, Building A, 15 Gyeongin-ro 53-gil, Guro-gu, Seoul">서울 구로구 경인로53길 15, 업무A동
-                            508호</li>
+                        <li><a href="mailto:sales@maxgain.co.kr">sales@maxgain.co.kr</a></li>
+                        <li><a href="tel:+8224303927" data-ko="전화 02-430-3927" data-en="Tel. +82 2 430 3927">전화 02-430-3927</a></li>
+                        <li data-ko="팩스 02-430-3928" data-en="Fax +82 2 430 3928">팩스 02-430-3928</li>
+                        <li data-ko="서울 구로구 경인로53길 15, 업무A동 508호" data-en="Room 508, Building A, 15 Gyeongin-ro 53-gil, Guro-gu, Seoul">서울 구로구 경인로53길 15, 업무A동 508호</li>
                     </ul>
                 </div>
             </div>
-            <div class="legal"><span>© 2026 MAXGAIN SYSTEMS. All rights reserved.</span></div>
+            <div class="legal">
+                <span>© 2026 MAXGAIN SYSTEMS. All rights reserved.</span>
+                <span><a href="/privacy" data-ko="개인정보처리방침" data-en="Privacy Policy">개인정보처리방침</a> · <a href="/terms" data-ko="이용약관" data-en="Terms of Use">이용약관</a></span>
+            </div>
         </div>
     </footer>
     <script src="assets/js/main.js"></script>
+    <script src="/assets/js/resource-list.js"></script>
 </body>
 
 </html>
