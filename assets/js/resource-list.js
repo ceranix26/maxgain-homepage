@@ -23,7 +23,7 @@
         const keyword = query.value.trim().toLowerCase();
         const rows = documents.filter(resource =>
             (!type.value || resource.type === type.value) &&
-            (!keyword || [resource.title, resource.type, resource.description].join(' ').toLowerCase().includes(keyword))
+            (!keyword || [resource.title, resource.titleEn, resource.type, resource.description, resource.descriptionEn].join(' ').toLowerCase().includes(keyword))
         );
         if (!rows.length) {
             list.innerHTML = `<div class="empty">${documents.length
@@ -34,10 +34,10 @@
         list.innerHTML = rows.map(resource => `
             <article class="doc-card">
                 <span class="kicker">${escapeHtml(resource.manufacturer || manufacturer)}</span>
-                <h3>${escapeHtml(resource.title || 'Resource')}</h3>
+                <h3>${escapeHtml((english() && resource.titleEn) || resource.title || 'Resource')}</h3>
                 <p>${escapeHtml((english() && resource.descriptionEn) || resource.description || '')}</p>
                 <div><span class="type">${escapeHtml(resource.type || 'Document')}</span></div>
-                <p><a class="btn btn-primary" href="${escapeHtml(resource.file || '#')}"
+                <p><a class="btn btn-primary" href="${escapeHtml((english() && resource.fileEn) || resource.file || '#')}"
                     ${resource.external ? 'target="_blank" rel="noopener noreferrer"' : ''}>${escapeHtml(buttonLabel(resource))}</a></p>
             </article>`).join('');
     }

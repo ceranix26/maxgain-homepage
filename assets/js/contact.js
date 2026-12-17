@@ -15,13 +15,16 @@
     const partNumber = params.get('partNumber');
     const quoteMode = params.get('mode') === 'quote';
     const source = params.get('source') || '';
-    const group = params.get('group') || '';
+    const group = (source.startsWith('/manufacturers/schott/') && document.documentElement.lang === 'en'
+        && params.get('groupEn')) || params.get('group') || '';
     const manufacturerNames = {
         'johanson-technology': 'Johanson Technology', 'johanson-dielectrics': 'Johanson Dielectrics',
         'crystal-optech': 'Crystal-Optech', mentech: 'Mentech', viking: 'Viking',
-        'sjm-prewell': 'SJM Prewell', sumida: 'SUMIDA'
+        schott: 'SCHOTT', 'sjm-prewell': 'SJM Prewell', sumida: 'SUMIDA'
     };
-    const manufacturerPath = /^\/manufacturers\/([a-z-]+)\/[a-z0-9-]+$/.exec(source);
+    const manufacturerPath = source === '/manufacturers/schott'
+        ? [source, 'schott']
+        : /^\/manufacturers\/([a-z-]+)\/[a-z0-9-]+$/.exec(source);
     const productContext = !quoteMode && !partNumber &&
         ['product', 'quotation'].includes(params.get('mode')) &&
         manufacturerPath && Object.hasOwn(manufacturerNames, manufacturerPath[1]) &&
