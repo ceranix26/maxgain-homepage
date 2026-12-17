@@ -1,6 +1,6 @@
 {
-  "updatedAt": "2026-12-15T23:00:07.236841+00:00",
-  "baseDate": "20261216",
+  "updatedAt": "2026-12-16T23:00:07.283744+00:00",
+  "baseDate": "20261217",
   "source": "ECOUNT",
   "totalPartNumbers": 13166,
   "items": {
@@ -9857,7 +9857,7 @@
     "501S42E5R1CV4E": {
       "status": "in-stock",
       "label": "재고 있음",
-      "stockLevel": "100+"
+      "stockLevel": "1,000+"
     },
     "501S42E5R6BV4E": {
       "status": "out-of-stock",
@@ -12185,9 +12185,9 @@
       "stockLevel": "재고 없음"
     },
     "ADJH23005": {
-      "status": "out-of-stock",
-      "label": "재고 없음",
-      "stockLevel": "재고 없음"
+      "status": "in-stock",
+      "label": "재고 있음",
+      "stockLevel": "소량"
     },
     "ADL5330ACPZ": {
       "status": "out-of-stock",
@@ -37622,7 +37622,7 @@
     "LQG15HS1N5B02D": {
       "status": "in-stock",
       "label": "재고 있음",
-      "stockLevel": "1,000+"
+      "stockLevel": "100+"
     },
     "LQG15HS2N2B02D": {
       "status": "out-of-stock",
@@ -37632,7 +37632,7 @@
     "LQG15HS2N4B02D": {
       "status": "in-stock",
       "label": "재고 있음",
-      "stockLevel": "1,000+"
+      "stockLevel": "100+"
     },
     "LQG15HS2N7B02D": {
       "status": "out-of-stock",
@@ -45942,7 +45942,7 @@
     "QEDB152Q7R5B1GV001E": {
       "status": "in-stock",
       "label": "재고 있음",
-      "stockLevel": "100+"
+      "stockLevel": "1,000+"
     },
     "QEDB201Q361F1GV001E": {
       "status": "out-of-stock",
@@ -45970,9 +45970,9 @@
       "stockLevel": "1,000+"
     },
     "QEDB501Q221J3GV001E": {
-      "status": "out-of-stock",
-      "label": "재고 없음",
-      "stockLevel": "재고 없음"
+      "status": "in-stock",
+      "label": "재고 있음",
+      "stockLevel": "1,000+"
     },
     "QEDB501Q271J3GV001E": {
       "status": "in-stock",
@@ -54420,9 +54420,9 @@
       "stockLevel": "재고 없음"
     },
     "Shaft 9072": {
-      "status": "in-stock",
-      "label": "재고 있음",
-      "stockLevel": "1,000+"
+      "status": "out-of-stock",
+      "label": "재고 없음",
+      "stockLevel": "재고 없음"
     },
     "Si4711-B30": {
       "status": "out-of-stock",
