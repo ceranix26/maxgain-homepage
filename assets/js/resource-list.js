@@ -103,7 +103,7 @@
                 </div>
                 <h2>${escapeHtml(title)}</h2>
                 <p>${escapeHtml((english() && resource.descriptionEn) || resource.description)}</p>
-                <a class="btn btn-primary" href="${escapeHtml(resource.file || '#')}" aria-label="${escapeHtml(label)}"
+                <a class="btn btn-primary" href="${escapeHtml((english() && resource.fileEn) || resource.file || '#')}" aria-label="${escapeHtml(label)}"
                     ${resource.external ? 'target="_blank" rel="noopener noreferrer"' : ''}>${escapeHtml(button)}</a>
             </article>`;
     }

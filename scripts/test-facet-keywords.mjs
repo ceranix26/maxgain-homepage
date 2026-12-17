@@ -1,7 +1,7 @@
 // Run with node --test scripts/test-facet-keywords.mjs.
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { familyLabel, familyMatches, quantityMatches } from '../assets/js/product-keywords.mjs';
+import { createKeywordMatcher, familyLabel, familyMatches, packagingGuide, quantityMatches } from '../assets/js/product-keywords.mjs';
 
 const resistor = { label: '10 kΩ', value: '1e4:ohm' };
 const capacitor = { label: '1 nF', value: '1e-9:F' };
@@ -48,4 +48,23 @@ test('RF is a standalone abbreviation in family names', () => {
   assert.ok(familyMatches('RF 인덕터 - SMD', 'RF'));
   assert.ok(!familyMatches('표면 장착 퓨즈', 'RF'));
   assert.ok(familyMatches('표면 장착 퓨즈', 'surface'));
+});
+
+test('SCHOTT and Schottky searches remain distinct', () => {
+  const company = createKeywordMatcher('SCHOTT');
+  assert.equal(company(['Schottky Diodes and Rectifiers']), false);
+  assert.equal(company(['Diodes Incorporated'], {family:'쇼트키 다이오드 및 정류기'}), false);
+  assert.equal(company(['SCHOTT EP']), true);
+  assert.equal(createKeywordMatcher('Schottky')([], {family:'쇼트키 다이오드 및 정류기'}), true);
+});
+
+test('product family guides stay separate from inventory and unrelated searches', () => {
+  const base = '/manufacturers/schott';
+  assert.equal(packagingGuide('SCHOTT EP'), base);
+  assert.equal(packagingGuide('SCHOTT® LightView 패키지'), base + '/lightview');
+  assert.equal(packagingGuide('고온 센서 패키징'), base + '/high-temperature');
+  assert.equal(packagingGuide('Hermetic MEMS lids and windows'), base + '/mems');
+  assert.equal(packagingGuide('밀폐형 윈도우 및 렌즈 캡'), base + '#windows');
+  assert.equal(packagingGuide('Hermetic sensor packaging'), base + '#sensors');
+  for (const term of ['Schottky', '쇼트키 다이오드', 'MLCC', 'MEMS']) assert.equal(packagingGuide(term), '');
 });

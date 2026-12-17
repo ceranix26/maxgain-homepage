@@ -377,6 +377,7 @@ body.search-page .subhero #inventoryAsOf { font-size: .85rem; margin: 0; }
 .search-workspace.no-results { grid-template-columns: 1fr; }
 #searchRecovery { display: flex; gap: .75rem; flex-wrap: wrap; padding: 1.25rem; }
 #searchRecovery .sourcing-link { margin: 0; }
+#schottGuide a { margin-top: 6px; padding: 9px 0; color: #a84300; text-decoration: underline; text-underline-offset: 4px; }
 body.search-page .search-box .quote-list-link {
   background: transparent;
   color: #9c4307;

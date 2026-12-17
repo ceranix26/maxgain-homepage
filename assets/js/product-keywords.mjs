@@ -81,6 +81,30 @@ export function familyMatches(value, input) {
   return names.some(name => familyTerm(name).includes(query));
 }
 
+// Public product-family pages may exist before individual stock records.
+const packagingPages = new Map([
+  ['sensors', ['센서패키징', 'SENSORPACKAGING']],
+  ['windows', ['윈도우및렌즈캡', '윈도우렌즈캡', 'WINDOWSANDLENSCAPS']],
+  ['high-temperature', ['고온센서패키징', 'HIGHTEMPERATURESENSORPACKAGING', 'HEATAN']],
+  ['optical', ['광학센서패키징', 'OPTICALSENSORPACKAGING']],
+  ['integrated', ['통합센서패키징', 'INTEGRATEDSENSORPACKAGING']],
+  ['mems', ['MEMS리드와윈도우', 'MEMS리드', 'MEMSLIDSANDWINDOWS']],
+  ['lens-caps', ['렌즈캡', 'LENSCAPS', 'LENSCAP']],
+  ['window-caps', ['윈도우및윈도우캡', '윈도우캡', 'WINDOWSANDWINDOWCAPS', 'WINDOWCAPS']],
+  ['lightview', ['LIGHTVIEW', 'LIGHTVIEW패키지', 'LIGHTVIEWPACKAGES']]
+]);
+
+export function packagingGuide(query) {
+  const term = familyTerm(query).replace(/[®·]/g, '');
+  const name = term.replace(/^(?:SCHOTT(?!KY)|쇼트(?!키))(?:EP)?/, '');
+  const part = name.replace(/^(?:밀폐형|HERMETIC)/, '');
+  const base = '/manufacturers/schott';
+  for (const [key, terms] of packagingPages) {
+    if (terms.includes(part)) return base + (key === 'sensors' || key === 'windows' ? '#' : '/') + key;
+  }
+  return name !== term ? base : '';
+}
+
 const scales = { '': 0, p: -12, n: -9, u: -6, μ: -6, m: -3, k: 3, M: 6 };
 
 // Exact decimal keys in the same units as the facet index. Do not match 1 nF in 11 nF,
@@ -149,6 +173,8 @@ export function createKeywordMatcher(raw) {
       familyLabel(row.family, true), familyLabel(row.family, false));
     for (const spec of specifications) values.push(spec.label, spec.raw_value);
     const haystack = values.map(fold);
-    return terms.every(term => haystack.some(field => field.includes(term)));
+    // A SCHOTT manufacturer search must not pick up unrelated Schottky diodes.
+    return terms.every(term => haystack.some(field =>
+      term === 'SCHOTT' ? field.replaceAll('SCHOTTKY', '').includes(term) : field.includes(term)));
   };
 }

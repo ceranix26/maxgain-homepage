@@ -1,4 +1,4 @@
-import { createKeywordMatcher, familyLabel } from './product-keywords.mjs?v=facets-20261217';
+import { createKeywordMatcher, familyLabel, packagingGuide } from './product-keywords.mjs?v=schott-20261217';
 import { groupStock } from './spec-facets-core.mjs?v=facets-20261217';
 
 (() => {
@@ -721,6 +721,7 @@ import { groupStock } from './spec-facets-core.mjs?v=facets-20261217';
   }
   function hideSourcingInquiry() {
     $('searchRecovery').hidden = true;
+    $('schottGuide').hidden = true;
     sourcingInquiry.hidden = true;
     sourcingInquiry.removeAttribute('href');
   }
@@ -782,6 +783,9 @@ import { groupStock } from './spec-facets-core.mjs?v=facets-20261217';
       summary.textContent = msg(`품번·키워드 검색 대상 ${inventoryItems.length.toLocaleString()}건`, `Search across ${inventoryItems.length.toLocaleString()} part numbers.`);
       return;
     }
+    const schott = packagingGuide(raw);
+    $('schottGuide').hidden = !schott;
+    if (schott) $('schottGuide').querySelector('a').href = schott;
     const exact = inventoryItems.filter(item => {
       if (item.searchTerms.includes(keyword)) return true;
       const facet = approvedFacetForItem(item);
@@ -811,7 +815,10 @@ import { groupStock } from './spec-facets-core.mjs?v=facets-20261217';
       });
     renderMatchedResults();
     if (!currentMatches.length) {
-      summary.textContent = msg(`“${raw}”에 맞는 품목을 찾지 못했습니다. 품번을 확인하거나 필요한 사양을 알려 주세요.`,
+      summary.textContent = schott
+        ? msg('일치하는 등록 품번이 없습니다. 위 제품군에서 사양을 확인하고 문의하실 수 있습니다.',
+          'No matching part numbers. Explore the product families above to review specifications and send an inquiry.')
+        : msg(`“${raw}”에 맞는 품목을 찾지 못했습니다. 품번을 확인하거나 필요한 사양을 알려 주세요.`,
         `No matches for “${raw}”. Check the part number or send us your requirements.`);
       $('searchRecovery').hidden = false;
       if (raw.length <= 300) {
