@@ -1,12 +1,20 @@
-import { canonicalDecimal } from './spec-facets-core.mjs?v=stock-20261216';
+import { canonicalDecimal } from './spec-facets-core.mjs?v=facets-20261217';
 
 // Keep the original, approved family key for links and filtering in either language.
 const englishNames = new Map([
+  ['8 비트 마이크로컨트롤러 - MCU', '8-bit Microcontrollers - MCU'],
+  ['감시 회로', 'Supervisory Circuits'],
   ['공통 모드 초크 / 필터', 'Common Mode Chokes / Filters'],
+  ['단일 색상 LED', 'Single Color LEDs'],
+  ['로그 증폭기', 'Logarithmic Amplifiers'],
   ['모듈 커넥터 / 이더넷 커넥터', 'Modular / Ethernet Connectors'],
   ['박막 저항기 - SMD', 'Thin Film Resistors - SMD'],
   ['버퍼 및 라인 드라이버', 'Buffers and Line Drivers'],
   ['보드-보드 및 메자닌 커넥터', 'Board-to-Board and Mezzanine Connectors'],
+  ['선형 전압 레귤레이터', 'Linear Voltage Regulators'],
+  ['소신호 스위칭 다이오드', 'Small Signal Switching Diodes'],
+  ['쇼트키 다이오드 및 정류기', 'Schottky Diodes and Rectifiers'],
+  ['스위칭 전압 조정기', 'Switching Voltage Regulators'],
   ['신호 컨디셔닝', 'Signal Conditioning'],
   ['알루미늄 전해 커패시터 - 방사형 리드', 'Aluminum Electrolytic Capacitors - Radial Lead'],
   ['원통형 배터리 접점, 클립, 홀더 및 스프링', 'Cylindrical Battery Contacts, Clips, Holders and Springs'],
@@ -17,6 +25,7 @@ const englishNames = new Map([
   ['토글 스위치', 'Toggle Switches'],
   ['트리머 저항기 - 스루 홀', 'Trimmer Resistors - Through Hole'],
   ['파워 인덕터 - SMD', 'Power Inductors - SMD'],
+  ['페라이트 비드', 'Ferrite Beads'],
   ['표면 장착 퓨즈', 'Surface Mount Fuses'],
   ['퓨즈 클립', 'Fuse Clips'],
   ['플립 플롭', 'Flip-Flops'],
@@ -27,9 +36,16 @@ const englishNames = new Map([
   ['ESD 보호 다이오드/TVS 다이오드', 'ESD Protection / TVS Diodes'],
   ['FFC / FPC 점퍼 케이블', 'FFC / FPC Jumper Cables'],
   ['FFC 및 FPC 커넥터', 'FFC and FPC Connectors'],
+  ['LDO 전압 레귤레이터', 'LDO Voltage Regulators'],
+  ['LED 조명 드라이버 IC', 'LED Lighting Driver ICs'],
   ['LED 조명 파이프', 'LED Light Pipes'],
+  ['MEMS 발진기', 'MEMS Oscillators'],
+  ['NFC/RFID 트랜스폰더 코일', 'NFC/RFID Transponder Coils'],
+  ['NOR 플래시', 'NOR Flash'],
   ['NTC 서미스터', 'NTC Thermistors'],
   ['PCI 익스프레스 / PCI 커넥터', 'PCI Express / PCI Connectors'],
+  ['PIN 다이오드', 'PIN Diodes'],
+  ['RF MOSFET 트랜지스터', 'RF MOSFET Transistors'],
   ['RF 인덕터 - SMD', 'RF Inductors - SMD'],
   ['RF 케이블 어셈블리', 'RF Cable Assemblies'],
   ['USB 커넥터', 'USB Connectors']
@@ -54,9 +70,15 @@ export function familyLabel(value, english) {
 const fold = value => String(value ?? '').normalize('NFKC').toUpperCase()
   .replace(/[–−]/g, '-').replace(/\s+/g, '');
 
+const familyTerm = text => fold(text).replaceAll('콘덴서', '커패시터').replaceAll('-', '');
+
 export function familyMatches(value, input) {
-  const query = fold(input);
-  return fold(familyLabel(value, true)).includes(query) || fold(familyLabel(value, false)).includes(query);
+  const query = familyTerm(input);
+  const names = [familyLabel(value, true), familyLabel(value, false)];
+  if (value === 'MLCC') names.push('적층 세라믹 커패시터', 'Multilayer Ceramic Capacitors');
+  // "RF" is a technical abbreviation, also found inside unrelated words like "surface".
+  if (query === 'RF') return names.some(name => /\bRF\b/i.test(name));
+  return names.some(name => familyTerm(name).includes(query));
 }
 
 const scales = { '': 0, p: -12, n: -9, u: -6, μ: -6, m: -3, k: 3, M: 6 };
@@ -71,6 +93,23 @@ function quantityKey(input) {
   const scale = scales[prefix === 'M' ? 'M' : prefix.toLowerCase()];
   const number = match[1].replace(/^0+(?=\d)/, '').replace(/^\./, '0.');
   return canonicalDecimal(number + 'e' + scale) + (farads ? ':F' : ':ohm');
+}
+
+// Preserve the prefix case: milli (m) and mega (M) differ by nine orders of magnitude.
+function quantityText(text) {
+  return text.normalize('NFKC').replace(/\s+/g, '').replace(/(?:ohms?|옴|ω)$/i, 'Ω')
+    .replace(/[uU]/g, 'μ').replace(/[KPNF]/g, letter => letter.toLowerCase());
+}
+
+export function quantityMatches(option, query) {
+  const text = quantityText(query).replace(/^\d{1,3}(?:,\d{3})+(?![\d,])/, n => n.replaceAll(',', ''));
+  if (!text) return true;
+  const key = quantityKey(text);
+  if (key) return key === option.value;
+  // Before the unit is complete, narrow the displayed numbers or unit names by prefix.
+  const label = quantityText(option.label);
+  const target = /^[\d.]/.test(text) ? label : label.replace(/^[\d.]+/, '');
+  return target.startsWith(text.replace(/oh?$/i, 'Ω'));
 }
 
 function matchesQuantity(key, fields, row, specs) {

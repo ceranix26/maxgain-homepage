@@ -1,5 +1,5 @@
-import { createKeywordMatcher, familyLabel } from './product-keywords.mjs?v=stock-20261216';
-import { groupStock } from './spec-facets-core.mjs?v=stock-20261216';
+import { createKeywordMatcher, familyLabel } from './product-keywords.mjs?v=facets-20261217';
+import { groupStock } from './spec-facets-core.mjs?v=facets-20261217';
 
 (() => {
   const $ = id => document.getElementById(id), keywordInput = $('keyword'), summary = $('searchSummary'), results = $('results'), featuredTrack = $('featuredTrack'), featuredViewport = $('featuredViewport');
@@ -832,7 +832,7 @@ import { groupStock } from './spec-facets-core.mjs?v=stock-20261216';
     try {
       const modules = Promise.allSettled([
         import('./catalog-display-specs-ui.mjs?v=ux-20261216'),
-        import('./spec-facets-ui.mjs?v=stock-20261216')
+        import('./spec-facets-ui.mjs?v=facets-20261217')
       ]);
       const inventoryPromise = fetch('data/inventory-status.json').then(async response => {
         if (!response.ok) throw new Error(`HTTP ${response.status}`);

@@ -306,12 +306,14 @@ function formatTolerance(field) {
     ? `±${plus}%` : `+${plus}% / -${minus}%`;
 }
 
+const specKeys = ['size', 'value', 'tolerance', 'frequency'];
+
+function matchesSpecs(row, selection, except) {
+  return specKeys.every(key => key === except || !selection[key] || row[key] === selection[key]);
+}
+
 export function applySelection(rows, selection = {}) {
-  return rows.filter(row => (!selection.family || row.family === selection.family) &&
-    (!selection.size || row.size === selection.size) &&
-    (!selection.value || row.value === selection.value) &&
-    (!selection.tolerance || row.tolerance === selection.tolerance) &&
-    (!selection.frequency || row.frequency === selection.frequency));
+  return rows.filter(row => (!selection.family || row.family === selection.family) && matchesSpecs(row, selection));
 }
 
 function compareQuantityKeys(left, right) {
@@ -324,13 +326,15 @@ function compareQuantityKeys(left, right) {
   return scale || aDigits.padEnd(width, '0').localeCompare(bDigits.padEnd(width, '0'));
 }
 
-function optionCounts(rows, key, labelKey = key) {
+function optionCounts(rows, key, selection) {
+  const labelKey = key === 'family' ? key : key + 'Label';
   const options = new Map();
   for (const row of rows) {
     const value = row[key];
     if (!value) continue;
     const entry = options.get(value) || { value, label: row[labelKey], count: 0 };
-    entry.count += 1;
+    // Keep every option, but count only rows matching the other columns.
+    if (!selection || matchesSpecs(row, selection, key)) entry.count += 1;
     options.set(value, entry);
   }
   return [...options.values()].sort((a, b) =>
@@ -339,14 +343,8 @@ function optionCounts(rows, key, labelKey = key) {
 }
 
 export function getStepOptions(rows, selection = {}) {
-  const byFamily = applySelection(rows, { family: selection.family });
-  const bySize = applySelection(byFamily, { size: selection.size });
-  const byValue = applySelection(bySize, { value: selection.value });
-  return {
-    family: optionCounts(rows, 'family'),
-    size: selection.family ? optionCounts(byFamily, 'size', 'sizeLabel') : [],
-    value: selection.family ? optionCounts(bySize, 'value', 'valueLabel') : [],
-    tolerance: selection.family ? optionCounts(byValue, 'tolerance', 'toleranceLabel') : [],
-    frequency: selection.family ? optionCounts(bySize, 'frequency', 'frequencyLabel') : []
-  };
+  const options = { family: optionCounts(rows, 'family') };
+  const familyRows = selection.family ? rows.filter(row => row.family === selection.family) : [];
+  for (const key of specKeys) options[key] = optionCounts(familyRows, key, selection);
+  return options;
 }

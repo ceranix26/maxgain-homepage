@@ -1,34 +1,46 @@
 import { facets } from './catalog-parts.mjs?v=ux-20261216';
-import { applySelection, getStepOptions, joinApprovedFacets } from './spec-facets-core.mjs?v=stock-20261216';
-import { familyLabel, familyMatches } from './product-keywords.mjs?v=stock-20261216';
+import { applySelection, getStepOptions, joinApprovedFacets } from './spec-facets-core.mjs?v=facets-20261217';
+import { familyLabel, familyMatches, quantityMatches } from './product-keywords.mjs?v=facets-20261217';
+import { groupFamilies } from './spec-family-groups.mjs?v=facets-20261217';
 
 const status = document.getElementById('specFacetsStatus');
 const steps = document.getElementById('specFacetsSteps');
 const searchHint = document.getElementById('specFacetsSearchHint');
 const activeFilters = document.getElementById('specFacetsActive');
 const order = ['family', 'size', 'value', 'tolerance', 'frequency'];
-const labels = {
-  family: ['제품군', 'Product family'],
-  size: ['크기', 'Size'],
-  value: ['정전용량 / 저항값', 'Capacitance / resistance'],
-  tolerance: ['허용오차', 'Tolerance'],
-  frequency: ['주파수 범위', 'Frequency range']
-};
-const compact = window.matchMedia('(max-width: 560px)');
 const selection = {};
+let ready;
 let rows = [];
-let familyQuery = '';
 let state = 'loading';
-
+let browsing = false;
+let groupIndex = null;
+let familyQuery = '';
+let valueQuery = '';
+let unit = '';
 const english = () => document.documentElement.lang === 'en';
 const message = (ko, en) => english() ? en : ko;
+const number = count => count.toLocaleString('en-US');
+const partCount = count => message(number(count) + '건', number(count) + (count === 1 ? ' part' : ' parts'));
+
+function element(tag, className, text) {
+  const node = document.createElement(tag);
+  if (className) node.className = className;
+  if (text !== undefined) node.textContent = text;
+  return node;
+}
+
+function button(text, onClick, className) {
+  const node = element('button', className, text);
+  node.type = 'button';
+  node.addEventListener('click', onClick);
+  return node;
+}
 
 function sizeHeading(options) {
   const formats = new Set(options.map(option => option.value.split(':', 1)[0]));
   const units = ['EIA-inch', 'metric', 'manufacturer-case'].filter(format => formats.has(format)).map(format => format === 'metric' ? 'mm' : format === 'EIA-inch'
     ? 'EIA-inch' : message('제조사 표기', 'Manufacturer code'));
-  const label = message(...labels.size);
-  return formats.size === 1 && formats.has('manufacturer-case') ? label : `${label} (${units.join(' / ')})`;
+  return message('크기', 'Size') + ' (' + units.join(' / ') + ')';
 }
 
 function applyFilters(restored = false) {
@@ -37,164 +49,323 @@ function applyFilters(restored = false) {
   else ready.showNormalSearch();
 }
 
-function clearFrom(key) {
-  for (const later of order.slice(order.indexOf(key))) delete selection[later];
+function resetConditions() {
+  for (const key of order) delete selection[key];
+  valueQuery = unit = '';
 }
 
-function choose(key, value) {
-  const next = selection[key] === value ? '' : value;
-  const resetsLater = order.slice(order.indexOf(key) + 1).some(k => selection[k]);
-  clearFrom(key);
-  if (next) selection[key] = next;
-  render(key);
-  if (resetsLater) status.textContent += message(
-    ' · 앞선 선택이 바뀌어 뒤에 선택한 조건을 해제했습니다.',
-    ' · Changing an earlier selection cleared the filters that followed.');
-  applyFilters();
-}
-
-function renderToolbar(options) {
-  const toolbar = document.createElement('div');
-  toolbar.className = 'spec-facets-tools';
-  for (const family of ['MLCC', 'Chip Resistor']) {
-    if (!options.some(option => option.value === family)) continue;
-    const shortcut = document.createElement('button');
-    shortcut.type = 'button';
-    shortcut.value = family;
-    shortcut.textContent = family;
-    shortcut.setAttribute('aria-pressed', String(selection.family === family));
-    shortcut.addEventListener('click', () => {
-      familyQuery = '';
-      choose('family', family);
-      steps.querySelector(`.spec-facets-tools [value="${family}"]`)?.focus({ preventScroll: true });
-    });
-    toolbar.append(shortcut);
+function bringIntoView(node) {
+  node.focus({ preventScroll: true });
+  const bounds = node.getBoundingClientRect();
+  const bottom = activeFilters.hidden ? window.innerHeight : Math.min(window.innerHeight, activeFilters.getBoundingClientRect().top);
+  if (bounds.top < 96 || bounds.bottom > bottom) {
+    node.scrollIntoView({ block: 'start', behavior: 'instant' });
   }
-  const skip = document.createElement('button');
-  skip.type = 'button';
-  skip.className = 'spec-facets-skip';
-  skip.textContent = message('결과로 건너뛰기 ↓', 'Skip to results ↓');
-  skip.addEventListener('click', () => {
-    const detail = document.querySelector('.has-open-detail #productDetailTitle');
-    const target = detail && window.matchMedia('(max-width: 1049px)').matches
-      ? detail : document.getElementById('resultsTitle');
-    target.focus({ preventScroll: true });
-    target.scrollIntoView({ block: 'start' });
-  });
-  toolbar.append(skip);
-  steps.append(toolbar);
 }
 
-// One Tab stop per list, regardless of the number of choices.
-function enableKeyboard(choices) {
-  const visible = () => [...choices.querySelectorAll('button:not([hidden])')];
-  choices.addEventListener('keydown', event => {
+function showResults() {
+  const detail = document.querySelector('.has-open-detail #productDetailTitle');
+  const target = detail && window.matchMedia('(max-width: 1049px)').matches
+    ? detail : document.getElementById('resultsTitle');
+  target.focus({ preventScroll: true });
+  target.scrollIntoView({ block: 'start' });
+}
+
+function chooseFamily(value) {
+  const changed = selection.family !== value;
+  if (changed) {
+    resetConditions();
+    selection.family = value;
+  }
+  browsing = false;
+  render();
+  if (changed) applyFilters();
+  const heading = steps.querySelector('.spec-family-heading');
+  bringIntoView(heading);
+}
+
+function choose(key, option) {
+  if (!option.count) return;
+  if (selection[key] === option.value) delete selection[key];
+  else selection[key] = option.value;
+  if (key === 'value') {
+    valueQuery = selection.value ? option.label : '';
+    unit = '';
+  }
+  render();
+  applyFilters();
+  const list = steps.querySelector('[data-facet="' + key + '"]');
+  const previous = [...list.querySelectorAll('button')].find(item => item.value === option.value);
+  bringIntoView(previous || list.querySelector('[tabindex="0"]') || steps.querySelector('.spec-family-heading'));
+}
+
+// Keep a single Tab stop in each grid. Disabled combinations stay visible.
+function enableKeyboard(grid) {
+  const items = [...grid.querySelectorAll('button')];
+  const first = grid.querySelector('[aria-pressed="true"]') || grid.querySelector('button:enabled');
+  if (!first) return;
+  for (const item of items) item.tabIndex = item === first ? 0 : -1;
+  grid.onkeydown = event => {
     if (!['ArrowDown', 'ArrowUp', 'ArrowLeft', 'ArrowRight', 'Home', 'End'].includes(event.key)) return;
     event.preventDefault();
-    const buttons = visible();
-    const index = buttons.indexOf(event.target);
-    const columns = Math.max(1, getComputedStyle(choices).gridTemplateColumns.split(' ').length);
+    const columns = getComputedStyle(grid).gridTemplateColumns.split(' ').length;
     const delta = { ArrowDown: columns, ArrowUp: -columns, ArrowLeft: -1, ArrowRight: 1 };
-    const next = event.key === 'Home' ? buttons[0] : event.key === 'End' ? buttons.at(-1)
-      : buttons[index + delta[event.key]];
+    const enabled = items.filter(item => !item.disabled);
+    let next = event.key === 'Home' ? enabled[0] : event.key === 'End' ? enabled.at(-1) : null;
+    if (!next) {
+      let index = items.indexOf(event.target);
+      do { index += delta[event.key]; } while (items[index]?.disabled);
+      next = items[index];
+    }
     if (!next) return;
-    event.target.tabIndex = -1;
+    grid.querySelector('[tabindex="0"]').tabIndex = -1;
     next.tabIndex = 0;
     next.focus();
-  });
-  const buttons = visible();
-  const selected = buttons.find(button => button.getAttribute('aria-pressed') === 'true');
-  (selected || buttons[0]).tabIndex = 0;
+  };
 }
 
-function renderFamilyFilter(fieldset, choices) {
-  const input = document.createElement('input');
-  input.id = 'specFamilyFilter';
+function choicesGrid(key, label) {
+  const grid = element('div', 'spec-facets-choices');
+  grid.dataset.facet = key;
+  grid.setAttribute('role', 'group');
+  grid.setAttribute('aria-label', label);
+  grid.setAttribute('aria-description', message('방향키로 이동하고 Enter로 선택하세요.',
+    'Use the arrow keys to move and Enter to choose.'));
+  return grid;
+}
+
+function filterInput(id, label, placeholder, value, onInput) {
+  const input = element('input', 'spec-filter');
+  input.id = id;
   input.type = 'search';
-  input.placeholder = message('제품군 이름 검색', 'Filter product families');
-  input.setAttribute('aria-label', input.placeholder);
-  input.value = familyQuery;
-  const empty = document.createElement('p');
-  empty.setAttribute('role', 'status');
-  empty.textContent = message('일치하는 제품군이 없습니다.', 'No matching families.');
-  function filter() {
-    familyQuery = input.value;
-    let first, selected;
-    let visible = 0;
-    for (const button of choices.querySelectorAll('button')) {
-      button.hidden = !familyMatches(button.value, familyQuery);
-      button.tabIndex = -1;
-      if (!button.hidden) {
-        visible++;
-        first ||= button;
-        if (selection.family === button.value) selected = button;
-      }
-    }
-    const total = choices.childElementCount;
-    fieldset.querySelector('legend').textContent = message(...labels.family) +
-      (visible === total ? ` (${total})` : ` (${visible}/${total})`);
-    empty.hidden = Boolean(first);
-    if (first) (selected || first).tabIndex = 0;
-    choices.scrollTop = 0;
-  }
-  filter();
-  input.addEventListener('input', filter);
+  input.placeholder = placeholder;
+  input.setAttribute('aria-label', label);
+  input.value = value;
+  input.autocomplete = 'off';
+  input.spellcheck = false;
+  input.maxLength = 100;
+  input.addEventListener('input', () => onInput(input.value));
   input.addEventListener('keydown', event => {
     if (event.isComposing) return;
-    if (event.key === 'Enter' && choices.querySelectorAll('button:not([hidden])').length === 1) {
+    const list = input.parentElement.querySelector('[data-facet]');
+    if (!list) return;
+    const buttons = list.querySelectorAll('button:enabled');
+    if (event.key === 'Enter' && buttons.length === 1) {
       event.preventDefault();
-      const only = choices.querySelector('button:not([hidden])');
-      if (only.value !== selection.family) only.click();
-      steps.querySelector('#specFamilyFilter')?.focus({ preventScroll: true });
-    } else if (event.key === 'ArrowDown') {
+      if (id === 'specFamilyFilter' || buttons[0].getAttribute('aria-pressed') !== 'true') buttons[0].click();
+    } else if (event.key === 'ArrowDown' && buttons.length) {
       event.preventDefault();
-      choices.querySelector('[tabindex="0"]')?.focus();
+      list.querySelector('[tabindex="0"]')?.focus();
     }
   });
-  fieldset.append(input, empty);
+  return input;
 }
 
-function renderActiveFilters(options) {
-  activeFilters.replaceChildren();
-  activeFilters.hidden = !selection.family;
-  if (activeFilters.hidden) return;
-  for (const key of order) {
-    if (!selection[key]) continue;
-    const label = options[key].find(option => option.value === selection[key])?.label;
-    if (!label) continue;
-    const button = document.createElement('button');
-    button.type = 'button';
-    button.className = 'btn btn-outline';
-    button.textContent = message(`${label} 해제`, `Remove ${label}`);
-    button.addEventListener('click', () => {
-      choose(key, selection[key]);
-      (activeFilters.querySelector('button') || steps.querySelector('button'))?.focus();
-    });
-    activeFilters.append(button);
+function choice(key, option) {
+  const item = button('', () => key === 'family' ? chooseFamily(option.value) : choose(key, option));
+  item.value = option.value;
+  item.disabled = !option.count;
+  item.setAttribute('aria-pressed', String(selection[key] === option.value));
+  item.append(element('span', '', option.label), element('span', 'spec-facets-choice-count',
+    '(' + number(option.count) + ')'));
+  return item;
+}
+
+function renderBrowser(options) {
+  const groups = groupFamilies(options, english());
+  const families = element('div', 'spec-families');
+  const panel = element('div');
+  const input = filterInput('specFamilyFilter', message('제품군 이름 검색', 'Search product families'),
+    message('제품군 검색   예) 저항, RF, USB', 'Find a family, e.g. resistor, RF, USB'), familyQuery,
+    value => { familyQuery = value; groupIndex = null; refresh(); });
+
+  function browse(index) {
+    groupIndex = index;
+    input.value = familyQuery = '';
+    refresh();
+    bringIntoView(panel.querySelector('[tabindex="0"]') || panel.querySelector('button'));
   }
-  const reset = document.createElement('button');
-  reset.type = 'button';
-  reset.className = 'btn btn-outline';
-  reset.textContent = message('모든 규격 조건 해제', 'Clear all specification filters');
-  reset.addEventListener('click', () => {
-    familyQuery = '';
-    clearFrom('family');
-    render('family');
-    applyFilters();
-    steps.querySelector('button')?.focus();
-  });
-  activeFilters.append(reset);
+
+  function refresh() {
+    panel.replaceChildren();
+    const group = groups.find(entry => entry.index === groupIndex);
+    const query = familyQuery.trim();
+    const heading = element('div', 'spec-facets-tools');
+    const title = element('strong');
+    title.setAttribute('role', 'status');
+    heading.append(title);
+    if (!query && !group && groupIndex !== 'all') {
+      const shortcuts = element('div', 'spec-shortcuts');
+      for (const key of ['MLCC', 'Chip Resistor']) {
+        const option = options.find(item => item.value === key);
+        if (!option) continue;
+        const shortcut = button('', () => chooseFamily(key));
+        shortcut.value = key;
+        shortcut.append(element('strong', '', option.label), element('span', '', partCount(option.count)));
+        shortcuts.append(shortcut);
+      }
+      title.textContent = message('분류별로 찾기', 'Browse by category');
+      heading.append(button(message('전체 ' + options.length + '개 보기', 'All ' + options.length + ' families'),
+        () => browse('all'), 'spec-link'));
+      const categories = element('div', 'spec-groups');
+      for (const entry of groups) {
+        const category = button(entry.label, () => browse(entry.index));
+        category.append(element('span', 'spec-group-count', entry.options.length));
+        category.setAttribute('aria-label', entry.label + message(' 제품군 ' + entry.options.length + '개', ', ' + entry.options.length + ' families'));
+        categories.append(category);
+      }
+      panel.append(shortcuts, heading, categories);
+      return;
+    }
+    const matches = query ? options.filter(item => familyMatches(item.value, query)) : group?.options ?? options;
+    const label = query ? message('검색 결과', 'Matching families') : group?.label ?? message('전체 제품군', 'All families');
+    title.textContent = label + ' (' + matches.length + ')';
+    heading.append(button(message('분류로 돌아가기', 'Back to categories'), () => browse(null), 'spec-link'));
+    panel.append(heading);
+    if (!matches.length) {
+      panel.append(element('p', '', message('일치하는 제품군이 없습니다.', 'No matching families.')));
+      return;
+    }
+    const grid = choicesGrid('family', label);
+    for (const option of matches) grid.append(choice('family', option));
+    enableKeyboard(grid);
+    panel.append(grid);
+  }
+
+  if (selection.family) {
+    const cancel = button(message('기존 선택으로 돌아가기', 'Keep current family'),
+      () => chooseFamily(selection.family), 'spec-link');
+    families.append(cancel);
+  }
+  families.append(input, panel);
+  steps.append(families);
+  refresh();
 }
 
-function render(changed = null) {
-  const previous = new Map([...steps.querySelectorAll('[data-facet]')].map(list => [list.dataset.facet, list.scrollTop]));
-  const active = document.activeElement;
-  const activeList = active?.closest('[data-facet]');
-  const activeValue = active?.closest('button')?.value;
-  const resetFrom = changed ? order.indexOf(changed) + 1 : order.length;
-  let focusTarget;
+function renderStep(key, label, options) {
+  const fieldset = element('fieldset', 'spec-facets-step spec-step-' + key);
+  const legend = element('legend', '', label);
+  const grid = choicesGrid(key, label);
+  const empty = element('p', 'spec-no-match');
+  empty.setAttribute('role', 'status');
+  const pageSize = key === 'value' ? 9 : key === 'frequency' ? 12 : options.length;
+  let limit = pageSize;
+  const more = button('', () => {
+    const index = grid.childElementCount;
+    limit += 24;
+    refresh();
+    grid.children[index]?.focus();
+  }, 'spec-link');
+  fieldset.append(legend);
+
+  function refresh() {
+    const query = key === 'value' && valueQuery.trim();
+    let matches = options;
+    if (key === 'value') {
+      matches = options.filter(item => (!unit || item.label.endsWith(' ' + unit)) &&
+        (!query || quantityMatches(item, query)));
+    }
+    const available = matches.filter(item => item.count);
+    // Long lists only show possible values. Short lists keep the unavailable combinations in place.
+    const visible = options.length > pageSize ? available : matches;
+    const selectedIndex = visible.findIndex(item => item.value === selection[key]);
+    // Keep a selected value reachable without expanding hundreds of earlier entries.
+    if (selectedIndex >= pageSize) visible.unshift(...visible.splice(selectedIndex, 1));
+    grid.replaceChildren(...visible.slice(0, limit).map(item => choice(key, item)));
+    enableKeyboard(grid);
+    grid.hidden = !visible.length;
+    empty.hidden = Boolean(available.length);
+    empty.textContent = matches.length
+      ? message('다른 조건을 해제하면 선택할 수 있습니다.', 'Clear another filter to see available options.')
+      : message('등록된 값이 없습니다. 숫자와 단위를 확인하세요.', 'No matches. Check the number and unit.');
+    more.hidden = visible.length <= limit;
+    more.textContent = message('더 보기', 'Show more') + ' (' + grid.childElementCount + '/' + visible.length + ')';
+  }
+
+  if (key === 'value') {
+    const units = ['', ...new Set(options.map(option => option.label.split(' ').at(-1)))];
+    const unitBar = element('div', 'spec-units');
+    unitBar.setAttribute('role', 'group');
+    unitBar.setAttribute('aria-label', message('표시 단위', 'Displayed unit'));
+    function updateUnits() {
+      for (const node of unitBar.children) node.setAttribute('aria-pressed', String(node.value === unit));
+    }
+    const numeric = text => /^[\d.,\s]*$/.test(text.normalize('NFKC'));
+    const input = filterInput('specValueFilter', label + message(' 검색', ' search'),
+      options[0].value.endsWith(':ohm') ? message('예) 10 kΩ 또는 10000 Ω', 'e.g. 10 kΩ or 10000 Ω')
+        : message('예) 1 nF 또는 1000 pF', 'e.g. 1 nF or 1000 pF'), valueQuery,
+      value => {
+        valueQuery = value;
+        if (!numeric(value)) unit = '';
+        limit = pageSize;
+        updateUnits();
+        refresh();
+      });
+    for (const suffix of units) {
+      const tab = button(suffix || message('전체', 'All'), () => {
+        if (!numeric(valueQuery)) input.value = valueQuery = '';
+        unit = suffix;
+        limit = pageSize;
+        updateUnits();
+        refresh();
+      });
+      tab.value = suffix;
+      unitBar.append(tab);
+    }
+    updateUnits();
+    fieldset.append(input);
+    if (units.length > 2) fieldset.append(unitBar);
+  }
+  fieldset.append(grid, empty, more);
+  steps.append(fieldset);
+  refresh();
+}
+
+function renderDetails(options, count) {
+  const title = element('div', 'spec-facets-tools');
+  const heading = element('h3', 'spec-family-heading', familyLabel(selection.family, english()));
+  heading.tabIndex = -1;
+  title.append(heading, button(message('제품군 변경', 'Change family'), () => {
+    browsing = true;
+    groupIndex = null;
+    familyQuery = '';
+    render();
+    bringIntoView(steps.querySelector('#specFamilyFilter'));
+  }, 'spec-link'));
+  steps.append(title);
+
+  const labels = {
+    value: options.value[0]?.value.endsWith(':ohm') ? message('저항값', 'Resistance') : message('정전용량', 'Capacitance'),
+    size: sizeHeading(options.size),
+    tolerance: message('허용오차', 'Tolerance'),
+    frequency: message('주파수 범위', 'Frequency range')
+  };
+  for (const [key, label] of Object.entries(labels)) {
+    if (options[key].length) renderStep(key, label, options[key]);
+  }
+
+  for (const key of order) {
+    if (key === 'family' || !selection[key]) continue;
+    const option = options[key].find(item => item.value === selection[key]);
+    const remove = button(option.label + ' ×', () => choose(key, option), 'spec-remove');
+    remove.setAttribute('aria-label', message(option.label + ' 해제', 'Remove ' + option.label));
+    activeFilters.append(remove);
+  }
+  const reset = button(message('전체 해제', 'Clear all'), () => {
+    clearSelection();
+    applyFilters();
+    bringIntoView(steps.querySelector('#specFamilyFilter'));
+  }, 'spec-link');
+  activeFilters.append(reset, button(message('결과 ' + number(count) + '건 보기 ↓', 'Show ' + number(count) + (count === 1 ? ' result ↓' : ' results ↓')),
+    showResults, 'spec-facets-skip'));
+  activeFilters.hidden = false;
+}
+
+function render() {
   steps.replaceChildren();
-  if (searchHint) searchHint.hidden = state !== 'ready' || !selection.family;
+  activeFilters.replaceChildren();
+  activeFilters.hidden = true;
+  searchHint.hidden = state !== 'ready' || !selection.family || browsing;
   if (state === 'loading') {
     status.textContent = message('규격 정보를 불러오는 중입니다.', 'Checking specification data.');
     return;
@@ -209,95 +380,28 @@ function render(changed = null) {
       'Specification filters are being prepared. Please search by part number.');
     return;
   }
-  const total = rows.length.toLocaleString('en-US');
-  const selected = applySelection(rows, selection).length.toLocaleString('en-US');
-  status.textContent = selection.family
-    ? message(`규격 검색 대상 ${total}건 중 ${selected}건 일치`, `${selected} ${selected === '1' ? 'match' : 'matches'} among ${total} parts with specifications`)
-    : message(`규격이 등록된 ${total}개 품목에서 찾습니다. 전체 품목은 품번·키워드로 검색하세요.`,
-      `Filter ${total} parts with specifications. For the full catalog, search by part number or keyword.`);
   const options = getStepOptions(rows, selection);
+  if (selection.family && !browsing) {
+    const count = applySelection(rows, selection).length;
+    status.textContent = message('규격 검색 대상 ' + number(rows.length) + '건 중 ' + number(count) + '건 일치',
+      number(count) + (count === 1 ? ' match' : ' matches') + ' among ' + number(rows.length) + ' parts with specifications');
+    renderDetails(options, count);
+    return;
+  }
+
+  status.textContent = message('제품군 ' + options.family.length + '개 · 규격 등록 품목 ' + number(rows.length) + '개',
+    options.family.length + ' families · ' + number(rows.length) + ' parts with specifications');
   for (const option of options.family) option.label = familyLabel(option.value, english());
   options.family.sort((a, b) => a.label.localeCompare(b.label, english() ? 'en' : 'ko'));
-  renderActiveFilters(options);
-  renderToolbar(options.family);
-  for (const key of order) {
-    if (!options[key].length) continue;
-    const fieldset = document.createElement('fieldset');
-    fieldset.className = 'spec-facets-step';
-    const legend = document.createElement('legend');
-    legend.textContent = key === 'value' && selection.family === 'MLCC'
-      ? message('정전용량', 'Capacitance')
-      : key === 'value' && selection.family === 'Chip Resistor' ? message('저항값', 'Resistance')
-        : key === 'size' ? sizeHeading(options.size) : labels[key][english() ? 1 : 0];
-    fieldset.append(legend);
-    if (compact.matches && key !== 'family') {
-      const select = document.createElement('select');
-      select.dataset.facet = key;
-      select.setAttribute('aria-label', legend.textContent);
-      select.append(new Option(message('전체', 'All'), ''));
-      for (const option of options[key]) {
-        select.append(new Option(`${option.label} (${option.count.toLocaleString('en-US')})`, option.value));
-      }
-      select.value = selection[key] || '';
-      select.addEventListener('change', () => choose(key, select.value));
-      if (activeList?.dataset.facet === key) focusTarget = select;
-      fieldset.append(select);
-      steps.append(fieldset);
-      continue;
-    }
-    const choices = document.createElement('div');
-    choices.className = 'spec-facets-choices';
-    choices.dataset.facet = key;
-    choices.setAttribute('role', 'group');
-    choices.setAttribute('aria-label', legend.textContent);
-    choices.setAttribute('aria-description', message('방향키로 이동하고 Enter로 선택하세요.',
-      'Use the arrow keys to move and Enter to choose.'));
-    for (const option of options[key]) {
-      const button = document.createElement('button');
-      button.type = 'button';
-      button.tabIndex = -1;
-      button.value = option.value;
-      const label = document.createElement('span');
-      label.textContent = option.label;
-      const count = document.createElement('span');
-      count.className = 'spec-facets-choice-count';
-      count.textContent = `(${option.count.toLocaleString('en-US')})`;
-      button.append(label, count);
-      if (activeList?.dataset.facet === key && activeValue === option.value) focusTarget = button;
-      button.setAttribute('aria-pressed', String(selection[key] === option.value));
-      button.addEventListener('click', () => choose(key, option.value));
-      choices.append(button);
-    }
-    enableKeyboard(choices);
-    if (key === 'family') renderFamilyFilter(fieldset, choices);
-    fieldset.append(choices);
-    steps.append(fieldset);
-  }
-  // Only measure after every fieldset has its final width; the family list changes columns.
-  for (const choices of steps.querySelectorAll('.spec-facets-choices')) {
-    const key = choices.dataset.facet;
-    if (order.indexOf(key) < resetFrom) choices.scrollTop = previous.get(key) ?? 0;
-  }
-  keepSelectionInView();
-  focusTarget?.focus({ preventScroll: true });
+  renderBrowser(options.family);
 }
-
-function keepSelectionInView() {
-  for (const choices of steps.querySelectorAll('.spec-facets-choices')) {
-    const selectedButton = choices.querySelector('[aria-pressed="true"]:not([hidden])');
-    if (selectedButton) {
-      const offset = selectedButton.getBoundingClientRect().top - choices.getBoundingClientRect().top;
-      if (offset < 0 || offset + selectedButton.offsetHeight > choices.clientHeight) choices.scrollTop += offset;
-    }
-  }
-}
-
-let ready;
 
 export function clearSelection() {
-  if (!selection.family && !familyQuery) return;
+  if (!selection.family && !familyQuery && groupIndex === null) return;
   familyQuery = '';
-  clearFrom('family');
+  groupIndex = null;
+  browsing = false;
+  resetConditions();
   render();
 }
 
@@ -313,8 +417,11 @@ export async function initializeFilters(search) {
     for (const key of order) {
       const value = ready.restoredFacets?.[key];
       if (!value) continue;
-      if (getStepOptions(rows, selection)[key].some(option => option.value === value)) selection[key] = value;
-      else dropped = true;
+      const option = getStepOptions(rows, selection)[key].find(item => item.value === value && item.count > 0);
+      if (option) {
+        selection[key] = value;
+        if (key === 'value') valueQuery = option.label;
+      } else dropped = true;
     }
     render();
     if (dropped) status.textContent += message(
@@ -330,6 +437,4 @@ export async function initializeFilters(search) {
   }
 }
 
-compact.addEventListener('change', () => render());
-new ResizeObserver(keepSelectionInView).observe(steps);
 new MutationObserver(() => render()).observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });
