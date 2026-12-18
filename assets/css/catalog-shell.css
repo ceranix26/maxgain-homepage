@@ -78,3 +78,40 @@ html { background:#e6edf2; scroll-padding-top:12px }
     .catalog .site-footer { padding:6px 0 }
     .catalog .footer-grid > div:last-child ul { gap:0 6px }
 }
+
+.maker-rows a,.support,.call { display:flex; align-items:center }
+#makerPanel { border:1px solid var(--rule) }
+#makerToggle { display:none }
+#makerPanel { display:flex; flex-direction:column; background:white }
+#makerPanel h2 { background:var(--bar); padding:0 14px; line-height:44px; border-bottom:1px solid var(--rule) }
+.maker-rows { flex:1; display:grid; grid-template-rows:repeat(8,1fr) }
+.maker-rows a,.support,.call { position:relative; padding:0 14px; border-bottom:1px solid #d2dfe9; min-height:42px }
+.maker-rows a { font-size:13px; font-weight:600; gap:7px }
+.maker-rows img { order:1; flex:1; min-width:32px; height:29px; width:0; object-fit:contain; object-position:right; opacity:.30; pointer-events:none }
+.maker-rows span { position:relative; text-shadow:0 0 3px white,0 0 5px white }
+.maker-rows a::after,.support::after { content:"›"; order:2; margin-left:auto; color:#375c82; font-weight:bold }
+.maker-rows a:hover,.support:hover { background:#f1f7fb }
+.support:last-child { border:0 }
+.call { color:#174d87; font-size:19px; font-weight:800; min-height:64px; border:0 }
+@media(max-width:800px) {
+    .catalog-menu a[href="/manufacturers"] { display:none }
+    #makerToggle { display:flex }
+    #makerPanel { display:none }
+    #makerPanel.open { display:flex }
+    .maker-rows { grid-template-columns:1fr 1fr; grid-template-rows:repeat(4,1fr) }
+    .maker-rows a { border-right:1px solid #dae3ea; padding:0 9px; font-size:13px; min-height:46px }
+    #makerPanel h2 a::after { content:"　›" }
+    .call { min-height:46px }
+}
+@media(max-width:600px) {
+    .maker-rows { grid-template-columns:1fr; grid-template-rows:repeat(8,1fr) }
+}
+@media (min-width:1121px) {
+    #makerPanel h2 { line-height:clamp(37px,2.85vw,52px) }
+    .maker-rows a,.support { min-height:clamp(34px,2.5vw,46px); font-size:clamp(13px,.88vw,17px) }
+    .call { min-height:clamp(46px,3.7vw,68px) }
+}
+@media (min-width:1121px) and (max-width:1899px) and (min-aspect-ratio:3/2) {
+    .maker-rows a,.support { min-height:32px }
+    .call { min-height:42px }
+}
