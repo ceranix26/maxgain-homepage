@@ -1,0 +1,124 @@
+/* Catalog interior: same frame, navigation, flat panels and rules as the front page. */
+body.catalog.inner {
+    --ink:#183856; --muted:#50657a; --line:#c1d1df; --soft:#f3f7fb;
+    --orange:#b74b00; --charcoal:#193856;
+    overflow-wrap:anywhere;
+}
+.inner .container { width:calc(100% - 36px) }
+.inner main { padding:18px 0 }
+.inner #main-content > section { padding:20px 0; background:white }
+.inner #main-content > section:first-child {
+    margin:0 18px; padding:20px 0;
+    background:linear-gradient(110deg,#f7fbff,#e1edf7);
+    border:1px solid var(--rule); border-top:3px solid #346493;
+    color:var(--ink); min-height:0;
+}
+.inner #main-content > section:first-child h1 {
+    font-size:clamp(24px,3vw,34px); letter-spacing:-.04em;
+    color:var(--ink); line-height:1.25; margin:4px 0;
+}
+.inner #main-content > section:first-child p {
+    max-width:850px; font-size:15px; color:#3b5269; line-height:1.65;
+}
+.inner #main-content :is(.eyebrow,.breadcrumb,.maker-label,.about-kicker,.num,.go,.manufacturer-arrow,.philosophy-no) {
+    color:#a94300; font-weight:700;
+}
+.inner #main-content :is(.eyebrow,.breadcrumb,.maker-label,.about-kicker) {
+    font-size:11px; letter-spacing:.08em; margin:0 0 5px;
+}
+.inner #main-content :is(.link,.about-actions a:not(.btn),.timeline-year,.source-note a) { color:#154e80 }
+.inner #main-content :is(.maker-hero-grid,.about-intro-grid,.mf-split,.mt-split,.jd-split,.jt-split,.pw-split,.sd-split,.contact-layout) { gap:24px }
+.inner #main-content .maker-hero-grid { grid-template-columns:200px minmax(0,1fr) }
+.inner #main-content .maker-logo { height:90px; padding:14px; width:100%; border-radius:0 }
+.inner #main-content .maker-logo img { max-width:100%; max-height:100% }
+.inner #main-content :is(.title,.motto,.contact-form-card h2,.contact-panel h2) {
+    margin:0 0 12px; font-size:clamp(20px,2vw,25px); color:var(--ink); line-height:1.35;
+}
+.inner #main-content :is(.mf-actions,.mt-actions,.sd-actions,.pw-actions,.resource-links,.about-actions,.cta-actions) {
+    margin-top:14px; gap:10px; align-items:center; flex-wrap:wrap;
+}
+.inner #main-content :is(.manufacturer-grid,.resource-grid,.resource-list,.philosophy-grid,.jt-product-grid,.jd-grid,.mt-grid,.mf-grid,.sd-grid,.pw-grid,.mf-list,.jt-list,.mt-list,.sd-list,.pw-list,.jd-list) {
+    gap:12px; margin-top:16px;
+}
+.inner #main-content :is(.resource-grid,.resource-list):first-child { margin-top:0 }
+.inner #main-content :is(.manufacturer-grid,.resource-grid,.resource-list,.jt-product-grid,.jd-grid,.mt-grid,.mf-grid,.sd-grid,.pw-grid,.mf-list,.jt-list,.mt-list,.sd-list,.pw-list,.jd-list,.philosophy-grid) > * {
+    border:1px solid var(--rule); border-radius:0; box-shadow:none; min-width:0;
+    padding:18px; background-color:white; color:var(--ink);
+}
+.inner #main-content :is(.manufacturer-card,.resource-card,.doc-card,.jd-card,.jt-card,.mt-card,.mf-card,.sd-card,.pw-card):hover {
+    border-color:#37658f; transform:none; background-color:#f4f9fe;
+}
+.inner #main-content .manufacturer-intro { max-width:none; background:var(--bar); border:1px solid var(--rule); padding:9px 14px }
+.inner #main-content .manufacturer-intro .title { font-size:18px; margin:0 }
+.inner #main-content .manufacturer-intro .eyebrow { display:none }
+.inner #main-content .manufacturer-card { grid-template-columns:30% minmax(0,1fr) 16px; gap:14px; min-height:110px; padding:12px 16px }
+.inner #main-content .manufacturer-logo { height:62px; justify-content:center }
+.inner #main-content .manufacturer-logo img { max-width:100%; max-height:54px }
+.inner #main-content .manufacturer-card h3 { font-size:17px; margin:0 0 4px }
+.inner #main-content .manufacturer-card p { font-size:14px; line-height:1.5 }
+.inner #main-content :is(.manufacturer-logo,.manufacturer-info,.manufacturer-arrow) { grid-area:auto }
+.inner #main-content :is(.resource-card,.doc-card,.philosophy-card,.contact-panel,.contact-form-card,.map-card,.search-box,.spec-facets,.results-section,.product-detail-panel,.featured-stock) {
+    border:1px solid var(--rule); border-radius:0; box-shadow:none;
+}
+.inner #main-content :is(.resource-card,.doc-card,.philosophy-card) {
+    background:linear-gradient(#eaf3fb,#fff 78px); border-top:3px solid #3b6891;
+}
+.inner #main-content :is(.resource-card,.doc-card) h2 { font-size:18px; color:var(--ink); margin:6px 0 }
+.inner #main-content .resource-card a { color:#174b78 }
+.inner #main-content :is(.search-box,.toolbar,.contact-panel) { background:var(--bar); border:1px solid var(--rule); padding:16px; color:var(--ink) }
+.inner #main-content .contact-panel :is(a,p,strong,span) { color:var(--ink) }
+.inner #main-content .contact-info-item { border-color:var(--rule) }
+.inner #main-content .contact-form-card { padding:20px }
+.inner #main-content :is(.search-input-row input,.field input:not([type=checkbox]),.field select,.field textarea) { border-radius:1px; border-color:#9eb1c3 }
+.inner #main-content .search-workspace { margin-top:16px; gap:14px }
+.inner.catalog .btn { min-height:42px; border-radius:2px; padding:9px 17px; font-size:14px; text-align:center; line-height:1.45 }
+.inner.catalog :is(.btn-primary,.about-actions .btn-dark) { color:white; background:linear-gradient(#be5609,#994000); border:1px solid #984000 }
+.inner.catalog .btn-outline { color:#174b78; border:1px solid #94adc2; background:white }
+.inner.catalog .btn-dark { background:#204d7a; color:white }
+.inner.catalog .btn:hover { color:#fff; background:#163e68; transform:none }
+body.catalog.inner .cta { margin:0 18px 18px; padding:18px 0; background:var(--bar); border:1px solid var(--rule); color:var(--ink) }
+body.catalog.inner .cta h2 { color:var(--ink); font-size:20px; margin-bottom:5px }
+body.catalog.inner .cta p { color:#425d76; font-size:14px }
+body.catalog.inner .cta-row { gap:14px; flex-wrap:wrap }
+@media(max-width:850px) {
+    .inner #main-content .manufacturer-grid { grid-template-columns:1fr }
+    .inner #main-content .manufacturer-card { min-height:94px }
+}
+@media(max-width:650px) {
+    .inner .container { width:calc(100% - 20px) }
+    .inner main { padding:10px 0 }
+    .inner #main-content > section { padding:14px 0 }
+    .inner #main-content > section:first-child { margin:0 10px; padding:14px 0 }
+    .inner #main-content > section:first-child p { font-size:14px }
+    .inner #main-content .maker-hero-grid { grid-template-columns:1fr; gap:12px }
+    .inner #main-content .maker-logo { height:60px; width:150px; padding:9px }
+    .inner #main-content .manufacturer-card { padding:10px; gap:8px }
+    .inner #main-content .manufacturer-card h3 { font-size:15px }
+    .inner #main-content .manufacturer-card p { font-size:13px }
+    .inner #main-content :is(.contact-form-card,.contact-panel,.search-box,.toolbar) { padding:12px }
+    body.catalog.inner .cta { margin:0 10px 10px }
+}
+/* Desktop sizing */
+@media (min-width:1121px) {
+    .inner #main-content .manufacturer-grid { grid-template-columns:repeat(2,minmax(0,1fr)) }
+    .inner #main-content .manufacturer-card { min-height:clamp(104px,7.7vw,148px) }
+    .inner #main-content .resource-grid { grid-template-columns:repeat(4,minmax(0,1fr)) }
+    .inner #main-content :is(.mf-split,.jd-split,.jt-split,.mt-split,.sd-split,.pw-split) { grid-template-columns:minmax(0,1fr) minmax(0,1.5fr) }
+    .inner #main-content :is(.mf-detail-image,.jd-detail-image,.jt-detail-image,.mt-image,.pw-image,.sd-image) img { object-fit:contain }
+    .inner #main-content > .section > .container:has(>p:first-child) { max-width:1080px }
+}
+@media(min-width:1600px) {
+    .inner #main-content .manufacturer-grid { grid-template-columns:repeat(4,minmax(0,1fr)) }
+    .inner #main-content .manufacturer-card { grid-template-columns:minmax(0,1fr) 20px; grid-template-rows:auto 1fr; gap:12px; padding:24px }
+    .inner #main-content .manufacturer-logo { grid-column:1; justify-content:flex-start }
+    .inner #main-content .manufacturer-info { grid-column:1 }
+    .inner #main-content .manufacturer-arrow { grid-column:2; grid-row:1/3 }
+    .inner #main-content .manufacturer-card h3 { font-size:19px }
+}
+.inner #main-content .about-intro h2 { font-size:clamp(23px,2vw,32px); margin-top:6px }
+.inner #main-content .section[aria-label] > .container > section h2 {
+    font-size:18px; padding:8px 12px; background:var(--bar); border:1px solid var(--rule); margin-bottom:10px;
+}
+@media (min-width:960px) {
+    .inner #main-content .about-intro-grid { grid-template-columns:1fr 2.4fr }
+}

@@ -1,0 +1,80 @@
+/* D — compact manufacturer directory */
+html { background:#e6edf2; scroll-padding-top:12px }
+.catalog {
+    --rule:#bacbd9;
+    --bar:linear-gradient(#f9fcfe,#dfebf4);
+    max-width:1120px; margin:auto; min-height:100vh; color:#193856;
+    font-size:14px; word-break:keep-all;
+}
+.catalog .site-popup-dialog { margin:auto }
+.catalog :is(header,footer) a:hover { color:#9e4300; text-decoration:underline }
+.catalog :focus-visible { outline:3px solid #e87818; outline-offset:-3px }
+.mast,.quick,.catalog-menu,.catalog-menu a,.catalog-menu button { display:flex; align-items:center }
+.mast { height:84px; padding:0 16px 0 28px; gap:20px }
+.mast img { width:134px }
+.quick { margin-left:auto; font-size:13px }
+.quick a { padding:0 14px; line-height:1; border-right:1px solid #a9b7c5 }
+.quick a:last-child { border:0; padding-right:0 }
+.catalog .lang { margin-left:0; display:flex; gap:0 }
+.catalog .lang button { cursor:pointer; padding:0; height:36px; width:36px; font-size:12px }
+.catalog-menu { background:linear-gradient(#38699a,#163d68); border-bottom:4px solid #f17c12 }
+.catalog-menu a,.catalog-menu button {
+    flex:1; height:48px; justify-content:center; background:none; border:0;
+    color:white; font-weight:700; font-size:16px; cursor:pointer; text-align:center;
+}
+.catalog-menu > :not(:first-child) { border-left:1px solid #ffffff45 }
+.catalog-menu a:hover,.catalog-menu button:hover,.catalog-menu [aria-expanded=true] { color:white; background:#11385c; text-decoration:none }
+.catalog .site-footer { padding:24px 0 16px }
+.catalog .footer-logo { width:140px; margin-bottom:10px }
+.catalog .footer-title { font-size:15px; margin-bottom:6px }
+.catalog .footer-links { gap:1px }
+.catalog .legal { margin-top:16px; padding-top:12px }
+.catalog-menu a[aria-current] { background:#11385c; box-shadow:inset 0 -3px #ffb775 }
+@media(max-width:990px) { .mast { padding:0 16px } }
+@media(max-width:800px) {
+    .mast { height:65px; padding:0 12px; justify-content:space-between }
+    .mast img { width:108px }
+    .mast strong,.quick { display:none }
+    .catalog-menu a,.catalog-menu button { height:44px; font-size:clamp(12px,3.4vw,15px); line-height:1.2 }
+    html[lang=en] .catalog-menu > * { font-size:clamp(10px,2.8vw,14px) }
+}
+/* Desktop sizing */
+/* Scale the frame with wide desktop viewports. */
+@media (min-width:1121px) {
+    body.catalog { width:clamp(1120px,96vw,1920px); max-width:none }
+    .catalog .site-footer .container { width:calc(100% - 36px) }
+    .catalog .mast { height:clamp(66px,5.1vw,94px) }
+    .catalog .mast img { width:clamp(116px,9vw,160px) }
+    .catalog-menu a,.catalog-menu button { height:clamp(42px,3.1vw,56px) }
+    .catalog .site-footer { padding:clamp(12px,1vw,22px) 0 }
+    .catalog .footer-grid { grid-template-columns:1fr .9fr 1.3fr; gap:28px }
+    .catalog .footer-logo { width:125px; margin-bottom:6px }
+    .catalog .footer-links { grid-template-columns:repeat(2,max-content); gap:2px 22px }
+    .catalog .footer-grid > div:last-child ul { grid-template-columns:repeat(2,minmax(0,1fr)); gap:2px 12px }
+    .catalog .footer-grid > div:last-child li:is(:first-child,:last-child) { grid-column:1/-1 }
+    .catalog .legal { margin-top:10px; padding-top:8px }
+}
+@media (min-width:1121px) and (max-width:1450px) {
+    .catalog .footer-grid { font-size:13px; grid-template-columns:1fr .8fr 1.4fr }
+    .catalog .footer-links { font-size:13px; gap:0 14px }
+    .catalog .footer-links a { min-height:21px }
+    .catalog .footer-title { margin-bottom:2px }
+}
+@media (min-width:1121px) and (max-width:1899px) and (min-aspect-ratio:3/2) {
+    .catalog .mast { height:clamp(58px,4.6vw,80px) }
+    .catalog .mast img { width:clamp(104px,8vw,140px) }
+    .catalog .site-footer { padding:9px 0 }
+    .catalog .footer-grid { gap:16px; grid-template-columns:1fr .85fr 1.5fr }
+    .catalog .footer-grid > div:last-child ul { grid-template-columns:auto auto auto; gap:0 12px }
+    .catalog .footer-grid > div:last-child li:first-child { grid-column:auto }
+    .catalog .footer-links { grid-template-columns:repeat(3,max-content); gap:0 10px; font-size:13px }
+    .catalog .footer-links a { min-height:20px }
+    .catalog .footer-title { margin-bottom:2px }
+    .catalog .footer-logo { width:96px; margin-bottom:3px }
+    .catalog .legal { margin-top:6px; padding-top:5px }
+}
+@media (min-width:1121px) and (max-width:1320px) and (min-aspect-ratio:3/2) {
+    .catalog .footer-grid { line-height:1.4 }
+    .catalog .site-footer { padding:6px 0 }
+    .catalog .footer-grid > div:last-child ul { gap:0 6px }
+}
