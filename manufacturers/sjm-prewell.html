@@ -9,8 +9,8 @@
     <link rel="stylesheet" href="../assets/css/manufacturer-detail.css">
     <link rel="stylesheet" href="../assets/css/prewell.css">
     <link rel="canonical" href="https://www.maxgain.co.kr/manufacturers/sjm-prewell">
-    <link rel="stylesheet" href="/assets/css/catalog-shell.css?v=d2">
-    <link rel="stylesheet" href="/assets/css/catalog-pages.css?v=d2">
+    <link rel="stylesheet" href="/assets/css/catalog-shell.css?v=sidebar1">
+    <link rel="stylesheet" href="/assets/css/catalog-pages.css?v=sidebar1">
 </head>
 
 <body class="catalog inner">
@@ -30,7 +30,9 @@
         </div>
         <nav class="catalog-menu" aria-label="주 메뉴" data-aria-ko="주 메뉴" data-aria-en="Main navigation">
             <a href="/about" data-ko="회사소개" data-en="About">회사소개</a>
-            <a href="/manufacturers" aria-current="location" data-ko="제조사" data-en="Manufacturers">제조사</a>
+            <a
+                    href="/manufacturers" aria-current="location" data-ko="제조사" data-en="Manufacturers">제조사</a>
+            <button type="button" aria-expanded="false" aria-controls="makerPanel" id="makerToggle" data-ko="제조사" data-en="Brands">제조사</button>
             <a href="/product-search"
                     data-ko="제품 검색" data-en="Product Search">제품 검색</a>
             <a href="/resources" data-ko="자료실"
@@ -38,7 +40,26 @@
             <a href="/contact" data-ko="문의" data-en="Contact">문의</a>
         </nav>
     </header>
-    <main id="main-content" tabindex="-1">
+    <div class="catalog-layout">
+        <aside id="makerPanel" aria-label="제조사 및 고객 문의" data-aria-ko="제조사 및 고객 문의" data-aria-en="Manufacturers and contact">
+            <h2><a href="/manufacturers" data-ko="제조사" data-en="Manufacturers">제조사</a></h2>
+            <div class="maker-rows">
+                <a href="/manufacturers/johanson-technology"><img src="/assets/images/manufacture/jt.png" alt=""><span>Johanson Technology</span></a>
+                <a href="/manufacturers/johanson-dielectrics"><img src="/assets/images/manufacture/jd.png" alt=""><span>Johanson Dielectrics</span></a>
+                <a href="/manufacturers/schott"><img src="/assets/images/manufacture/schott.svg" alt=""><span>SCHOTT</span></a>
+                <a href="/manufacturers/crystal-optech"><img src="/assets/images/manufacture/crystal-optech.png" alt=""><span>Crystal-Optech</span></a>
+                <a href="/manufacturers/viking"><img src="/assets/images/manufacture/viking.png" alt=""><span>Viking</span></a>
+                <a href="/manufacturers/mentech"><img src="/assets/images/manufacture/mentech.png" alt=""><span>Mentech</span></a>
+                <a href="/manufacturers/sjm-prewell" aria-current="page"><img src="/assets/images/manufacture/prewell.png" alt=""><span>SJM Prewell</span></a>
+                <a href="/manufacturers/sumida"><img src="/assets/images/manufacture/sumida.png" alt=""><span>Sumida</span></a>
+            </div>
+            <h2 data-ko="고객 문의" data-en="Contact">고객 문의</h2>
+            <a class="call" href="tel:+8224303927">02-430-3927</a>
+            <a class="support" href="/contact?mode=quotation" data-ko="견적 문의" data-en="Request a quote">견적 문의</a>
+            <a class="support" href="/resources" data-ko="기술 자료실" data-en="Technical resources">기술 자료실</a>
+        </aside>
+        <div class="catalog-page">
+        <main id="main-content" tabindex="-1">
         <section class="maker-hero">
             <div class="container maker-hero-grid">
                 <div class="maker-logo"><img src="../assets/images/manufacture/prewell.png" alt="SJM Prewell"></div>
@@ -90,6 +111,9 @@
             <div class="cta-actions"><a class="btn btn-dark" href="/contact?mode=quotation&amp;source=%2Fmanufacturers%2Fsjm-prewell" data-ko="SJM Prewell 견적 문의" data-en="Request a SJM Prewell quote">SJM Prewell 견적 문의</a><a class="btn btn-outline" href="/product-search?q=SJM+Prewell" data-ko="SJM Prewell 제품 검색" data-en="Search SJM Prewell products">SJM Prewell 제품 검색</a></div>
         </div>
     </section>
+        </div>
+    </div>
+    <script src="/assets/js/home.js?v=catalog-d1"></script>
     <footer class="site-footer">
         <div class="container">
             <div class="footer-grid">

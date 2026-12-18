@@ -13,8 +13,8 @@
         href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+KR:wght@400;500;600;700;800&display=swap"
         rel="stylesheet">
     <link rel="stylesheet" href="assets/css/style.css">
-    <link rel="stylesheet" href="/assets/css/catalog-shell.css?v=d2">
-    <link rel="stylesheet" href="assets/css/index.css?v=catalog-d2">
+    <link rel="stylesheet" href="/assets/css/catalog-shell.css?v=sidebar1">
+    <link rel="stylesheet" href="assets/css/index.css?v=sidebar1">
     <link rel="canonical" href="https://www.maxgain.co.kr/">
 </head>
 
@@ -29,7 +29,7 @@
                     data-en="Resources">자료실</a>
                 <a href="/contact" data-ko="문의" data-en="Contact">문의</a>
             </div>
-            <div class="lang"><button class="active" data-lang="ko">KO</button><button data-lang="en">EN</button>
+            <div class="lang"><button class="active" data-lang="ko" lang="ko" aria-label="한국어">KO</button><button data-lang="en" lang="en" aria-label="English">EN</button>
                 </div>
         </div>
         <nav class="catalog-menu" aria-label="주 메뉴" data-aria-ko="주 메뉴" data-aria-en="Main navigation">
@@ -45,7 +45,7 @@
         </nav>
     </header>
     <main class="catalog-body">
-        <aside id="makerPanel">
+        <aside id="makerPanel" aria-label="제조사 및 고객 문의" data-aria-ko="제조사 및 고객 문의" data-aria-en="Manufacturers and contact">
             <h2><a href="/manufacturers" data-ko="제조사" data-en="Manufacturers">제조사</a></h2>
             <div class="maker-rows">
                 <a href="/manufacturers/johanson-technology"><img src="assets/images/manufacture/jt.png" alt=""><span>Johanson Technology</span></a>

@@ -1,19 +1,8 @@
-.picks-heading,.maker-rows a,.support,.call,.home-product-search,.home-search-row { display:flex; align-items:center }
-#makerToggle { display:none }
+.picks-heading,.home-product-search,.home-search-row { display:flex; align-items:center }
 .catalog-body { display:grid; grid-template-columns:22% minmax(0,1fr); padding:18px; gap:14px }
-#makerPanel,.catalog-banner,.product-picks,.home-product-search { border:1px solid var(--rule) }
-#makerPanel { display:flex; flex-direction:column; background:white }
-#makerPanel h2,.picks-heading { background:var(--bar); padding:0 14px; line-height:44px; border-bottom:1px solid var(--rule) }
+.catalog-banner,.product-picks,.home-product-search { border:1px solid var(--rule) }
+.picks-heading { background:var(--bar); padding:0 14px; line-height:44px; border-bottom:1px solid var(--rule) }
 .catalog-body h2 { font-size:17px; font-weight:700 }
-.maker-rows { flex:1; display:grid; grid-template-rows:repeat(8,1fr) }
-.maker-rows a,.support,.call { position:relative; padding:0 14px; border-bottom:1px solid #d2dfe9; min-height:42px }
-.maker-rows a { font-size:13px; font-weight:600; gap:7px }
-.maker-rows img { order:1; flex:1; min-width:32px; height:29px; width:0; object-fit:contain; object-position:right; opacity:.30; pointer-events:none }
-.maker-rows span { position:relative; text-shadow:0 0 3px white,0 0 5px white }
-.maker-rows a::after,.support::after { content:"›"; order:2; margin-left:auto; color:#375c82; font-weight:bold }
-.maker-rows a:hover,.support:hover { background:#f1f7fb }
-.support:last-child { border:0 }
-.call { color:#174d87; font-size:19px; font-weight:800; min-height:64px; border:0 }
 .catalog-content { display:grid; grid-template-rows:1fr auto auto; gap:14px; min-width:0 }
 .catalog-banner { position:relative; overflow:hidden; display:flex; align-items:center; min-height:266px; background:#ecf3fb }
 .parts-photo { position:absolute; inset:0 0 0 38%; background:white; mask-image:linear-gradient(90deg,transparent,#000 23%) }
@@ -50,15 +39,7 @@ html[lang=en] .banner-copy p { font-size:13px }
     .search-submit { padding:0 14px }
 }
 @media(max-width:800px) {
-    .catalog-menu a[href="/manufacturers"] { display:none }
-    #makerToggle { display:flex }
     .catalog-body { grid-template-columns:minmax(0,1fr); padding:10px }
-    #makerPanel { display:none }
-    #makerPanel.open { display:flex }
-    .maker-rows { grid-template-columns:1fr 1fr; grid-template-rows:repeat(4,1fr) }
-    .maker-rows a { border-right:1px solid #dae3ea; padding:0 9px; font-size:13px; min-height:46px }
-    #makerPanel h2 a::after { content:"　›" }
-    .call { min-height:46px }
     .catalog-banner { min-height:clamp(154px,34vw,245px) }
     .banner-copy { padding:15px; width:55% }
     .banner-copy h1 { font-size:clamp(20px,5.5vw,34px); margin:5px 0 0 }
@@ -80,7 +61,6 @@ html[lang=en] .banner-copy p { font-size:13px }
     .picks-grid a:nth-child(n+3) { border-top:1px solid #dbe3eb }
     .picks-heading { padding:0 10px }
     .picks-heading a { font-size:12px }
-    .maker-rows { grid-template-columns:1fr; grid-template-rows:repeat(8,1fr) }
     .banner-copy { padding:10px }
 }
 /* Desktop sizing */
@@ -99,9 +79,7 @@ html[lang=en] .banner-copy p { font-size:13px }
     .parts-photo .sensor { width:21%; left:3%; aspect-ratio:1 / 1.88 }
     .picks-grid img { height:clamp(94px,7.9vw,158px) }
     .picks-grid a { padding:8px; font-size:clamp(14px,.87vw,17px) }
-    #makerPanel h2,.picks-heading { line-height:clamp(37px,2.85vw,52px) }
-    .maker-rows a,.support { min-height:clamp(34px,2.5vw,46px); font-size:clamp(13px,.88vw,17px) }
-    .call { min-height:clamp(46px,3.7vw,68px) }
+    .picks-heading { line-height:clamp(37px,2.85vw,52px) }
     .home-product-search { padding-block:clamp(7px,.65vw,14px) }
 }
 @media (min-width:1121px) and (max-width:1899px) and (min-aspect-ratio:3/2) {
@@ -111,8 +89,6 @@ html[lang=en] .banner-copy p { font-size:13px }
     .picks-grid img { height:7.3vw }
     .picks-grid a { padding-block:6px }
     .catalog-content { gap:9px }
-    .maker-rows a,.support { min-height:32px }
-    .call { min-height:42px }
 }
 @media (min-width:1121px) and (max-width:1320px) and (min-aspect-ratio:3/2) {
     .catalog-body { padding-block:7px }

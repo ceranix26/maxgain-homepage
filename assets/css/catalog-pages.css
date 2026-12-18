@@ -122,3 +122,40 @@ body.catalog.inner .cta-row { gap:14px; flex-wrap:wrap }
 @media (min-width:960px) {
     .inner #main-content .about-intro-grid { grid-template-columns:1fr 2.4fr }
 }
+
+/* Interior pages reuse the front page directory without stretching the rows. */
+.catalog-layout { display:grid; grid-template-columns:22% minmax(0,1fr); gap:14px; padding:18px; align-items:start }
+.catalog-page { min-width:0 }
+.catalog-page #main-content { padding:0 }
+.inner .catalog-page #main-content > section:first-child,body.catalog.inner .catalog-page .cta { margin:0 }
+.catalog-page #main-content > section:not(:first-child) > .container { width:100% }
+.catalog-layout #makerPanel h2 { font-size:17px; font-weight:700 }
+.catalog-layout .maker-rows a[aria-current] { background:#e7f1fa; box-shadow:inset 4px 0 #e87514; color:#153f68 }
+.catalog-layout .maker-rows a { min-height:44px }
+.catalog-layout .maker-rows img { max-width:44%; margin-left:auto }
+.catalog-layout .call { min-height:54px }
+@media (min-width:1121px) {
+    .catalog-layout { grid-template-columns:clamp(236px,19vw,355px) minmax(0,1fr); padding:clamp(12px,1vw,20px); gap:clamp(12px,1vw,20px) }
+}
+@media (min-width:801px) and (min-height:690px) {
+    .catalog-layout #makerPanel { position:sticky; top:12px }
+}
+@media (max-width:990px) {
+    .catalog-layout { grid-template-columns:202px minmax(0,1fr); padding:12px; gap:10px }
+}
+@media (max-width:800px) {
+    .catalog-layout { grid-template-columns:minmax(0,1fr); padding:10px }
+    .catalog-layout #makerPanel h2 a { display:block }
+    .catalog-menu:has(a[href="/manufacturers"][aria-current]) #makerToggle { background:#11385c }
+}
+@media (min-width:801px) and (max-width:1080px) {
+    .inner #main-content :is(.manufacturer-grid,.contact-layout,.about-intro-grid,.mf-split,.mt-split,.jd-split,.jt-split,.pw-split,.sd-split) { grid-template-columns:1fr }
+    .inner #main-content :is(.resource-grid,.resource-list,.jt-product-grid,.jd-grid,.mt-grid,.mf-grid,.sd-grid,.pw-grid,.philosophy-grid,.grid-3) { grid-template-columns:repeat(2,minmax(0,1fr)) }
+}
+@media (min-width:1081px) and (max-width:1450px) {
+    .inner #main-content :is(.resource-grid,.resource-list) { grid-template-columns:repeat(3,minmax(0,1fr)) }
+}
+@media (min-width:1600px) and (max-width:1820px) {
+    .inner #main-content .manufacturer-grid { grid-template-columns:repeat(4,minmax(0,1fr)) }
+    .inner #main-content .manufacturer-card { padding:14px; gap:8px }
+}
