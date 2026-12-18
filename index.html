@@ -13,147 +13,95 @@
         href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+KR:wght@400;500;600;700;800&display=swap"
         rel="stylesheet">
     <link rel="stylesheet" href="assets/css/style.css">
-    <link rel="stylesheet" href="assets/css/index.css?v=home-search-20261214">
+    <link rel="stylesheet" href="assets/css/index.css?v=catalog-d1">
     <link rel="stylesheet" href="assets/css/site-popups.css">
     <link rel="canonical" href="https://www.maxgain.co.kr/">
 </head>
 
-<body>
-    <header class="header">
-        <div class="container nav"><a class="brand" href="/"><img src="assets/images/maxgain-logo.png"
-                    alt="MAXGAIN SYSTEMS"></a><button class="menu-btn" aria-label="메뉴 열기"
-                data-menu-open-ko="메뉴 열기" data-menu-open-en="Open menu"
-                data-menu-close-ko="메뉴 닫기" data-menu-close-en="Close menu"
-                aria-controls="primary-navigation" aria-expanded="false">☰</button>
-            <nav class="nav-links" id="primary-navigation"><a href="/about" data-ko="회사소개" data-en="About">회사소개</a><a
-                    href="/manufacturers" data-ko="제조사" data-en="Manufacturers">제조사</a><a href="/product-search"
-                    data-ko="제품 검색" data-en="Product Search">제품 검색</a><a href="/resources" data-ko="자료실"
-                    data-en="Resources">자료실</a><a href="/contact" data-ko="문의" data-en="Contact">문의</a>
-                <div class="lang"><button class="active" data-lang="ko">KO</button><button data-lang="en">EN</button>
+<body class="catalog">
+    <header>
+        <div class="mast">
+            <a href="/"><img src="assets/images/maxgain-logo.png" alt="MAXGAIN SYSTEMS"></a>
+            <strong data-ko="전자부품 유통 · 글로벌 소싱" data-en="Electronic components · Global sourcing">전자부품 유통 · 글로벌 소싱</strong>
+            <div class="quick">
+                <a href="/about" data-ko="회사소개" data-en="About">회사소개</a>
+                <a href="/resources" data-ko="자료실"
+                    data-en="Resources">자료실</a>
+                <a href="/contact" data-ko="문의" data-en="Contact">문의</a>
+            </div>
+            <div class="lang"><button class="active" data-lang="ko">KO</button><button data-lang="en">EN</button>
                 </div>
-            </nav>
         </div>
+        <nav class="catalog-menu" aria-label="주 메뉴" data-aria-ko="주 메뉴" data-aria-en="Main navigation">
+            <a href="/about" data-ko="회사소개" data-en="About">회사소개</a>
+            <a
+                    href="/manufacturers" data-ko="제조사" data-en="Manufacturers">제조사</a>
+            <button type="button" aria-expanded="false" aria-controls="makerPanel" id="makerToggle" data-ko="제조사" data-en="Brands">제조사</button>
+            <a href="/product-search"
+                    data-ko="제품 검색" data-en="Product Search">제품 검색</a>
+            <a href="/resources" data-ko="자료실"
+                    data-en="Resources">자료실</a>
+            <a href="/contact" data-ko="문의" data-en="Contact">문의</a>
+        </nav>
     </header>
-    <main>
-        <section class="hero"><video class="hero-video" muted loop playsinline preload="none" controls
-                aria-label="배경 영상" data-video-label-ko="배경 영상" data-video-label-en="Background video"
-                poster="assets/images/hero-supplychain.jpg">
-                <source src="assets/movie/maxgain-main-web.mp4" type="video/mp4">
-            </video>
-            <div class="container">
-                <div class="hero-copy">
-                    <div class="eyebrow">ELECTRONIC COMPONENT SOLUTIONS</div>
+    <main class="catalog-body">
+        <aside id="makerPanel">
+            <h2><a href="/manufacturers" data-ko="제조사" data-en="Manufacturers">제조사</a></h2>
+            <div class="maker-rows">
+                <a href="/manufacturers/johanson-technology"><img src="assets/images/manufacture/jt.png" alt=""><span>Johanson Technology</span></a>
+                <a href="/manufacturers/johanson-dielectrics"><img src="assets/images/manufacture/jd.png" alt=""><span>Johanson Dielectrics</span></a>
+                <a href="/manufacturers/schott"><img src="assets/images/manufacture/schott.svg" alt=""><span>SCHOTT</span></a>
+                <a href="/manufacturers/crystal-optech"><img src="assets/images/manufacture/crystal-optech.png" alt=""><span>Crystal-Optech</span></a>
+                <a href="/manufacturers/viking"><img src="assets/images/manufacture/viking.png" alt=""><span>Viking</span></a>
+                <a href="/manufacturers/mentech"><img src="assets/images/manufacture/mentech.png" alt=""><span>Mentech</span></a>
+                <a href="/manufacturers/sjm-prewell"><img src="assets/images/manufacture/prewell.png" alt=""><span>SJM Prewell</span></a>
+                <a href="/manufacturers/sumida"><img src="assets/images/manufacture/sumida.png" alt=""><span>Sumida</span></a>
+            </div>
+            <h2 data-ko="고객 문의" data-en="Contact">고객 문의</h2>
+            <a class="call" href="tel:+8224303927">02-430-3927</a>
+            <a class="support" href="/contact?mode=quotation" data-ko="견적 문의" data-en="Request a quote">견적 문의</a>
+            <a class="support" href="/resources" data-ko="기술 자료실" data-en="Technical resources">기술 자료실</a>
+        </aside>
+        <div class="catalog-content">
+            <section class="catalog-banner">
+                <div class="parts-photo" aria-hidden="true">
+                    <img class="sensor" src="assets/images/manufacture/schott-images/optical.jpg" alt="">
+                    <img class="rf" src="assets/images/home/rf.webp" fetchpriority="high" alt="">
+                </div>
+                <div class="banner-copy">
+                    <strong>ELECTRONIC COMPONENT SOLUTIONS</strong>
                     <h1><span data-ko="필요한 부품을," data-en="The parts you need,">필요한 부품을,</span>
-                        <span class="hero-heading-second" data-ko="필요한 순간에." data-en="when you need them.">필요한 순간에.</span></h1>
-                    <p><span data-ko="전자부품 유통과 글로벌 소싱을 통해"
-                            data-en="Through electronic component distribution and global sourcing,">전자부품 유통과 글로벌 소싱을 통해</span><br>
-                        <span data-ko="고객의 안정적인 조달을 지원합니다."
-                            data-en="we support reliable procurement for our customers.">고객의 안정적인 조달을 지원합니다.</span></p>
-                    <form class="home-product-search" action="/product-search" method="get" role="search" aria-labelledby="homeSearchLabel">
-                        <label id="homeSearchLabel" for="homeKeyword" data-ko="제품 검색" data-en="Product search">제품 검색</label>
-                        <div class="home-search-row">
-                            <input id="homeKeyword" name="q" type="search" required spellcheck="false"
-                                placeholder="품번, 이전 품번, 제조사, 규격값" data-placeholder-ko="품번, 이전 품번, 제조사, 규격값"
-                                data-placeholder-en="Part number, previous part number, manufacturer or spec">
-                            <button type="submit" class="btn btn-primary" data-ko="검색" data-en="Search">검색</button>
-                        </div>
-                    </form>
-                    <a class="home-spec-link" href="/product-search#specFacetsTitle"
-                        data-ko="규격으로 찾기" data-en="Find by specifications">규격으로 찾기</a>
-                    <div class="hero-features">
-                        <div><b data-ko="전자부품 유통" data-en="Distribution">전자부품 유통</b><span data-ko="다양한 제품 포트폴리오"
-                                data-en="Broad product portfolio">다양한 제품 포트폴리오</span></div>
-                        <div><b data-ko="글로벌 소싱" data-en="Global Sourcing">글로벌 소싱</b><span data-ko="수급 애로 및 단종품 대응"
-                                data-en="Hard-to-find and EOL support">수급 애로 및 단종품 대응</span></div>
-                        <div><b data-ko="기술·조달 지원" data-en="Technical &amp; Sourcing Support">기술·조달 지원</b><span
-                                data-ko="대체품 및 납기 검토" data-en="Cross-Reference &amp; Lead-Time Review">대체품 및 납기
-                                검토</span></div>
-                    </div>
+                        <span data-ko="필요한 순간에." data-en="when you need them.">필요한 순간에.</span></h1>
+                    <p data-ko="전자부품 유통과 글로벌 소싱을 통해" data-en="We source electronic components worldwide">전자부품 유통과 글로벌 소싱을 통해</p>
+                    <p data-ko="고객의 안정적인 조달을 지원합니다." data-en="to help you secure a reliable supply.">고객의 안정적인 조달을 지원합니다.</p>
                 </div>
-            </div>
-        </section>
-        <section class="section">
-            <div class="container about-summary">
-                <div>
-                    <div class="eyebrow">ABOUT MAXGAIN</div>
-                    <h2 data-ko="30년 이상 이어온 전자부품 유통" data-en="Decades of experience built on trust.">30년 이상 이어온 전자부품 유통</h2>
+            </section>
+            <form class="home-product-search" action="/product-search" method="get" role="search" aria-labelledby="homeSearchLabel">
+                <label id="homeSearchLabel" for="homeKeyword" data-ko="제품 검색" data-en="Product search">제품 검색</label>
+                <div class="home-search-row">
+                    <input id="homeKeyword" name="q" type="search" required spellcheck="false"
+                        placeholder="품번, 이전 품번, 제조사, 규격값" data-placeholder-ko="품번, 이전 품번, 제조사, 규격값"
+                        data-placeholder-en="Part number, previous part number, manufacturer or spec">
+                    <button type="submit" class="search-submit" data-ko="검색" data-en="Search">검색</button>
                 </div>
-                <div>
-                    <p data-ko="MAXGAIN SYSTEMS는 1992년 설립 이후 전자부품을 유통하고 세계 각지에서 부품을 조달해 고객의 안정적인 공급을 지원해 왔습니다."
-                        data-en="Since 1992, MAXGAIN SYSTEMS has supported stable component procurement through electronic component distribution and global sourcing.">MAXGAIN SYSTEMS는 1992년 설립 이후 전자부품을 유통하고 세계 각지에서 부품을 조달해 고객의 안정적인 공급을 지원해 왔습니다.</p><a class="link"
-                        href="/about" data-ko="회사소개 보기 →" data-en="Learn More →">회사소개 보기 →</a>
+                <a class="home-spec-link" href="/product-search#specFacetsTitle"
+                    data-ko="규격으로 찾기" data-en="Find by specifications">규격으로 찾기</a>
+            </form>
+            <section class="product-picks">
+                <div class="picks-heading">
+                    <h2 data-ko="주요 제품군" data-en="Key products">주요 제품군</h2>
+                    <a href="/manufacturers" data-ko="제조사 전체 보기　›" data-en="All manufacturers　›">제조사 전체 보기　›</a>
                 </div>
-            </div>
-        </section>
-        <section class="section soft partner-section" id="partners">
-            <div class="container center">
-                <div class="eyebrow">OUR PARTNERS</div>
-                <h2 class="title" data-ko="주요 제조사" data-en="Manufacturing Partners">주요 제조사</h2>
-                <div class="partner-marquee" aria-label="MAXGAIN SYSTEMS 주요 제조사">
-                    <div class="partner-track" id="partner-track">
-                        <div class="partner-group"><a class="partner-item" href="/manufacturers/johanson-technology"
-                                aria-label="Johanson Technology"><img src="assets/images/manufacture/jt.png"
-                                    alt="Johanson Technology" loading="lazy" decoding="async"></a><a class="partner-item"
-                                href="/manufacturers/johanson-dielectrics" aria-label="Johanson Dielectrics"><img
-                                    src="assets/images/manufacture/jd.png" alt="Johanson Dielectrics" loading="lazy"
-                                    decoding="async"></a><a
-                                class="partner-item" href="/manufacturers/schott" aria-label="SCHOTT"><img
-                                    src="assets/images/manufacture/schott.svg" alt="SCHOTT" loading="lazy"
-                                    decoding="async"></a><a
-                                class="partner-item" href="/manufacturers/crystal-optech"
-                                aria-label="Crystal-Optech"><img src="assets/images/manufacture/crystal-optech.png"
-                                    alt="Crystal-Optech" loading="lazy" decoding="async"></a><a class="partner-item"
-                                href="/manufacturers/viking" aria-label="Viking"><img
-                                    src="assets/images/manufacture/viking.png" alt="Viking" loading="lazy"
-                                    decoding="async"></a><a class="partner-item" href="/manufacturers/mentech"
-                                aria-label="Mentech"><img src="assets/images/manufacture/mentech.png" alt="Mentech"
-                                    loading="lazy" decoding="async"></a><a
-                                class="partner-item" href="/manufacturers/sjm-prewell" aria-label="SJM Prewell"><img
-                                    src="assets/images/manufacture/prewell.png" alt="SJM Prewell" loading="lazy"
-                                    decoding="async"></a><a
-                                class="partner-item" href="/manufacturers/sumida" aria-label="Sumida"><img
-                                    src="assets/images/manufacture/sumida.png" alt="Sumida" loading="lazy"
-                                    decoding="async"></a></div>
-                        <div class="partner-group" aria-hidden="true"><span class="partner-item"><img
-                                    src="assets/images/manufacture/jt.png" alt="" loading="lazy"
-                                    decoding="async"></span><span class="partner-item"><img
-                                    src="assets/images/manufacture/jd.png" alt="" loading="lazy"
-                                    decoding="async"></span><span class="partner-item"><img
-                                    src="assets/images/manufacture/schott.svg" alt="" loading="lazy"
-                                    decoding="async"></span><span class="partner-item"><img
-                                    src="assets/images/manufacture/crystal-optech.png" alt="" loading="lazy"
-                                    decoding="async"></span><span class="partner-item"><img
-                                src="assets/images/manufacture/viking.png" alt="" loading="lazy"
-                                decoding="async"></span><span class="partner-item"><img
-                                src="assets/images/manufacture/mentech.png" alt="" loading="lazy"
-                                decoding="async"></span><span class="partner-item"><img
-                                    src="assets/images/manufacture/prewell.png" alt="" loading="lazy"
-                                    decoding="async"></span><span class="partner-item"><img
-                                    src="assets/images/manufacture/sumida.png" alt="" loading="lazy"
-                                    decoding="async"></span>
-                        </div>
-                    </div>
+                <div class="picks-grid">
+                    <a href="/manufacturers/johanson-dielectrics/surface-mount-mlcc"><img src="assets/images/home/mlcc.webp" alt=""><span data-ko="MLCC" data-en="MLCC">MLCC</span></a>
+                    <a href="/manufacturers/viking/resistors"><img src="assets/images/home/resistors.webp" alt=""><span data-ko="칩 저항기" data-en="Chip resistors">칩 저항기</span></a>
+                    <a href="/manufacturers/sumida/power-inductors"><img src="assets/images/home/inductors.webp" alt=""><span data-ko="파워 인덕터" data-en="Power inductors">파워 인덕터</span></a>
+                    <a href="/manufacturers/schott/hermetic"><img src="assets/images/home/sensors.webp" alt=""><span data-ko="센서 패키징" data-en="Sensor packaging">센서 패키징</span></a>
                 </div>
-                <div class="partner-actions">
-                    <a class="link partner-more" href="/manufacturers" data-ko="전체 제조사 보기 →"
-                        data-en="View All Manufacturers →">전체 제조사 보기 →</a>
-                </div>
-            </div>
-        </section>
-    </main>
-    <section class="cta">
-        <div class="container cta-row">
-            <div>
-                <h2 data-ko="필요한 부품을 찾고 계신가요?" data-en="Looking for a component?">필요한 부품을 찾고 계신가요?</h2>
-                <p data-ko="품번과 수량을 보내주시면 확인 후 답변드리겠습니다."
-                    data-en="Send the part number and quantity and we will review your request.">품번과 수량을 보내주시면 확인 후 답변드리겠습니다.</p>
-            </div>
-            <div class="cta-actions"><a class="btn btn-dark" href="/contact" data-ko="견적 문의"
-                    data-en="Request a Quote">견적 문의</a><a class="btn btn-outline" href="/product-search"
-                    data-ko="제품 검색" data-en="Product Search">제품 검색</a></div>
+            </section>
         </div>
-    </section>
-    <footer>
+    </main>
+    <footer class="site-footer">
         <div class="container">
             <div class="footer-grid">
                 <div><img class="footer-logo" src="assets/images/maxgain-logo.png" alt="MAXGAIN SYSTEMS">
@@ -190,7 +138,7 @@
         </div>
     </footer>
     <script src="assets/js/main.js"></script>
-    <script src="assets/js/home.js"></script>
+    <script src="assets/js/home.js?v=catalog-d1"></script>
     <p class="site-popup-status" id="maxgainSitePopupStatus" role="status" aria-live="polite"></p>
     <dialog id="maxgainSitePopupDialog" class="site-popup-dialog" aria-modal="true"></dialog>
     <script type="module" src="assets/js/site-popups-ui.mjs"></script>
