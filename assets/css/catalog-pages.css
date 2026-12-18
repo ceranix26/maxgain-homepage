@@ -64,7 +64,7 @@ body.catalog.inner {
     background:linear-gradient(#eaf3fb,#fff 78px); border-top:3px solid #3b6891;
 }
 .inner #main-content :is(.resource-card,.doc-card) h2 { font-size:18px; color:var(--ink); margin:6px 0 }
-.inner #main-content .resource-card a { color:#174b78 }
+.inner #main-content .resource-card a:not(.btn) { color:#174b78 }
 .inner #main-content :is(.search-box,.toolbar,.contact-panel) { background:var(--bar); border:1px solid var(--rule); padding:16px; color:var(--ink) }
 .inner #main-content .contact-panel :is(a,p,strong,span) { color:var(--ink) }
 .inner #main-content .contact-info-item { border-color:var(--rule) }
