@@ -129,6 +129,8 @@
         link.href = productContext.source;
         link.textContent = part.value;
         document.getElementById('inquirySource').hidden = false;
+    } else if (!partNumber && params.get('mode') === 'quotation') {
+        kind.value = 'quotation';
     } else if (partNumber) {
         part.value = partNumber.slice(0, part.maxLength);
         if (params.get('mode') === 'sourcing') {
