@@ -1,6 +1,6 @@
 {
-  "updatedAt": "2026-12-18T23:00:07.012158+00:00",
-  "baseDate": "20261219",
+  "updatedAt": "2026-12-19T23:00:05.110936+00:00",
+  "baseDate": "20261220",
   "source": "ECOUNT",
   "totalPartNumbers": 13166,
   "items": {
@@ -8290,9 +8290,9 @@
       "stockLevel": "재고 없음"
     },
     "3750BP14D0900T": {
-      "status": "out-of-stock",
-      "label": "재고 없음",
-      "stockLevel": "재고 없음"
+      "status": "unknown",
+      "label": "재고 확인 필요",
+      "stockLevel": ""
     },
     "38L722C": {
       "status": "out-of-stock",
