@@ -1,5 +1,5 @@
 /* Company introduction */
-.company-header, .company-header nav, .company-values {
+.company-header, .company-header nav {
     display:flex; align-items:center; flex-wrap:wrap;
 }
 .company-header { justify-content:space-between; gap:12px; padding-bottom:12px }
@@ -41,14 +41,12 @@
 .about-sign { margin:22px 0 0 17px }
 .about-sign span { display:block }
 .company-logo { display:block; width:175px; max-width:85%; margin:14px 17px 24px }
-.company-values { gap:4px 28px; font-size:clamp(18px,2vw,24px); color:#214f7c }
-.company-values strong::first-letter { color:#b74b00 }
+.company-motto { display:block; width:min(100%, 360px); height:auto; margin:12px auto 24px }
 :lang(ko) :is(.company-section, .history, .cta) { word-break:keep-all; overflow-wrap:anywhere }
 @media (max-width:640px) {
     .company-header nav { width:100% }
     .company-header nav a { flex:1; padding:10px 3px; text-align:center }
     .company-section p, .about-sign { margin-left:0 }
-    .company-values { flex-direction:column; align-items:flex-start; line-height:1.5 }
 }
 
 /* History */
