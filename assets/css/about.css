@@ -8,7 +8,17 @@
 .company-header nav a { padding:11px clamp(10px,2vw,24px); font-size:14px; font-weight:700 }
 .company-header nav a + a { border-left:1px solid var(--rule) }
 .company-header nav a:is(:hover,:focus-visible) { background:#204e7b; color:white }
-.company-section, .history { scroll-margin-top:20px }
+.company-header nav a { scroll-margin-top:150px }
+@supports selector(:has(:target)) {
+    #main-content:not(:has(#company:target, #history:target)) > #greeting-panel,
+    #main-content:has(#company:target) > #company-panel,
+    #main-content:has(#history:target) > #history-panel { display:block }
+    #main-content > :is(#greeting-panel, #company-panel, #history-panel) { display:none }
+    #main-content:not(:has(#company:target, #history:target)) #greeting,
+    .company-header nav a:target {
+        color:white; background:#204e7b; box-shadow:inset 0 -3px #f5822a;
+    }
+}
 .company-section { font-size:16px; line-height:1.9; color:#33495e }
 .company-section h2 {
     border-top:3px solid #346493; margin:0 0 16px; padding:7px 14px;

@@ -12,7 +12,7 @@
         href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+KR:wght@400;500;600;700;800&display=swap"
         rel="stylesheet">
     <link rel="stylesheet" href="assets/css/style.css">
-    <link rel="stylesheet" href="assets/css/about.css?v=company2020">
+    <link rel="stylesheet" href="assets/css/about.css?v=company-tabs1">
     <link rel="canonical" href="https://www.maxgain.co.kr/about">
     <link rel="stylesheet" href="/assets/css/catalog-shell.css?v=sidebar1">
     <link rel="stylesheet" href="/assets/css/catalog-pages.css?v=sidebar1">
@@ -68,12 +68,12 @@
         <header class="company-header container">
             <h1 data-ko="회사소개" data-en="About MAXGAIN">회사소개</h1>
             <nav aria-label="About MAXGAIN">
-                <a href="#greeting" data-ko="인사말" data-en="Greeting">인사말</a>
-                <a href="#company" data-ko="회사소개" data-en="Company">회사소개</a>
-                <a href="#history" data-ko="연혁" data-en="History">연혁</a>
+                <a id="greeting" href="#greeting" aria-controls="greeting-panel" data-ko="인사말" data-en="Greeting">인사말</a>
+                <a id="company" href="#company" aria-controls="company-panel" data-ko="회사소개" data-en="Company">회사소개</a>
+                <a id="history" href="#history" aria-controls="history-panel" data-ko="연혁" data-en="History">연혁</a>
             </nav>
         </header>
-        <section class="company-section" id="greeting">
+        <section class="company-section" id="greeting-panel" aria-labelledby="greeting">
             <div class="container">
                 <h2 data-ko="인사말" data-en="Greeting">인사말</h2>
                 <div class="company-letter">
@@ -89,7 +89,7 @@
                 </div>
             </div>
         </section>
-        <section class="company-section" id="company">
+        <section class="company-section" id="company-panel" aria-labelledby="company">
             <div class="container">
                 <h2 data-ko="회사소개" data-en="Company">회사소개</h2>
                 <h3>BI</h3>
@@ -103,7 +103,7 @@
                 <p data-ko="언제나 상호 신뢰(Reliable)를 바탕으로 합리적인 자세로 고객을 섬기고(Reasonable), 책임을 다하는(Responsible) 한결같은 동반자가 되도록 최선을 다하겠습니다." data-en="We strive to be a steadfast partner you can rely on. We build mutual trust, take a reasonable approach to serving our customers and take responsibility for our commitments.">언제나 상호 신뢰(Reliable)를 바탕으로 합리적인 자세로 고객을 섬기고(Reasonable), 책임을 다하는(Responsible) 한결같은 동반자가 되도록 최선을 다하겠습니다.</p>
             </div>
         </section>
-        <section class="history" id="history">
+        <section class="history" id="history-panel" aria-labelledby="history">
             <div class="container">
                 <div class="history-head">
                     <div class="eyebrow">HISTORY</div>

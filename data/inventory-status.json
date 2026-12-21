@@ -1,6 +1,6 @@
 {
-  "updatedAt": "2026-12-17T23:00:07.394012+00:00",
-  "baseDate": "20261218",
+  "updatedAt": "2026-12-20T23:00:07.698301+00:00",
+  "baseDate": "20261221",
   "source": "ECOUNT",
   "totalPartNumbers": 13166,
   "items": {
@@ -6432,7 +6432,7 @@
     "251R14S150JV4T": {
       "status": "in-stock",
       "label": "재고 있음",
-      "stockLevel": "500+"
+      "stockLevel": "1,000+"
     },
     "251R14S160JV4T": {
       "status": "out-of-stock",
@@ -6480,9 +6480,9 @@
       "stockLevel": "500+"
     },
     "251R14S1R8BV4T": {
-      "status": "out-of-stock",
-      "label": "재고 없음",
-      "stockLevel": "재고 없음"
+      "status": "in-stock",
+      "label": "재고 있음",
+      "stockLevel": "1,000+"
     },
     "251R14S200JV4T": {
       "status": "out-of-stock",
@@ -6600,9 +6600,9 @@
       "stockLevel": "재고 없음"
     },
     "251R14S6R8CV4T": {
-      "status": "out-of-stock",
-      "label": "재고 없음",
-      "stockLevel": "재고 없음"
+      "status": "in-stock",
+      "label": "재고 있음",
+      "stockLevel": "1,000+"
     },
     "251R14S7R5CV4T": {
       "status": "in-stock",
@@ -8290,9 +8290,9 @@
       "stockLevel": "재고 없음"
     },
     "3750BP14D0900T": {
-      "status": "out-of-stock",
-      "label": "재고 없음",
-      "stockLevel": "재고 없음"
+      "status": "unknown",
+      "label": "재고 확인 필요",
+      "stockLevel": ""
     },
     "38L722C": {
       "status": "out-of-stock",
@@ -11210,9 +11210,9 @@
       "stockLevel": "재고 없음"
     },
     "8052 - AIR CAPR": {
-      "status": "out-of-stock",
-      "label": "재고 없음",
-      "stockLevel": "재고 없음"
+      "status": "in-stock",
+      "label": "재고 있음",
+      "stockLevel": "1,000+"
     },
     "815T": {
       "status": "out-of-stock",
@@ -46372,7 +46372,7 @@
     "QSCP251Q0R9B1GV003T": {
       "status": "in-stock",
       "label": "재고 있음",
-      "stockLevel": "100+"
+      "stockLevel": "1,000+"
     },
     "QSCP251Q120J1GV003T": {
       "status": "in-stock",
@@ -47305,9 +47305,9 @@
       "stockLevel": "재고 없음"
     },
     "RC0805FR-0716KL": {
-      "status": "out-of-stock",
-      "label": "재고 없음",
-      "stockLevel": "재고 없음"
+      "status": "in-stock",
+      "label": "재고 있음",
+      "stockLevel": "1,000+"
     },
     "RC0805FR-07180KL": {
       "status": "in-stock",
@@ -47475,9 +47475,9 @@
       "stockLevel": "1,000+"
     },
     "RC0805FR-0736KL": {
-      "status": "out-of-stock",
-      "label": "재고 없음",
-      "stockLevel": "재고 없음"
+      "status": "in-stock",
+      "label": "재고 있음",
+      "stockLevel": "1,000+"
     },
     "RC0805FR-07390KL": {
       "status": "out-of-stock",
@@ -47625,9 +47625,9 @@
       "stockLevel": "재고 없음"
     },
     "RC0805FR-076K04L": {
-      "status": "out-of-stock",
-      "label": "재고 없음",
-      "stockLevel": "재고 없음"
+      "status": "in-stock",
+      "label": "재고 있음",
+      "stockLevel": "1,000+"
     },
     "RC0805FR-076K2": {
       "status": "out-of-stock",
@@ -47640,9 +47640,9 @@
       "stockLevel": "재고 없음"
     },
     "RC0805FR-076K8L": {
-      "status": "out-of-stock",
-      "label": "재고 없음",
-      "stockLevel": "재고 없음"
+      "status": "in-stock",
+      "label": "재고 있음",
+      "stockLevel": "1,000+"
     },
     "RC0805FR-0771K5L": {
       "status": "out-of-stock",
@@ -47675,9 +47675,9 @@
       "stockLevel": "재고 없음"
     },
     "RC0805FR-0791KL": {
-      "status": "out-of-stock",
-      "label": "재고 없음",
-      "stockLevel": "재고 없음"
+      "status": "in-stock",
+      "label": "재고 있음",
+      "stockLevel": "1,000+"
     },
     "RC0805FR-079K1L": {
       "status": "out-of-stock",
@@ -47740,9 +47740,9 @@
       "stockLevel": "재고 없음"
     },
     "RC1206FR-07200KL": {
-      "status": "out-of-stock",
-      "label": "재고 없음",
-      "stockLevel": "재고 없음"
+      "status": "in-stock",
+      "label": "재고 있음",
+      "stockLevel": "1,000+"
     },
     "RC1206FR-07200RL": {
       "status": "out-of-stock",
