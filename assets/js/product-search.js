@@ -889,7 +889,8 @@ import { groupStock } from './spec-facets-core.mjs?v=facets-20261217';
       const search = {
         inventoryData, showFacetResults, setApprovedFacets,
         showNormalSearch: () => renderSearch(false, true),
-        restoredFacets: restored.facets,
+        // A new search can cancel restoration while the facet files are loading.
+        get restoredFacets() { return restored.facets; },
         restorePosition() {
           if (!searchTerm || !indexPromise || searchIndexReady || searchIndexFailed) restorePosition();
         },
