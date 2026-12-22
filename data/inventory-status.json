@@ -1,6 +1,6 @@
 {
-  "updatedAt": "2026-12-21T23:00:06.442858+00:00",
-  "baseDate": "20261222",
+  "updatedAt": "2026-12-22T23:00:07.744639+00:00",
+  "baseDate": "20261223",
   "source": "ECOUNT",
   "totalPartNumbers": 13166,
   "items": {
@@ -14855,9 +14855,9 @@
       "stockLevel": "재고 없음"
     },
     "BF909R": {
-      "status": "out-of-stock",
-      "label": "재고 없음",
-      "stockLevel": "재고 없음"
+      "status": "in-stock",
+      "label": "재고 있음",
+      "stockLevel": "500+"
     },
     "BFCG-162W+": {
       "status": "out-of-stock",
@@ -38605,9 +38605,9 @@
       "stockLevel": "소량"
     },
     "LT5511EFE": {
-      "status": "out-of-stock",
-      "label": "재고 없음",
-      "stockLevel": "재고 없음"
+      "status": "in-stock",
+      "label": "재고 있음",
+      "stockLevel": "100+"
     },
     "LT5512EUF＃PBF": {
       "status": "out-of-stock",
@@ -46535,9 +46535,9 @@
       "stockLevel": "1,000+"
     },
     "QSCP251Q820J1GV001T": {
-      "status": "out-of-stock",
-      "label": "재고 없음",
-      "stockLevel": "재고 없음"
+      "status": "in-stock",
+      "label": "재고 있음",
+      "stockLevel": "1,000+"
     },
     "QSCP251Q8R2C1GV001T": {
       "status": "out-of-stock",
@@ -51355,9 +51355,9 @@
       "stockLevel": "재고 없음"
     },
     "SBB5089ZAE": {
-      "status": "out-of-stock",
-      "label": "재고 없음",
-      "stockLevel": "재고 없음"
+      "status": "in-stock",
+      "label": "재고 있음",
+      "stockLevel": "100+"
     },
     "SBR1040CTB": {
       "status": "out-of-stock",
@@ -55455,9 +55455,9 @@
       "stockLevel": "재고 없음"
     },
     "THVD8000DDFR": {
-      "status": "out-of-stock",
-      "label": "재고 없음",
-      "stockLevel": "재고 없음"
+      "status": "in-stock",
+      "label": "재고 있음",
+      "stockLevel": "소량"
     },
     "TI-SCB": {
       "status": "out-of-stock",
