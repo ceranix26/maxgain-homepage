@@ -305,6 +305,7 @@ import { groupStock, specKeys } from './spec-facets-core.mjs?v=specs-20261223';
     return key;
   }
   const specLabelsKo = {
+    type: '유형', function: '기능', protocol: '통신 규격', 'logic type': '논리 유형', 'amplifier type': '증폭기 유형',
     current: '표기 전류', 'listed voltage': '표기 전압', category: '분류', description: '제품 설명', source: '출처', dielectric: '유전체', 'temperature characteristic': '온도 특성',
     inductance: '인덕턴스', 'current rating': '정격전류', 'saturation current': '포화전류', dcr: '직류 저항', impedance: '임피던스',
     frequency: '주파수', bandwidth: '대역폭', 'insertion loss': '삽입손실', polarity: '극성', 'drain voltage': '드레인 전압',
@@ -318,8 +319,14 @@ import { groupStock, specKeys } from './spec-facets-core.mjs?v=specs-20261223';
     series: '시리즈', termination: '종단 처리', packaging: '포장'
   };
   function formatSpecRows(rows, partNumber) {
-    const order = ['size', 'resistance', 'capacitance', 'tolerance', 'frequency range', 'tcr', 'dielectric temp coefficient', 'power', 'voltage',
-      'operating-temperature', 'family', 'series', 'termination', 'packaging'];
+    const order = [
+      'size', 'case size eia', 'resistance', 'capacitance', 'inductance', 'impedance', 'tolerance',
+      'voltage', 'dielectric', 'temperature characteristic', 'temperature coefficient', 'dielectric temp coefficient',
+      'power', 'tcr', 'current rating', 'saturation current', 'current', 'dcr', 'frequency range', 'frequency',
+      'bandwidth', 'insertion loss', 'polarity', 'drain voltage', 'listed voltage', 'drain current', 'rds on',
+      'positions', 'pitch', 'connector type', 'mounting', 'package', 'supply voltage',
+      'operating-temperature', 'family', 'series', 'termination', 'packaging'
+    ];
     const secondary = /^(schedule b|itar|eccn|harmonization|country of origin|rohs compliance|reach|aec q200 qualified|part weight mg|packaged weight lb|product release date|lead time typical weeks|ncnr|marking|standard item|packaging qty|storage temp range|specification number)/;
     const capUnit = rows.find(([label]) => specKey(label) === 'cap unit of meas')?.[1];
     const explicitUnit = typeof capUnit === 'string' && /^(F|mF|uF|µF|μF|nF|pF)$/.test(capUnit.trim())
@@ -349,7 +356,7 @@ import { groupStock, specKeys } from './spec-facets-core.mjs?v=specs-20261223';
       formatted.push({ label: displayLabel, value: raw, key, position: formatted.length });
     }
     formatted.sort((a, b) => {
-      const rank = row => order.includes(row.key) ? order.indexOf(row.key) : secondary.test(row.key) ? 100 : 30;
+      const rank = row => order.includes(row.key) ? order.indexOf(row.key) : secondary.test(row.key) ? 100 : order.length;
       return rank(a) - rank(b) || a.position - b.position;
     });
     return {
