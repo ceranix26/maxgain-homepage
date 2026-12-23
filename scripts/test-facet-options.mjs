@@ -1,7 +1,7 @@
 // Run with node --test scripts/test-facet-options.mjs. Synthetic rows only.
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { applySelection, getStepOptions } from '../assets/js/spec-facets-core.mjs';
+import { applySelection, getStepOptions, specKeys, reviewedOptions } from '../assets/js/spec-facets-core.mjs';
 import { groupFamilies } from '../assets/js/spec-family-groups.mjs';
 
 const resistor = (size, value, tolerance) => ({
@@ -29,7 +29,7 @@ test('families always count all rows, even when a part has no optional specifica
   assert.deepEqual(counts(initial.family), {'Chip Resistor': 5, 'RF Filter': 4, EEPROM: 1});
   for (const selection of [{family: 'EEPROM'}, {family: 'unknown'}, {size: 'EIA-inch:0402'}]) {
     assert.deepEqual(getStepOptions(rows, selection), {
-      family: initial.family, size: [], value: [], tolerance: [], frequency: []
+      family: initial.family, ...Object.fromEntries(specKeys.map(k => [k, []]))
     });
   }
 });
@@ -76,4 +76,23 @@ test('browse groups preserve keys across languages and include new families once
   assert.equal(korean.at(-1).options.at(-1), families.at(-1));
   assert.equal(groupFamilies(families.slice(0, 2)).length, 2);
   assert.deepEqual(groupFamilies([]), []);
+});
+
+const spec = (label, raw_value, review_status = 'APPROVED') => ({label, raw_value, review_status});
+test('only unambiguous approved options are used; keep absolute tolerances separate', () => {
+  const extra = reviewedOptions([spec('Tolerance','±0.25pF'), spec('Voltage','50.0'), spec('Rated Voltage','50 VDC'),
+    spec('Dielectric','NP0/C0G'), spec('Current Rating','500mA','UNREVIEWED')]);
+  assert.equal(extra.toleranceLabel,'±0.25 pF');
+  assert.equal(extra.voltage,'50 V');
+  assert.equal(extra.dielectric,'C0G');
+  assert.equal(extra.current,undefined);
+  assert.equal(reviewedOptions([spec('Voltage','50'),spec('Rated Voltage','16V')]).voltage,undefined);
+});
+test('additional dimensions constrain each other and clear without hiding families', () => {
+  const parts = ['16V','50V'].map((volts,i) => ({family:'MLCC',...reviewedOptions([spec('Rated Voltage',volts),
+    spec('Dielectric',i ? 'X7R':'C0G')])}));
+  const selection = {family:'MLCC', voltage:'50 V'};
+  assert.deepEqual(applySelection(parts,selection),[parts[1]]);
+  assert.deepEqual(counts(getStepOptions(parts,selection).dielectric),{C0G:0,X7R:1});
+  assert.equal(getStepOptions(parts,selection).family[0].count,2);
 });

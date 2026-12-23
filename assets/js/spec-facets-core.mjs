@@ -259,7 +259,13 @@ export function joinApprovedFacets(inventory, index, { expectedKind } = {}) {
     if (!matched.length) { counts.noActiveInventoryMatch += 1; continue; }
     const f = item.facets;
     const quantity = f.capacitance || f.resistance;
+    const extra = reviewedOptions(item.supplemental_specs);
+    if (f.frequency && !extra.bandwidth && f.family.normalized === 'RF Filter') {
+      const span = Number(f.frequency.maxMHz) - Number(f.frequency.minMHz);
+      if (span > 0) extra.bandwidth = extra.bandwidthLabel = Number(span.toPrecision(10)) + ' MHz';
+    }
     rows.push({
+      ...extra,
       canonicalPartNumber,
       legacyPartNumbers,
       inventoryPartNumbers: matched.map(entry => entry.part),
@@ -269,8 +275,8 @@ export function joinApprovedFacets(inventory, index, { expectedKind } = {}) {
       sizeLabel: f.size?.normalized,
       value: quantity ? valueKey(quantity) : undefined,
       valueLabel: quantity ? formatQuantity(quantity) : undefined,
-      tolerance: f.tolerance ? toleranceKey(f.tolerance) : undefined,
-      toleranceLabel: f.tolerance ? formatTolerance(f.tolerance) : undefined,
+      tolerance: f.tolerance ? toleranceKey(f.tolerance) : extra.tolerance,
+      toleranceLabel: f.tolerance ? formatTolerance(f.tolerance) : extra.toleranceLabel,
       frequency: f.frequency ? frequencyKey(f.frequency) : undefined,
       frequencyLabel: f.frequency ? `${decimalText(f.frequency.minMHz)}–${decimalText(f.frequency.maxMHz)} MHz` : undefined,
       status: groupStock(matched.map(entry => entry.value)).status
@@ -306,7 +312,83 @@ function formatTolerance(field) {
     ? `±${plus}%` : `+${plus}% / -${minus}%`;
 }
 
-const specKeys = ['size', 'value', 'tolerance', 'frequency'];
+// Use the same reviewed supplemental evidence as product detail. Distinct electrical
+// properties (e.g. peak vs rated current) must not be merged into one dimension.
+export const extraFilters = {
+  voltage: ['정격전압', 'Rated voltage', 'Rated Voltage','Voltage'],
+  dielectric: ['유전체', 'Dielectric', 'Dielectric','Dielectric Temp Coefficient','Temperature Characteristic','Temperature Coefficient'],
+  power: ['정격전력', 'Rated power', 'Rated Power'],
+  tcr: ['저항 온도계수 (ppm/°C)', 'TCR (ppm/°C)', 'TCR'],
+  inductance: ['인덕턴스', 'Inductance', 'Inductance'],
+  supplyVoltage: ['공급전압', 'Supply voltage', 'Supply Voltage'],
+  listedVoltage: ['표기 전압', 'Listed voltage', 'Listed Voltage'],
+  listedCurrent: ['표기 전류', 'Listed current', 'Current'],
+  current: ['정격전류', 'Rated current', 'Current Rating'],
+  saturation: ['포화전류', 'Saturation current', 'Saturation Current'],
+  dcr: ['직류 저항', 'DC resistance', 'DCR'],
+  impedance: ['임피던스', 'Impedance', 'Impedance'],
+  testFrequency: ['주파수', 'Frequency', 'Frequency'],
+  bandwidth: ['대역폭', 'Bandwidth', 'Bandwidth'],
+  loss: ['삽입손실', 'Insertion loss', 'Insertion Loss'],
+  polarity: ['극성', 'Polarity', 'Polarity'],
+  drainVoltage: ['드레인 전압', 'Drain voltage', 'Drain Voltage'],
+  drainCurrent: ['드레인 전류', 'Drain current', 'Drain Current'],
+  rds: ['온저항', 'On resistance', 'Rds On'],
+  positions: ['핀 수', 'Positions', 'Positions'],
+  pitch: ['피치', 'Pitch', 'Pitch'],
+  connector: ['결합 방식', 'Connector type', 'Connector Type'],
+  mounting: ['실장 방식', 'Mounting', 'Mounting'],
+  packageCode: ['패키지', 'Package', 'Package']
+};
+
+function normalizeFilter(key, raw) {
+  const text = raw.trim().replace(/μ/g,'µ').replace(/(?<=\d)u(?=[HFA])/g,'µ');
+  if (!text || /^(?:-|none|n\/a|not specified)$/i.test(text)) return '';
+  if (key === 'voltage') {
+    const match = text.match(/^(\d+(?:\.\d+)?)\s*(?:V(?:DC)?)?$/i);
+    return match ? Number(match[1]) + ' V' : text;
+  }
+  if (key === 'dielectric') {
+    const codes = new Set((text.toUpperCase().match(/\b(?:C[0O]G|NP[0O]|X[4-9][A-Z]|Y5V|Z5U|U2J)\b/g) || [])
+      .map(s => /^(NP[0O]|COG)$/.test(s) ? 'C0G' : s));
+    return codes.size === 1 ? [...codes][0] : '';
+  }
+  if (key === 'impedance') {
+    const match = text.match(/^([\d.]+)\s*([kM]?)(?:Ω|Ohms?)(?: @ .*)?$/);
+    if (match && Number.isFinite(Number(match[1]))) return Number(match[1]) * ({k:1e3,M:1e6}[match[2]] || 1) + ' Ω';
+  }
+  if (key === 'positions' && /^\d+$/.test(text)) return Number(text) + 'P';
+  if (key === 'tcr') return text.replace(/\s*ppm(\/°C)?$/i,'');
+  if (key === 'polarity') return text.replace(/^([NP])(?:채널|-CH)?$/i,'$1-CH');
+  return text.replace(/^(-?\d*\.?\d+)\s*([pnumµkMG]?(?:Hz|[HAFWΩV]))$/, (_,n,u) => Number(n) + ' ' + u);
+}
+
+export function reviewedOptions(specs = []) {
+  const result = {};
+  const values = new Map();
+  for (const {label, raw_value, review_status} of specs) {
+    if (review_status !== 'APPROVED') continue;
+    if (!values.has(label)) values.set(label, new Set());
+    values.get(label).add(raw_value);
+  }
+  for (const [key, [, , ...fields]] of Object.entries(extraFilters)) {
+    const found = new Set(fields.flatMap(label => [...(values.get(label) || [])])
+      .map(raw => normalizeFilter(key, raw)).filter(Boolean));
+    if (found.size === 1) result[key] = result[key + 'Label'] = [...found][0];
+  }
+  const tolerances = values.get('Tolerance');
+  if (tolerances?.size === 1) {
+    const raw = [...tolerances][0].replace(/\s/g,'');
+    const m = raw.match(/^±(\d*\.?\d+)(pF|nH)$/);
+    if (m) {
+      result.tolerance = 'absolute:' + Number(m[1]) + m[2];
+      result.toleranceLabel = '±' + Number(m[1]) + ' ' + m[2];
+    }
+  }
+  return result;
+}
+
+export const specKeys = ['size', 'value', 'tolerance', 'frequency', ...Object.keys(extraFilters)];
 
 function matchesSpecs(row, selection, except) {
   return specKeys.every(key => key === except || !selection[key] || row[key] === selection[key]);

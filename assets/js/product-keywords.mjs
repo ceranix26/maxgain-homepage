@@ -1,7 +1,8 @@
-import { canonicalDecimal } from './spec-facets-core.mjs?v=facets-20261217';
+import { canonicalDecimal } from './spec-facets-core.mjs?v=specs-20261223';
 
 // Keep the original, approved family key for links and filtering in either language.
 const englishNames = new Map([
+  ['집적 회로(IC)', 'Integrated circuits (ICs)'], ['RF 및 무선', 'RF and wireless'],
   ['8 비트 마이크로컨트롤러 - MCU', '8-bit Microcontrollers - MCU'],
   ['감시 회로', 'Supervisory Circuits'],
   ['공통 모드 초크 / 필터', 'Common Mode Chokes / Filters'],
@@ -52,6 +53,7 @@ const englishNames = new Map([
 ]);
 
 const koreanNames = new Map([
+  ['Inductor', '인덕터'],
   ['Antenna', '안테나'],
   ['Chip Resistor', '칩 저항기'],
   ['Diplexer / Triplexer', '다이플렉서 / 트리플렉서'],

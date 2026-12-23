@@ -1,5 +1,5 @@
-import { createKeywordMatcher, familyLabel, packagingGuide } from './product-keywords.mjs?v=schott-20261217';
-import { groupStock } from './spec-facets-core.mjs?v=facets-20261217';
+import { createKeywordMatcher, familyLabel, packagingGuide } from './product-keywords.mjs?v=specs-20261223';
+import { groupStock, specKeys } from './spec-facets-core.mjs?v=specs-20261223';
 
 (() => {
   const $ = id => document.getElementById(id), keywordInput = $('keyword'), summary = $('searchSummary'), results = $('results'), featuredTrack = $('featuredTrack'), featuredViewport = $('featuredViewport');
@@ -15,7 +15,7 @@ import { groupStock } from './spec-facets-core.mjs?v=facets-20261217';
   const workspace = $('searchWorkspace');
   const narrowDetail = window.matchMedia('(max-width: 1049px)');
   const params = new URLSearchParams(location.search);
-  const linkedFacets = Object.fromEntries(['family', 'size', 'value', 'tolerance', 'frequency']
+  const linkedFacets = Object.fromEntries(['family', ...specKeys]
     .filter(key => params.has(key)).map(key => [key, params.get(key)]));
   const facetToggle = $('specFacetsTitle');
   const facetPanel = $('specPanel');
@@ -67,7 +67,7 @@ import { groupStock } from './spec-facets-core.mjs?v=facets-20261217';
     const activeCount = Object.keys(facetSelection).length;
     facetToggle.textContent = msg(facetToggle.dataset.ko, facetToggle.dataset.en) + (activeCount ? ` (${activeCount})` : '');
     const url = new URL(location.href);
-    for (const key of ['q', 'family', 'size', 'value', 'tolerance', 'frequency', 'limit', 'page', 'part', 'view', 'filters']) {
+    for (const key of ['q', 'family', ...specKeys, 'limit', 'page', 'part', 'view', 'filters']) {
       url.searchParams.delete(key);
     }
     if (searchTerm) url.searchParams.set('q', searchTerm);
@@ -297,7 +297,7 @@ import { groupStock } from './spec-facets-core.mjs?v=facets-20261217';
     if (/^(resistance|resistance value|저항값)$/.test(key)) return 'resistance';
     if (/^(capacitance|capacitance value|정전용량)$/.test(key)) return 'capacitance';
     if (/^(tolerance|허용오차|공차)$/.test(key)) return 'tolerance';
-    if (/^(tcr|temperature coefficient|temp coefficient)$/.test(key)) return 'tcr';
+    if (/^(tcr|temp coefficient)$/.test(key)) return 'tcr';
     if (/^(rated power|power rating)$/.test(key)) return 'power';
     if (/^(voltage|rated voltage)$/.test(key)) return 'voltage';
     if (/^(operating temp range|operating temperature)$/.test(key)) return 'operating-temperature';
@@ -305,6 +305,12 @@ import { groupStock } from './spec-facets-core.mjs?v=facets-20261217';
     return key;
   }
   const specLabelsKo = {
+    current: '표기 전류', 'listed voltage': '표기 전압', category: '분류', description: '제품 설명', source: '출처', dielectric: '유전체', 'temperature characteristic': '온도 특성',
+    inductance: '인덕턴스', 'current rating': '정격전류', 'saturation current': '포화전류', dcr: '직류 저항', impedance: '임피던스',
+    frequency: '주파수', bandwidth: '대역폭', 'insertion loss': '삽입손실', polarity: '극성', 'drain voltage': '드레인 전압',
+    'drain current': '드레인 전류', 'rds on': '온저항', positions: '핀 수', pitch: '피치', 'connector type': '결합 방식',
+    mounting: '실장 방식', package: '패키지', 'device package': '소자 패키지', 'supply voltage': '공급전압',
+    'case size eia': '크기 (EIA)', 'temperature coefficient': '온도계수',
     size: '크기', resistance: '저항값', capacitance: '정전용량', tolerance: '허용오차',
     'frequency range': '주파수 범위', tcr: '저항 온도계수',
     'dielectric temp coefficient': '유전체 온도 특성', voltage: '전압',
@@ -839,7 +845,7 @@ import { groupStock } from './spec-facets-core.mjs?v=facets-20261217';
     try {
       const modules = Promise.allSettled([
         import('./catalog-display-specs-ui.mjs?v=ux-20261216'),
-        import('./spec-facets-ui.mjs?v=facets-20261217')
+        import('./spec-facets-ui.mjs?v=specs-20261223')
       ]);
       const inventoryPromise = fetch('data/inventory-status.json').then(async response => {
         if (!response.ok) throw new Error(`HTTP ${response.status}`);

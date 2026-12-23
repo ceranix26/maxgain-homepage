@@ -1,13 +1,13 @@
 import { facets } from './catalog-parts.mjs?v=ux-20261216';
-import { applySelection, getStepOptions, joinApprovedFacets } from './spec-facets-core.mjs?v=facets-20261217';
-import { familyLabel, familyMatches, quantityMatches } from './product-keywords.mjs?v=facets-20261217';
-import { groupFamilies } from './spec-family-groups.mjs?v=facets-20261217';
+import { extraFilters, specKeys, applySelection, getStepOptions, joinApprovedFacets } from './spec-facets-core.mjs?v=specs-20261223';
+import { familyLabel, familyMatches, quantityMatches } from './product-keywords.mjs?v=specs-20261223';
+import { groupFamilies } from './spec-family-groups.mjs?v=specs-20261223';
 
 const status = document.getElementById('specFacetsStatus');
 const steps = document.getElementById('specFacetsSteps');
 const searchHint = document.getElementById('specFacetsSearchHint');
 const activeFilters = document.getElementById('specFacetsActive');
-const order = ['family', 'size', 'value', 'tolerance', 'frequency'];
+const order = ['family', ...specKeys];
 const selection = {};
 let ready;
 let rows = [];
@@ -248,7 +248,7 @@ function renderStep(key, label, options) {
   const grid = choicesGrid(key, label);
   const empty = element('p', 'spec-no-match');
   empty.setAttribute('role', 'status');
-  const pageSize = key === 'value' ? 9 : key === 'frequency' ? 12 : options.length;
+  const pageSize = key === 'value' ? 9 : key === 'frequency' ? 12 : 9;
   let limit = pageSize;
   const more = button('', () => {
     const index = grid.childElementCount;
@@ -267,7 +267,7 @@ function renderStep(key, label, options) {
     }
     const available = matches.filter(item => item.count);
     // Long lists only show possible values. Short lists keep the unavailable combinations in place.
-    const visible = options.length > pageSize ? available : matches;
+    const visible = options.length > pageSize ? available.slice() : matches;
     const selectedIndex = visible.findIndex(item => item.value === selection[key]);
     // Keep a selected value reachable without expanding hundreds of earlier entries.
     if (selectedIndex >= pageSize) visible.unshift(...visible.splice(selectedIndex, 1));
@@ -340,6 +340,7 @@ function renderDetails(options, count) {
     tolerance: message('허용오차', 'Tolerance'),
     frequency: message('주파수 범위', 'Frequency range')
   };
+  for (const [key, [ko, en]] of Object.entries(extraFilters)) labels[key] = message(ko, en);
   for (const [key, label] of Object.entries(labels)) {
     if (options[key].length) renderStep(key, label, options[key]);
   }

@@ -14,6 +14,7 @@ const categories = [
   ]],
   ['RF · 안테나', 'RF & antennas', [
     'RF Filter',
+    'RF 및 무선',
     'RF Balun',
     'RF Balun Filter',
     'RF Coupler',
@@ -25,6 +26,7 @@ const categories = [
   ['인덕터 · EMI', 'Inductors & EMI', [
     'RF 인덕터 - SMD',
     '파워 인덕터 - SMD',
+    'Inductor',
     '페라이트 비드',
     '공통 모드 초크 / 필터',
     'EMI Filter'
@@ -43,6 +45,8 @@ const categories = [
   ['반도체 · 메모리', 'Semiconductors & memory', [
     '8 비트 마이크로컨트롤러 - MCU',
     'EEPROM',
+    '집적 회로(IC)',
+    'MOSFET',
     'NOR 플래시',
     '로그 증폭기',
     '감시 회로',
