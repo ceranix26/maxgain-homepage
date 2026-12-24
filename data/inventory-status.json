@@ -1,6 +1,6 @@
 {
-  "updatedAt": "2026-12-23T23:00:07.649346+00:00",
-  "baseDate": "20261224",
+  "updatedAt": "2026-12-24T23:00:08.018968+00:00",
+  "baseDate": "20261225",
   "source": "ECOUNT",
   "totalPartNumbers": 13166,
   "items": {
@@ -16880,9 +16880,9 @@
       "stockLevel": "재고 없음"
     },
     "CC0402KRX7R7BB104": {
-      "status": "out-of-stock",
-      "label": "재고 없음",
-      "stockLevel": "재고 없음"
+      "status": "in-stock",
+      "label": "재고 있음",
+      "stockLevel": "1,000+"
     },
     "CC0402KRX7R8BB104": {
       "status": "out-of-stock",
@@ -17015,9 +17015,9 @@
       "stockLevel": "재고 없음"
     },
     "CC0603JRNP09BN101": {
-      "status": "out-of-stock",
-      "label": "재고 없음",
-      "stockLevel": "재고 없음"
+      "status": "in-stock",
+      "label": "재고 있음",
+      "stockLevel": "1,000+"
     },
     "CC0603JRNP09BN120": {
       "status": "out-of-stock",
@@ -44185,9 +44185,9 @@
       "stockLevel": "재고 없음"
     },
     "PBI11S": {
-      "status": "out-of-stock",
-      "label": "재고 없음",
-      "stockLevel": "재고 없음"
+      "status": "in-stock",
+      "label": "재고 있음",
+      "stockLevel": "소량"
     },
     "PBI41A": {
       "status": "out-of-stock",
@@ -45760,9 +45760,9 @@
       "stockLevel": "재고 없음"
     },
     "PW11A": {
-      "status": "out-of-stock",
-      "label": "재고 없음",
-      "stockLevel": "재고 없음"
+      "status": "in-stock",
+      "label": "재고 있음",
+      "stockLevel": "100+"
     },
     "PW125": {
       "status": "out-of-stock",
@@ -58555,14 +58555,14 @@
       "stockLevel": "재고 없음"
     },
     "WMR07D471KE2B3.5W": {
-      "status": "out-of-stock",
-      "label": "재고 없음",
-      "stockLevel": "재고 없음"
+      "status": "in-stock",
+      "label": "재고 있음",
+      "stockLevel": "1,000+"
     },
     "WMR14D471KE3B3.5WS": {
-      "status": "out-of-stock",
-      "label": "재고 없음",
-      "stockLevel": "재고 없음"
+      "status": "in-stock",
+      "label": "재고 있음",
+      "stockLevel": "1,000+"
     },
     "WNP 1T-0R27 J": {
       "status": "out-of-stock",
