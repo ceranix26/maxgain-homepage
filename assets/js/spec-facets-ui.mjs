@@ -1,7 +1,8 @@
+import {enrich} from './verified-filters.mjs?v=20261224';
 import { facets } from './catalog-parts.mjs?v=ux-20261216';
-import { extraFilters, specKeys, applySelection, getStepOptions, joinApprovedFacets } from './spec-facets-core.mjs?v=specs-20261223';
-import { familyLabel, familyMatches, quantityMatches } from './product-keywords.mjs?v=specs-20261223';
-import { groupFamilies } from './spec-family-groups.mjs?v=specs-20261223';
+import { extraFilters, specKeys, restoreFilters, applySelection, getStepOptions, joinApprovedFacets } from './spec-facets-core.mjs?v=20261224';
+import { familyLabel, familyMatches, quantityMatches } from './product-keywords.mjs?v=20261224';
+import { groupFamilies } from './spec-family-groups.mjs?v=20261224';
 
 const status = document.getElementById('specFacetsStatus');
 const steps = document.getElementById('specFacetsSteps');
@@ -85,7 +86,7 @@ function chooseFamily(value) {
 }
 
 function choose(key, option) {
-  if (!option.count) return;
+  if (!option.count && selection[key] !== option.value) return;
   if (selection[key] === option.value) delete selection[key];
   else selection[key] = option.value;
   if (key === 'value') {
@@ -95,6 +96,7 @@ function choose(key, option) {
   render();
   applyFilters();
   const list = steps.querySelector('[data-facet="' + key + '"]');
+  if (!list) return bringIntoView(steps.querySelector(".spec-family-heading"));
   const previous = [...list.querySelectorAll('button')].find(item => item.value === option.value);
   bringIntoView(previous || list.querySelector('[tabindex="0"]') || steps.querySelector('.spec-family-heading'));
 }
@@ -341,13 +343,34 @@ function renderDetails(options, count) {
     frequency: message('주파수 범위', 'Frequency range')
   };
   for (const [key, [ko, en]] of Object.entries(extraFilters)) labels[key] = message(ko, en);
+  if (selection.family==='페라이트 비드') labels.testFrequency=message('임피던스 측정 주파수','Impedance test frequency');
+  else if (options.testFrequency.some(o=>o.value.includes(' – '))) labels.testFrequency=message('표기 주파수 범위','Listed frequency range');
+  for (const o of options.voltageType) if (o.value==='—') o.label=message('미표기','Unspecified');
+  if (!count) {
+    const notice=element('div','spec-conflict');
+    notice.setAttribute('role','status');
+    notice.append(element('strong','',message('일치하는 품목이 없습니다. 조건을 해제해 보세요.','No matches. Remove a filter to continue.')));
+    for (const key of specKeys.filter(k=>selection[k])) {
+      const alternative={...selection};
+      delete alternative[key];
+      const n=applySelection(rows,alternative).length;
+      const label=labels[key]+' '+selection[key];
+      notice.append(button(message(label+' 해제 시 '+number(n)+'건','Remove '+label+' · '+number(n)+' results'),
+        ()=>choose(key,{value:selection[key]}),'spec-link'));
+    }
+    steps.append(notice);
+  }
+  if (options.span.length) steps.append(element('p','spec-span-note',message(
+    '계산 폭은 표시 범위의 최댓값과 최솟값 차이입니다. 제조사 명시 대역폭과 다를 수 있습니다.',
+    'Calculated span is the difference between frequency endpoints. It can differ from the specified bandwidth.')));
   for (const [key, label] of Object.entries(labels)) {
     if (options[key].length) renderStep(key, label, options[key]);
   }
 
   for (const key of order) {
     if (key === 'family' || !selection[key]) continue;
-    const option = options[key].find(item => item.value === selection[key]);
+    const option = options[key].find(item => item.value === selection[key]) || {label:selection[key],value:selection[key]};
+    if (key==='span') option.label=message('계산 폭 ','Span ')+option.label;
     const remove = button(option.label + ' ×', () => choose(key, option), 'spec-remove');
     remove.setAttribute('aria-label', message(option.label + ' 해제', 'Remove ' + option.label));
     activeFilters.append(remove);
@@ -359,6 +382,19 @@ function renderDetails(options, count) {
   }, 'spec-link');
   activeFilters.append(reset, button(message('결과 ' + number(count) + '건 보기 ↓', 'Show ' + number(count) + (count === 1 ? ' result ↓' : ' results ↓')),
     showResults, 'spec-facets-skip'));
+  if (activeFilters.querySelectorAll('.spec-remove').length>1) {
+    const toggle=button('',()=>{
+      activeFilters.classList.toggle('is-compact');
+      updateToggle();
+    },'spec-link spec-fold');
+    function updateToggle() {
+      const compact=activeFilters.classList.contains('is-compact');
+      toggle.textContent=compact ? message('조건 펼치기','Show filters') : message('접기','Collapse');
+      toggle.setAttribute('aria-expanded',String(!compact));
+    }
+    updateToggle();
+    activeFilters.prepend(toggle);
+  } else activeFilters.classList.remove('is-compact');
   activeFilters.hidden = false;
 }
 
@@ -412,22 +448,12 @@ export async function initializeFilters(search) {
     const index = await facets();
     const result = joinApprovedFacets(ready.inventoryData, index,
       { expectedKind: 'approved-catalog' });
+    await enrich(result.rows,index);
     rows = ready.setApprovedFacets(index, result.rows);
     state = 'ready';
-    let dropped = false;
-    for (const key of order) {
-      const value = ready.restoredFacets?.[key];
-      if (!value) continue;
-      const option = getStepOptions(rows, selection)[key].find(item => item.value === value && item.count > 0);
-      if (option) {
-        selection[key] = value;
-        if (key === 'value') valueQuery = option.label;
-      } else dropped = true;
-    }
+    Object.assign(selection,restoreFilters(ready.restoredFacets,rows));
+    if (selection.value) valueQuery=rows.find(r=>r.family===selection.family && r.value===selection.value)?.valueLabel||'';
     render();
-    if (dropped) status.textContent += message(
-      ' · 현재 목록에 없는 조건은 제외했습니다.',
-      ' · Filters unavailable in the current catalog were omitted.');
     if (ready.restoredFacets?.family) applyFilters(true);
     else ready.restorePosition();
   } catch (error) {

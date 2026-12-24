@@ -1,3 +1,4 @@
+import {electrical, conditions, rangeWidth, compareElectrical} from './electrical.mjs?v=20261224';
 // Approved public catalog consumer.
 const REVIEW_STATES = new Set(['APPROVED', 'UNREVIEWED', 'REJECTED']);
 const SIZE_SYSTEMS = new Set(['EIA-inch', 'metric', 'manufacturer-case']);
@@ -259,10 +260,10 @@ export function joinApprovedFacets(inventory, index, { expectedKind } = {}) {
     if (!matched.length) { counts.noActiveInventoryMatch += 1; continue; }
     const f = item.facets;
     const quantity = f.capacitance || f.resistance;
-    const extra = reviewedOptions(item.supplemental_specs);
-    if (f.frequency && !extra.bandwidth && f.family.normalized === 'RF Filter') {
-      const span = Number(f.frequency.maxMHz) - Number(f.frequency.minMHz);
-      if (span > 0) extra.bandwidth = extra.bandwidthLabel = Number(span.toPrecision(10)) + ' MHz';
+    const extra = reviewedOptions(item.supplemental_specs, f.family.normalized, item.manufacturer);
+    if (f.frequency && f.family.normalized === 'RF Filter') {
+      const span = rangeWidth(decimalText(f.frequency.minMHz),decimalText(f.frequency.maxMHz));
+      if (span) extra.span = extra.spanLabel = span;
     }
     rows.push({
       ...extra,
@@ -316,6 +317,7 @@ function formatTolerance(field) {
 // properties (e.g. peak vs rated current) must not be merged into one dimension.
 export const extraFilters = {
   voltage: ['정격전압', 'Rated voltage', 'Rated Voltage','Voltage'],
+  voltageType: ['전압 종류', 'Voltage type'],
   dielectric: ['유전체', 'Dielectric', 'Dielectric','Dielectric Temp Coefficient','Temperature Characteristic','Temperature Coefficient'],
   power: ['정격전력', 'Rated power', 'Rated Power'],
   tcr: ['저항 온도계수 (ppm/°C)', 'TCR (ppm/°C)', 'TCR'],
@@ -328,7 +330,8 @@ export const extraFilters = {
   dcr: ['직류 저항', 'DC resistance', 'DCR'],
   impedance: ['임피던스', 'Impedance', 'Impedance'],
   testFrequency: ['주파수', 'Frequency', 'Frequency'],
-  bandwidth: ['대역폭', 'Bandwidth', 'Bandwidth'],
+  bandwidth: ['명시 대역폭', 'Specified bandwidth', 'Bandwidth'],
+  span: ['주파수 범위 폭 (계산)', 'Frequency span (calculated)'],
   loss: ['삽입손실', 'Insertion loss', 'Insertion Loss'],
   polarity: ['극성', 'Polarity', 'Polarity'],
   drainVoltage: ['드레인 전압', 'Drain voltage', 'Drain Voltage'],
@@ -344,30 +347,38 @@ export const extraFilters = {
 function normalizeFilter(key, raw) {
   const text = raw.trim().replace(/μ/g,'µ').replace(/(?<=\d)u(?=[HFA])/g,'µ');
   if (!text || /^(?:-|none|n\/a|not specified)$/i.test(text)) return '';
-  if (key === 'voltage') {
-    const match = text.match(/^(\d+(?:\.\d+)?)\s*(?:V(?:DC)?)?$/i);
-    return match ? Number(match[1]) + ' V' : text;
+  if (key === 'span' && /^\d+(?:\.\d+)? MHz$/.test(text)) return text;
+  if (key === 'voltage' && /^\d+(?:\.\d+)?$/.test(text)) return electrical(key,text+'V');
+  if (key === 'impedance') return electrical(key,text.split('@')[0]);
+  if (key === 'testFrequency') {
+    const parts=text.split(/\s*[~–]\s*/);
+    if (parts.length===2) {
+      const endpoints=parts.map(v=>electrical(key,v));
+      if (endpoints.every(Boolean)) return endpoints.join(' – ');
+    }
+  }
+  if (['power','inductance','current','listedCurrent','saturation','voltage','dcr','loss','testFrequency','bandwidth','span'].includes(key)) {
+    return electrical(key,text);
   }
   if (key === 'dielectric') {
     const codes = new Set((text.toUpperCase().match(/\b(?:C[0O]G|NP[0O]|X[4-9][A-Z]|Y5V|Z5U|U2J)\b/g) || [])
       .map(s => /^(NP[0O]|COG)$/.test(s) ? 'C0G' : s));
     return codes.size === 1 ? [...codes][0] : '';
   }
-  if (key === 'impedance') {
-    const match = text.match(/^([\d.]+)\s*([kM]?)(?:Ω|Ohms?)(?: @ .*)?$/);
-    if (match && Number.isFinite(Number(match[1]))) return Number(match[1]) * ({k:1e3,M:1e6}[match[2]] || 1) + ' Ω';
-  }
   if (key === 'positions' && /^\d+$/.test(text)) return Number(text) + 'P';
-  if (key === 'tcr') return text.replace(/\s*ppm(\/°C)?$/i,'');
+  if (key === 'tcr') return text.replace(/\s*ppm(\/°C)?$/i,'').replace(/\s+/g,'')
+    .replace(/^(≤|<=)/,'≦').replace(/\+\/-/g,'±').replace(/~/g,'～');
   if (key === 'polarity') return text.replace(/^([NP])(?:채널|-CH)?$/i,'$1-CH');
   return text.replace(/^(-?\d*\.?\d+)\s*([pnumµkMG]?(?:Hz|[HAFWΩV]))$/, (_,n,u) => Number(n) + ' ' + u);
 }
 
-export function reviewedOptions(specs = []) {
+export function reviewedOptions(specs = [], family, manufacturer) {
   const result = {};
   const values = new Map();
   for (const {label, raw_value, review_status} of specs) {
     if (review_status !== 'APPROVED') continue;
+    if (manufacturer && ['Rated Voltage','Voltage'].includes(label) && /^\d+(?:\.\d+)?$/.test(raw_value.trim()) &&
+        !(label==='Voltage' && ['Johanson Technology','Johanson Dielectrics'].includes(manufacturer))) continue;
     if (!values.has(label)) values.set(label, new Set());
     values.get(label).add(raw_value);
   }
@@ -376,6 +387,16 @@ export function reviewedOptions(specs = []) {
       .map(raw => normalizeFilter(key, raw)).filter(Boolean));
     if (found.size === 1) result[key] = result[key + 'Label'] = [...found][0];
   }
+  const {measurement,voltageType,conflictingVoltage}=conditions(values,family);
+  if (measurement!==undefined) {
+    if (measurement) result.testFrequency=result.testFrequencyLabel=measurement;
+    else { delete result.testFrequency; delete result.testFrequencyLabel; }
+  }
+  if (conflictingVoltage) {
+    delete result.voltage;
+    delete result.voltageLabel;
+  }
+  if (result.voltage) result.voltageType=result.voltageTypeLabel=voltageType||'—';
   const tolerances = values.get('Tolerance');
   if (tolerances?.size === 1) {
     const raw = [...tolerances][0].replace(/\s/g,'');
@@ -414,13 +435,13 @@ function optionCounts(rows, key, selection) {
   for (const row of rows) {
     const value = row[key];
     if (!value) continue;
-    const entry = options.get(value) || { value, label: row[labelKey], count: 0 };
+    const entry = options.get(value) || { value, label: row[labelKey] ?? value, count: 0 };
     // Keep every option, but count only rows matching the other columns.
     if (!selection || matchesSpecs(row, selection, key)) entry.count += 1;
     options.set(value, entry);
   }
   return [...options.values()].sort((a, b) =>
-    (key === 'value' ? compareQuantityKeys(a.value, b.value) : null) ??
+    (key === 'value' ? compareQuantityKeys(a.value, b.value) : compareElectrical(a.value,b.value)) ??
     a.label.localeCompare(b.label, 'ko', { numeric: true }));
 }
 
@@ -429,4 +450,37 @@ export function getStepOptions(rows, selection = {}) {
   const familyRows = selection.family ? rows.filter(row => row.family === selection.family) : [];
   for (const key of specKeys) options[key] = optionCounts(familyRows, key, selection);
   return options;
+}
+
+// Never drop incompatible or unknown URL values. The user can remove them explicitly.
+export function restoreFilters(raw, rows) {
+  const selected={};
+  if (!raw?.family) return selected;
+  selected.family=raw.family;
+  const available=getStepOptions(rows,selected);
+  for (const key of specKeys) {
+    const value=raw[key];
+    if (!value) continue;
+    const normalized=normalizeFilter(key,value);
+    if (key==='bandwidth' && !raw.span && raw.family==='RF Filter' &&
+        !available.bandwidth.some(o=>o.value===normalized) && available.span.some(o=>o.value===normalized)) {
+      selected.span=normalized;
+      continue;
+    }
+    if (key==='voltage' && /[ad]c$/i.test(value)) {
+      const type=value.slice(-2).toUpperCase();
+      if (raw.voltageType && raw.voltageType!==type) { selected[key]=value; continue; }
+      selected.voltageType=type;
+    }
+    if (key==='impedance' && value.includes('@')) {
+      const hz=value.split('@').length===2 && electrical('testFrequency',value.split('@')[1]);
+      if (!hz || (raw.testFrequency && electrical('testFrequency',raw.testFrequency)!==hz)) {
+        selected[key]=value;
+        continue;
+      }
+      selected.testFrequency=hz;
+    }
+    selected[key]=available[key].some(o=>o.value===value) ? value : normalized||value;
+  }
+  return selected;
 }

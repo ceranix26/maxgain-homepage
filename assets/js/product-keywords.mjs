@@ -1,4 +1,5 @@
-import { canonicalDecimal } from './spec-facets-core.mjs?v=specs-20261223';
+import {electricalQuery} from './electrical.mjs?v=20261224';
+import { canonicalDecimal } from './spec-facets-core.mjs?v=20261224';
 
 // Keep the original, approved family key for links and filtering in either language.
 const englishNames = new Map([
@@ -155,6 +156,7 @@ function matchesQuantity(key, fields, row, specs) {
 }
 
 export function createKeywordMatcher(raw) {
+  const electricalMatch=electricalQuery(raw);
   const tokens = raw.normalize('NFKC').trim().split(/\s+/);
   const terms = [], quantities = [];
   for (let i = 0; i < tokens.length; i++) {
@@ -168,6 +170,7 @@ export function createKeywordMatcher(raw) {
   }
 
   return (fields, row, specifications = []) => {
+    if (electricalMatch?.(row)) return true;
     if (!quantities.every(key => matchesQuantity(key, fields, row, specifications))) return false;
     if (!terms.length) return true;
     const values = fields.slice();

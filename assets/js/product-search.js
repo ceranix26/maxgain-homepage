@@ -1,5 +1,6 @@
-import { createKeywordMatcher, familyLabel, packagingGuide } from './product-keywords.mjs?v=specs-20261223';
-import { groupStock, specKeys } from './spec-facets-core.mjs?v=specs-20261223';
+import { electricalQuery, electricalSelection } from './electrical.mjs?v=20261224';
+import { createKeywordMatcher, familyLabel, packagingGuide } from './product-keywords.mjs?v=20261224';
+import { groupStock, specKeys } from './spec-facets-core.mjs?v=20261224';
 
 (() => {
   const $ = id => document.getElementById(id), keywordInput = $('keyword'), summary = $('searchSummary'), results = $('results'), featuredTrack = $('featuredTrack'), featuredViewport = $('featuredViewport');
@@ -681,7 +682,33 @@ import { groupStock, specKeys } from './spec-facets-core.mjs?v=specs-20261223';
       : [];
     return [...item.searchTerms, meta.manufacturer, details.category, ...specs, ...meta.itemGroupCodes];
   }
+  // Keep ordinary text/part matches, but offer an exact electrical shortcut.
+  const shortcuts=document.createElement('div');
+  shortcuts.className='spec-shortcuts';
+  summary.after(shortcuts);
+  function renderShortcuts() {
+    shortcuts.replaceChildren();
+    const test=electricalQuery(searchTerm);
+    if (!test || !searchTerm) return;
+    const families=new Map();
+    for (const item of currentMatches) {
+      const facet=approvedFacetForItem(item);
+      if (!facet || facet.synthetic || !test(facet.row)) continue;
+      const {family}=facet.row;
+      families.set(family,(families.get(family)||0)+1);
+    }
+    if (!families.size) return;
+    const selection=electricalSelection(searchTerm);
+    shortcuts.append(msg('규격 일치','Exact specification')+' · '+Object.values(selection).join(' '));
+    for (const [family,count] of families) {
+      const link=document.createElement('a');
+      link.href='/product-search?'+new URLSearchParams({family,...selection});
+      link.textContent=localizedFamily(family)+' ('+count+')';
+      shortcuts.append(link);
+    }
+  }
   function renderMatchedResults() {
+    renderShortcuts();
     const total = currentMatches.length;
     const pageCount = Math.max(1, Math.ceil(total / pageSize));
     currentPage = Math.min(currentPage, pageCount);
@@ -759,7 +786,7 @@ import { groupStock, specKeys } from './spec-facets-core.mjs?v=specs-20261223';
   function showFacetResults(rows, conditions = {}, restore = false) {
     hideSourcingInquiry();
     searchTerm = keywordInput.value = '';
-    if (!restore) toggleFacets(true);
+    if (!restore || !rows.length) toggleFacets(true);
     facetSelection = { ...conditions };
     const exactInventoryKeys = new Set(rows.flatMap(row => row.inventoryPartNumbers));
     currentMatches = inventoryItems.filter(item => item.inventoryPartNumbers.some(part => exactInventoryKeys.has(part)));
@@ -769,6 +796,7 @@ import { groupStock, specKeys } from './spec-facets-core.mjs?v=specs-20261223';
     if (restore) restorePosition();
   }
   function renderSearch(preserveSelection = false, keepFilters = false) {
+    shortcuts.replaceChildren();
     hideSourcingInquiry();
     if (!preserveSelection) {
       if (searchIndexFailed && loadDisplay) {
@@ -852,7 +880,7 @@ import { groupStock, specKeys } from './spec-facets-core.mjs?v=specs-20261223';
     try {
       const modules = Promise.allSettled([
         import('./catalog-display-specs-ui.mjs?v=ux-20261216'),
-        import('./spec-facets-ui.mjs?v=specs-20261223')
+        import('./spec-facets-ui.mjs?v=20261224')
       ]);
       const inventoryPromise = fetch('data/inventory-status.json').then(async response => {
         if (!response.ok) throw new Error(`HTTP ${response.status}`);
