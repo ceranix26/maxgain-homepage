@@ -1,0 +1,27 @@
+.part-directory .part-trail { margin:0 0 16px; font-size:14px; color:#587187 }
+.part-directory h1 { margin:6px 0 12px; line-height:1.23; font-size:clamp(23px,3vw,34px); letter-spacing:-.02em }
+.part-directory h2 { border-top:2px solid #275585; margin:22px 0 12px; padding:10px 12px; font-size:18px; background:var(--bar) }
+.part-directory p { line-height:1.7; margin:10px 0 16px }
+.part-directory .part-maker { color:var(--orange); margin:0; font-weight:700 }
+.part-directory a { color:#154f85; text-underline-offset:3px }
+.part-directory a:hover,.part-directory a:focus-visible { text-decoration:underline }
+.part-groups { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); border-left:1px solid var(--rule); border-top:1px solid var(--rule) }
+.part-groups a { padding:13px; font-size:15px; font-weight:700; border-right:1px solid var(--rule); border-bottom:1px solid var(--rule) }
+.part-groups a:hover { background:#f3f8fc }
+.part-groups small { display:block; color:#485e70; font-size:13px; font-weight:400; margin-top:4px }
+.part-tags,.part-pager,.part-actions { display:flex; gap:6px; margin:14px 0; flex-wrap:wrap }
+.part-tags a,.part-pager a,.part-pager strong,.part-actions a { padding:10px 12px; border:1px solid var(--rule); background:#f3f8fc }
+.part-actions a,.part-pager strong { background:#174b7e; color:white; font-weight:700 }
+.part-actions a:last-child { background:#a84600 }
+.part-directory details { border-bottom:1px solid var(--rule); padding:12px 0 }
+.part-directory summary { cursor:pointer; font-size:16px; font-weight:700; line-height:1.6 }
+.part-directory details p { margin:6px 0; color:#405769 }
+.part-specs { border-top:2px solid #255582; margin:18px 0 }
+.part-specs div { display:grid; grid-template-columns:36% 1fr; border-bottom:1px solid var(--rule) }
+.part-specs dt,.part-specs dd { margin:0; padding:10px; font-size:15px }
+.part-specs dt { background:#edf4fa; font-weight:600 }
+@media(max-width:650px) {
+  .part-groups { grid-template-columns:1fr }
+  .part-tags a,.part-pager a,.part-actions a { min-height:44px }
+  .part-specs div { grid-template-columns:43% 1fr }
+}

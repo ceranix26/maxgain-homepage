@@ -1,1 +1,2 @@
 Sitemap: https://www.maxgain.co.kr/sitemap.xml
+Sitemap: https://www.maxgain.co.kr/parts/sitemap.xml

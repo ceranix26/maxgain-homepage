@@ -6,7 +6,9 @@
   "scripts": {
     "test": "echo \"Error: no test specified\" && exit 1",
     "deploy": "wrangler deploy",
-    "preview": "wrangler dev"
+    "preview": "wrangler dev",
+    "build:parts": "node scripts/build-part-pages.mjs",
+    "postinstall": "node scripts/build-part-pages.mjs --ci"
   },
   "repository": {
     "type": "git",

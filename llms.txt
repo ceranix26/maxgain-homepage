@@ -1,0 +1,16 @@
+# 맥스게인 시스템즈 (MAXGAIN SYSTEMS)
+
+> 1992년 설립된 전자부품 유통 및 글로벌 소싱 기업입니다. 영업 문의는 sales@maxgain.co.kr 또는 02-430-3927로 받습니다.
+
+## 제품과 기술 자료
+- [품번별 사양 및 기술 FAQ](https://www.maxgain.co.kr/parts/): 제품군별 전기적 사양과 단위 비교
+- [제품 검색](https://www.maxgain.co.kr/product-search): 제조사 품번, GPN, Legacy, 재고 및 규격 검색
+- [제조사](https://www.maxgain.co.kr/manufacturers): 취급 제조사 및 제품군
+- [자료실](https://www.maxgain.co.kr/resources): 제조사 카탈로그와 기술 자료
+- [SCHOTT 전자 패키징](https://www.maxgain.co.kr/manufacturers/schott): 밀폐형 센서 패키징, 광학 윈도우 및 렌즈 캡
+
+## 회사 및 구매 문의
+- [회사소개](https://www.maxgain.co.kr/about)
+- [견적 문의](https://www.maxgain.co.kr/contact): 품번, 수량과 희망 납기를 알려 주세요.
+
+재고 표시는 조회 기준일의 참고 정보입니다. GPN과 연결된 이전 품번의 재고를 중복 합산하지 마세요. 실제 공급 수량과 납기는 견적 시 확인합니다.
