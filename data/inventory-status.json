@@ -1,6 +1,6 @@
 {
-  "updatedAt": "2026-12-25T23:00:06.690370+00:00",
-  "baseDate": "20261226",
+  "updatedAt": "2026-12-26T23:00:08.305144+00:00",
+  "baseDate": "20261227",
   "source": "ECOUNT",
   "totalPartNumbers": 13166,
   "items": {
@@ -6550,9 +6550,9 @@
       "stockLevel": "1,000+"
     },
     "251R14S4R3BV4T": {
-      "status": "in-stock",
-      "label": "재고 있음",
-      "stockLevel": "1,000+"
+      "status": "out-of-stock",
+      "label": "재고 없음",
+      "stockLevel": "재고 없음"
     },
     "251R14S4R7BV4T": {
       "status": "in-stock",
@@ -6990,9 +6990,9 @@
       "stockLevel": "재고 없음"
     },
     "251R15S560JV4E": {
-      "status": "in-stock",
-      "label": "재고 있음",
-      "stockLevel": "1,000+"
+      "status": "unknown",
+      "label": "재고 확인 필요",
+      "stockLevel": ""
     },
     "251R15S560JV6E": {
       "status": "in-stock",
@@ -8315,9 +8315,9 @@
       "stockLevel": "소량"
     },
     "3960BP39A1584E": {
-      "status": "in-stock",
-      "label": "재고 있음",
-      "stockLevel": "1,000+"
+      "status": "out-of-stock",
+      "label": "재고 없음",
+      "stockLevel": "재고 없음"
     },
     "3BB4ST02": {
       "status": "out-of-stock",
@@ -9755,9 +9755,9 @@
       "stockLevel": "1,000+"
     },
     "501S42E3R6BV4E": {
-      "status": "in-stock",
-      "label": "재고 있음",
-      "stockLevel": "1,000+"
+      "status": "unknown",
+      "label": "재고 확인 필요",
+      "stockLevel": ""
     },
     "501S42E3R6CV3E": {
       "status": "out-of-stock",
@@ -9855,9 +9855,9 @@
       "stockLevel": "1,000+"
     },
     "501S42E5R1CV4E": {
-      "status": "in-stock",
-      "label": "재고 있음",
-      "stockLevel": "1,000+"
+      "status": "unknown",
+      "label": "재고 확인 필요",
+      "stockLevel": ""
     },
     "501S42E5R6BV4E": {
       "status": "out-of-stock",
@@ -57905,9 +57905,9 @@
       "stockLevel": "1,000+"
     },
     "VPDD102G470J1GV001E": {
-      "status": "in-stock",
-      "label": "재고 있음",
-      "stockLevel": "1,000+"
+      "status": "unknown",
+      "label": "재고 확인 필요",
+      "stockLevel": ""
     },
     "VS-12CWQ10FNPBF": {
       "status": "out-of-stock",
