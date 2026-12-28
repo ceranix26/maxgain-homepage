@@ -84,7 +84,7 @@ html { background:#e6edf2; scroll-padding-top:12px }
 #makerToggle { display:none }
 #makerPanel { display:flex; flex-direction:column; background:white }
 #makerPanel h2 { background:var(--bar); padding:0 14px; line-height:44px; border-bottom:1px solid var(--rule) }
-.maker-rows { flex:1; display:grid; grid-template-rows:repeat(8,1fr) }
+.maker-rows { flex:1; display:grid; grid-auto-rows:1fr }
 .maker-rows a,.support,.call { position:relative; padding:0 14px; border-bottom:1px solid #d2dfe9; min-height:42px }
 .maker-rows a { font-size:13px; font-weight:600; gap:7px }
 .maker-rows img { order:1; flex:1; min-width:32px; height:29px; width:0; object-fit:contain; object-position:right; opacity:.30; pointer-events:none }
@@ -98,13 +98,13 @@ html { background:#e6edf2; scroll-padding-top:12px }
     #makerToggle { display:flex }
     #makerPanel { display:none }
     #makerPanel.open { display:flex }
-    .maker-rows { grid-template-columns:1fr 1fr; grid-template-rows:repeat(4,1fr) }
+    .maker-rows { grid-template-columns:1fr 1fr; grid-auto-rows:1fr }
     .maker-rows a { border-right:1px solid #dae3ea; padding:0 9px; font-size:13px; min-height:46px }
     #makerPanel h2 a::after { content:"　›" }
     .call { min-height:46px }
 }
 @media(max-width:600px) {
-    .maker-rows { grid-template-columns:1fr; grid-template-rows:repeat(8,1fr) }
+    .maker-rows { grid-template-columns:1fr; grid-auto-rows:1fr }
 }
 @media (min-width:1121px) {
     #makerPanel h2 { line-height:clamp(37px,2.85vw,52px) }

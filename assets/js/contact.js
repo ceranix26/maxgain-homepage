@@ -32,7 +32,8 @@
     const manufacturerNames = {
         'johanson-technology': 'Johanson Technology', 'johanson-dielectrics': 'Johanson Dielectrics',
         'crystal-optech': 'Crystal-Optech', mentech: 'Mentech', viking: 'Viking',
-        schott: 'SCHOTT', 'sjm-prewell': 'SJM Prewell', sumida: 'SUMIDA'
+        schott: 'SCHOTT', 'sjm-prewell': 'SJM Prewell', sumida: 'SUMIDA',
+        itf: 'ITF', sanland: 'SANLAND'
     };
     const manufacturerPath = /^\/manufacturers\/([a-z-]+)(?:\/([a-z0-9-]+))?$/.exec(source);
     const manufacturer = !partNumber && ['product', 'quotation'].includes(mode) &&

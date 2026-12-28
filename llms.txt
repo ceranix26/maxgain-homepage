@@ -7,6 +7,8 @@
 - [제품 검색](https://www.maxgain.co.kr/product-search): 제조사 품번, GPN, Legacy, 재고 및 규격 검색
 - [제조사](https://www.maxgain.co.kr/manufacturers): 취급 제조사 및 제품군
 - [자료실](https://www.maxgain.co.kr/resources): 제조사 카탈로그와 기술 자료
+- [ITF](https://www.maxgain.co.kr/manufacturers/itf): SAW 필터·공진기와 세라믹 필터
+- [SANLAND](https://www.maxgain.co.kr/manufacturers/sanland): RF 증폭기와 광통신 모듈
 - [SCHOTT 전자 패키징](https://www.maxgain.co.kr/manufacturers/schott): 밀폐형 센서 패키징, 광학 윈도우 및 렌즈 캡
 
 ## 회사 및 구매 문의

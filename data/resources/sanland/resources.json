@@ -1,0 +1,56 @@
+{
+  "items": [
+    {
+      "manufacturer": "SANLAND",
+      "title": "MMIC 증폭기",
+      "titleEn": "MMIC amplifiers",
+      "type": "Product Guide",
+      "description": "저잡음 증폭기, RF 이득 블록과 가변 이득 증폭기를 용도에 맞게 선택할 수 있습니다.",
+      "descriptionEn": "Choose from low-noise amplifiers, RF gain blocks and variable-gain amplifiers.",
+      "file": "https://www.sanlandtech.com/mmic-amplifier",
+      "fileEn": "https://www.sanlandtech.com/mmic-amplifier",
+      "external": true,
+      "buttonLabel": "공식 자료 보기 ↗",
+      "buttonLabelEn": "View official resource ↗"
+    },
+    {
+      "manufacturer": "SANLAND",
+      "title": "CATV 하이브리드 증폭 모듈",
+      "titleEn": "CATV hybrid amplifier modules",
+      "type": "Product Guide",
+      "description": "케이블 TV 분배망에서 동축 케이블을 따라 약해진 RF 신호를 증폭합니다.",
+      "descriptionEn": "Boost RF signals to compensate for coaxial cable loss in cable TV networks.",
+      "file": "https://www.sanlandtech.com/catv-hybrid-amplifier-module",
+      "fileEn": "https://www.sanlandtech.com/catv-hybrid-amplifier-module",
+      "external": true,
+      "buttonLabel": "공식 자료 보기 ↗",
+      "buttonLabelEn": "View official resource ↗"
+    },
+    {
+      "manufacturer": "SANLAND",
+      "title": "광수신 모듈",
+      "titleEn": "Optical receiver modules",
+      "type": "Product Guide",
+      "description": "광섬유로 전달된 광신호를 전기 신호로 변환합니다.",
+      "descriptionEn": "Convert optical signals received over fiber into electrical signals.",
+      "file": "https://www.sanlandtech.com/optical-receiver-modules",
+      "fileEn": "https://www.sanlandtech.com/optical-receiver-modules",
+      "external": true,
+      "buttonLabel": "공식 자료 보기 ↗",
+      "buttonLabelEn": "View official resource ↗"
+    },
+    {
+      "manufacturer": "SANLAND",
+      "title": "RF 광전송 장비",
+      "titleEn": "RF over fiber",
+      "type": "Product Guide",
+      "description": "RF 신호를 광신호로 변환해 광섬유를 통해 전송합니다.",
+      "descriptionEn": "Carry RF signals over optical fiber using optical transmitters and receivers.",
+      "file": "https://www.sanlandtech.com/rfof-up-to-6ghz",
+      "fileEn": "https://www.sanlandtech.com/rfof-up-to-6ghz",
+      "external": true,
+      "buttonLabel": "공식 자료 보기 ↗",
+      "buttonLabelEn": "View official resource ↗"
+    }
+  ]
+}
