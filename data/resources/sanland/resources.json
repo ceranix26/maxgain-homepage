@@ -10,8 +10,8 @@
       "file": "/manufacturers/sanland/mmic-amplifiers",
       "fileEn": "/manufacturers/sanland/mmic-amplifiers",
       "external": false,
-      "buttonLabel": "상세 사양 보기 →",
-      "buttonLabelEn": "View specifications →"
+      "buttonLabel": "제품 목록 29건 보기 →",
+      "buttonLabelEn": "View 29 listings →"
     },
     {
       "manufacturer": "SANLAND",
@@ -23,8 +23,8 @@
       "file": "/manufacturers/sanland/catv-hybrid",
       "fileEn": "/manufacturers/sanland/catv-hybrid",
       "external": false,
-      "buttonLabel": "상세 사양 보기 →",
-      "buttonLabelEn": "View specifications →"
+      "buttonLabel": "제품 목록 59건 보기 →",
+      "buttonLabelEn": "View 59 listings →"
     },
     {
       "manufacturer": "SANLAND",
@@ -36,8 +36,8 @@
       "file": "/manufacturers/sanland/optical-receivers",
       "fileEn": "/manufacturers/sanland/optical-receivers",
       "external": false,
-      "buttonLabel": "상세 사양 보기 →",
-      "buttonLabelEn": "View specifications →"
+      "buttonLabel": "제품 목록 10건 보기 →",
+      "buttonLabelEn": "View 10 listings →"
     },
     {
       "manufacturer": "SANLAND",
@@ -49,8 +49,21 @@
       "file": "/manufacturers/sanland/rf-over-fiber",
       "fileEn": "/manufacturers/sanland/rf-over-fiber",
       "external": false,
-      "buttonLabel": "상세 사양 보기 →",
-      "buttonLabelEn": "View specifications →"
+      "buttonLabel": "제품 목록 3건 보기 →",
+      "buttonLabelEn": "View 3 listings →"
+    },
+    {
+      "manufacturer": "SANLAND",
+      "title": "광가입자망·광부품",
+      "titleEn": "Fiber access and components",
+      "type": "Product Guide",
+      "description": "광가입자망용 수신기, RFoG 노드, 다이플렉스 필터와 광부품을 비교합니다.",
+      "descriptionEn": "Compare access receivers, RFoG nodes, diplex filters and fiber components.",
+      "file": "/manufacturers/sanland/fiber-access",
+      "fileEn": "/manufacturers/sanland/fiber-access",
+      "external": false,
+      "buttonLabel": "제품 목록 41건 보기 →",
+      "buttonLabelEn": "View 41 listings →"
     }
   ]
 }

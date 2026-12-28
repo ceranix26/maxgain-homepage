@@ -7,3 +7,25 @@
 @media (max-width: 680px) {
     .maker-comparison :is(th, td) { padding: 10px 8px; font-size: 13px }
 }
+.guide-filters:not([hidden]) { display:flex; flex-wrap:wrap; align-items:end; gap:10px; margin:16px 0; padding:14px; background:#edf4fa; border:1px solid #cedde9 }
+.guide-filters label { flex:1 1 100px; min-width:0; font-size:13px; font-weight:600; color:#163c60 }
+.guide-filters label:first-child { flex:2 1 170px }
+.guide-filters :is(input,select,button) { display:block; width:100%; margin-top:4px; height:40px; padding:0 8px; border:1px solid #a6bbcf; background:white; font:inherit; font-size:15px; color:#143656 }
+.guide-filters button { width:auto; padding:0 16px; background:#214b76; color:white; cursor:pointer }
+.guide-filters output { line-height:40px; color:#143656; font-weight:bold }
+.guide-group h3 { margin-top:24px; color:#173a60 }
+.guide-group .maker-comparison { max-height:65vh }
+.guide-group thead th { position:sticky; top:0; z-index:2; background:#dbeaf6 }
+.guide-group thead th:first-child { left:0; z-index:3 }
+.guide-group thead button { padding:0; font:inherit; background:none; color:inherit; border:none; cursor:pointer }
+.guide-group thead button::after { content:" ↕"; color:#516c88 }
+.guide-group [aria-sort=ascending] button::after { content:" ↑" }
+.guide-group [aria-sort=descending] button::after { content:" ↓" }
+.guide-group .maker-comparison th:first-child { max-width:36vw; white-space:normal; overflow-wrap:anywhere }
+.guide-group .maker-comparison th:first-child a { display:block; white-space:normal; text-decoration:underline; text-underline-offset:3px }
+.guide-group .maker-comparison td { max-width:290px; white-space:normal; min-width:85px }
+.guide-group .maker-comparison tr[hidden] { display:none }
+@media (max-width: 680px) {
+  .guide-filters label, .guide-filters label:first-child { flex:1 1 42% }
+  .guide-filters :is(input, select) { font-size:16px }
+}

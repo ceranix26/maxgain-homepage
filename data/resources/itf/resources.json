@@ -10,8 +10,8 @@
       "file": "/manufacturers/itf/saw-if",
       "fileEn": "/manufacturers/itf/saw-if",
       "external": false,
-      "buttonLabel": "상세 사양 보기 →",
-      "buttonLabelEn": "View specifications →"
+      "buttonLabel": "제품 목록 892건 보기 →",
+      "buttonLabelEn": "View 892 listings →"
     },
     {
       "manufacturer": "ITF",
@@ -23,8 +23,8 @@
       "file": "/manufacturers/itf/saw-rf",
       "fileEn": "/manufacturers/itf/saw-rf",
       "external": false,
-      "buttonLabel": "상세 사양 보기 →",
-      "buttonLabelEn": "View specifications →"
+      "buttonLabel": "제품 목록 189건 보기 →",
+      "buttonLabelEn": "View 189 listings →"
     },
     {
       "manufacturer": "ITF",
@@ -36,21 +36,21 @@
       "file": "/manufacturers/itf/saw-resonators",
       "fileEn": "/manufacturers/itf/saw-resonators",
       "external": false,
-      "buttonLabel": "상세 사양 보기 →",
-      "buttonLabelEn": "View specifications →"
+      "buttonLabel": "제품 목록 15건 보기 →",
+      "buttonLabelEn": "View 15 listings →"
     },
     {
       "manufacturer": "ITF",
       "title": "세라믹 필터",
       "titleEn": "Ceramic filters",
       "type": "Product Guide",
-      "description": "모노블록 필터와 도파관 필터의 주파수 특성과 외형 치수를 비교할 수 있습니다.",
-      "descriptionEn": "Compare frequency response and dimensions for monoblock and waveguide filters.",
+      "description": "유전체 공진기 필터와 듀플렉서의 주파수와 외형 치수를 비교합니다.",
+      "descriptionEn": "Compare the frequencies and dimensions of DR filters and duplexers.",
       "file": "/manufacturers/itf/ceramic-filters",
       "fileEn": "/manufacturers/itf/ceramic-filters",
       "external": false,
-      "buttonLabel": "상세 사양 보기 →",
-      "buttonLabelEn": "View specifications →"
+      "buttonLabel": "제품 목록 52건 보기 →",
+      "buttonLabelEn": "View 52 listings →"
     }
   ]
 }

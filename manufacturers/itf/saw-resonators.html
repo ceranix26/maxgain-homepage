@@ -9,7 +9,8 @@
     <link rel="stylesheet" href="/assets/css/manufacturer-detail.css">
     <link rel="stylesheet" href="/assets/css/manufacturer-unified.css">
     <link rel="canonical" href="https://www.maxgain.co.kr/manufacturers/itf/saw-resonators">
-    <link rel="stylesheet" href="/assets/css/maker-guide.css">
+    <link rel="stylesheet" href="/assets/css/maker-guide.css?v=catalog1">
+    <script defer src="/assets/js/maker-guide.js"></script>
     <link rel="stylesheet" href="/assets/css/catalog-shell.css?v=makers2">
     <link rel="stylesheet" href="/assets/css/catalog-pages.css?v=sidebar1">
     <meta property="og:type" content="website">
@@ -88,18 +89,30 @@
         </section>
         <section class="section">
             <div class="container">
-                <h2 class="title" id="guide-title" data-ko="대표 사양 비교" data-en="Specification comparison">대표 사양 비교</h2>
+                <h2 class="title" id="guide-title" data-ko="제품 목록 · 15건" data-en="Product list · 15">제품 목록 · 15건</h2>
+                <form class="guide-filters" hidden><label><span data-ko="품번·키워드" data-en="Part or keyword">품번·키워드</span><input type="search" name="keyword" autocomplete="off"></label><label><span data-ko="최소 MHz" data-en="Min MHz">최소 MHz</span><input name="low" type="number" min="0" step="any" inputmode="decimal"></label><label><span data-ko="최대 MHz" data-en="Max MHz">최대 MHz</span><input name="high" type="number" min="0" step="any" inputmode="decimal"></label><button type="reset" data-ko="초기화" data-en="Reset">초기화</button><output aria-live="polite">15 / 15</output></form>
+<p class="guide-empty" hidden data-ko="일치하는 제품이 없습니다. 검색 조건을 줄이거나 초기화해 주세요." data-en="No matches. Remove a filter or reset your search.">일치하는 제품이 없습니다. 검색 조건을 줄이거나 초기화해 주세요.</p>
+                <div class="guide-group">
                 <div class="maker-comparison" tabindex="0" role="region" aria-labelledby="guide-title">
-                    <table aria-labelledby="guide-title">
-                    <thead><tr><th scope="col" data-ko="품번" data-en="Part number">품번</th><th scope="col" data-ko="공진 주파수" data-en="Resonant frequency">공진 주파수</th><th scope="col" data-ko="삽입손실" data-en="Insertion loss">삽입손실</th><th scope="col" data-ko="패키지" data-en="Package">패키지</th></tr></thead>
-                    <tbody>
-                        <tr><th scope="row">R39001</th><td>390 MHz</td><td>1.5 dB</td><td>S3838</td></tr>
-                        <tr><th scope="row">R43341</th><td>433.42 MHz</td><td>1.5 dB</td><td>S5050</td></tr>
-                        <tr><th scope="row">R43391</th><td>433.92 MHz</td><td>1.5 dB</td><td>S5050</td></tr>
-                    </tbody>
-                    </table>
-                </div>
-                <p class="source-note" data-ko="제조사 공개 자료 기준입니다. 재고와 납기는 별도로 문의해 주세요." data-en="Based on manufacturer specifications. Contact us for stock and lead times.">제조사 공개 자료 기준입니다. 재고와 납기는 별도로 문의해 주세요.</p>
+                    <table aria-label="SAW resonators"><thead><tr><th scope="col"><span data-ko="품번" data-en="Part No.">품번</span></th><th scope="col"><span data-ko="종류" data-en="Type">종류</span></th><th scope="col"><span data-ko="주파수 (MHz)" data-en="Frequency (MHz)">주파수 (MHz)</span></th><th scope="col"><span data-ko="삽입손실 (dB)" data-en="I.L. (dB)">삽입손실 (dB)</span></th><th scope="col"><span data-ko="패키지" data-en="Package">패키지</span></th></tr></thead><tbody>
+                        <tr><th scope="row"><a class="link" href="/contact?mode=product&amp;partNumber=ITF+R30381">R30381</a></th><td>Resonators</td><td>303.875</td><td>1.5</td><td>S5050</td></tr>
+                        <tr><th scope="row"><a class="link" href="/contact?mode=product&amp;partNumber=ITF+R30431">R30431</a></th><td>Resonators</td><td>304.3</td><td>1.5</td><td>S5050</td></tr>
+                        <tr><th scope="row"><a class="link" href="/contact?mode=product&amp;partNumber=ITF+R31001">R31001</a></th><td>Resonators</td><td>310</td><td>1.5</td><td>S5050</td></tr>
+                        <tr><th scope="row"><a class="link" href="/contact?mode=product&amp;partNumber=ITF+R31101">R31101</a></th><td>Resonators</td><td>311.063</td><td>1.5</td><td>S5050</td></tr>
+                        <tr><th scope="row"><a class="link" href="/contact?mode=product&amp;partNumber=ITF+R31451">R31451</a></th><td>Resonators</td><td>314.5</td><td>1.5</td><td>S5050</td></tr>
+                        <tr><th scope="row"><a class="link" href="/contact?mode=product&amp;partNumber=ITF+R31801">R31801</a></th><td>Resonators</td><td>318</td><td>1.5</td><td>S5050</td></tr>
+                        <tr><th scope="row"><a class="link" href="/contact?mode=product&amp;partNumber=ITF+R31951">R31951</a></th><td>Resonators</td><td>319.5</td><td>1.5</td><td>S5050</td></tr>
+                        <tr><th scope="row"><a class="link" href="/contact?mode=product&amp;partNumber=ITF+R34501">R34501</a></th><td>Resonators</td><td>345</td><td>1.5</td><td>S5050</td></tr>
+                        <tr><th scope="row"><a class="link" href="/contact?mode=product&amp;partNumber=ITF+R39001">R39001</a></th><td>Resonators</td><td>390</td><td>1.5</td><td>S3838</td></tr>
+                        <tr><th scope="row"><a class="link" href="/contact?mode=product&amp;partNumber=ITF+R41801">R41801</a></th><td>Resonators</td><td>418</td><td>1.5</td><td>S5050</td></tr>
+                        <tr><th scope="row"><a class="link" href="/contact?mode=product&amp;partNumber=ITF+R42321">R42321</a></th><td>Resonators</td><td>423.22</td><td>1.5</td><td>S5050</td></tr>
+                        <tr><th scope="row"><a class="link" href="/contact?mode=product&amp;partNumber=ITF+R42601">R42601</a></th><td>Resonators</td><td>426.062</td><td>1.5</td><td>S5050</td></tr>
+                        <tr><th scope="row"><a class="link" href="/contact?mode=product&amp;partNumber=ITF+R43341">R43341</a></th><td>Resonators</td><td>433.42</td><td>1.5</td><td>S5050</td></tr>
+                        <tr><th scope="row"><a class="link" href="/contact?mode=product&amp;partNumber=ITF+R43391">R43391</a></th><td>Resonators</td><td>433.92</td><td>1.5</td><td>S5050</td></tr>
+                        <tr><th scope="row"><a class="link" href="/contact?mode=product&amp;partNumber=ITF+R44761">R44761</a></th><td>Resonators</td><td>447.625</td><td>1.5</td><td>S5050</td></tr>
+                    </tbody></table>
+                </div></div>
+<p class="source-note" data-ko="제조사 공개 목록 기준입니다. 첫 열을 누르면 제품을 문의할 수 있습니다. 재고와 납기는 별도 확인이 필요합니다." data-en="Select a product in the first column to inquire. Manufacturer listings do not indicate stock or lead time.">제조사 공개 목록 기준입니다. 첫 열을 누르면 제품을 문의할 수 있습니다. 재고와 납기는 별도 확인이 필요합니다.</p>
                 <div class="mf-list">
                     <article><h3 data-ko="선택 시 확인할 점" data-en="Selection tips">선택 시 확인할 점</h3><p data-ko="R43341과 R43391은 패키지가 같아도 공진 주파수가 500 kHz 다릅니다. 주파수 허용오차와 동작 온도 범위를 확인한 뒤 대체 여부를 판단하세요." data-en="R43341 and R43391 share a package but differ by 500 kHz. Verify frequency tolerance and temperature range before substituting either device.">R43341과 R43391은 패키지가 같아도 공진 주파수가 500 kHz 다릅니다. 주파수 허용오차와 동작 온도 범위를 확인한 뒤 대체 여부를 판단하세요.</p></article>
                     <article><h3 data-ko="문의 시 알려주실 사양" data-en="Details for your inquiry">문의 시 알려주실 사양</h3><p data-ko="발진 주파수, 허용오차, 온도 범위, 실장 공간" data-en="Oscillation frequency, tolerance, temperature range and board space">발진 주파수, 허용오차, 온도 범위, 실장 공간</p></article>
