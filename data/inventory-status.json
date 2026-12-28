@@ -1,6 +1,6 @@
 {
-  "updatedAt": "2026-12-27T23:00:07.681909+00:00",
-  "baseDate": "20261228",
+  "updatedAt": "2026-12-28T23:00:08.824813+00:00",
+  "baseDate": "20261229",
   "source": "ECOUNT",
   "totalPartNumbers": 13166,
   "items": {
@@ -6935,9 +6935,9 @@
       "stockLevel": "1,000+"
     },
     "251R15S3R3CV6E": {
-      "status": "out-of-stock",
-      "label": "재고 없음",
-      "stockLevel": "재고 없음"
+      "status": "in-stock",
+      "label": "재고 있음",
+      "stockLevel": "1,000+"
     },
     "251R15S3R6BV4E": {
       "status": "out-of-stock",
@@ -11195,9 +11195,9 @@
       "stockLevel": "재고 없음"
     },
     "800E240FT7200XJ24": {
-      "status": "out-of-stock",
-      "label": "재고 없음",
-      "stockLevel": "재고 없음"
+      "status": "in-stock",
+      "label": "재고 있음",
+      "stockLevel": "소량"
     },
     "800E3R3CT7200XJ24": {
       "status": "out-of-stock",
@@ -11205,9 +11205,9 @@
       "stockLevel": "재고 없음"
     },
     "800E4R7BAR7200XJ16": {
-      "status": "out-of-stock",
-      "label": "재고 없음",
-      "stockLevel": "재고 없음"
+      "status": "in-stock",
+      "label": "재고 있음",
+      "stockLevel": "소량"
     },
     "8052 - AIR CAPR": {
       "status": "in-stock",
@@ -14400,19 +14400,19 @@
       "stockLevel": "100+"
     },
     "B82498F1222J": {
-      "status": "out-of-stock",
-      "label": "재고 없음",
-      "stockLevel": "재고 없음"
+      "status": "in-stock",
+      "label": "재고 있음",
+      "stockLevel": "소량"
     },
     "B82498F1332J": {
-      "status": "out-of-stock",
-      "label": "재고 없음",
-      "stockLevel": "재고 없음"
+      "status": "in-stock",
+      "label": "재고 있음",
+      "stockLevel": "소량"
     },
     "B82498F1562J": {
-      "status": "out-of-stock",
-      "label": "재고 없음",
-      "stockLevel": "재고 없음"
+      "status": "in-stock",
+      "label": "재고 있음",
+      "stockLevel": "소량"
     },
     "B82722J2202N001": {
       "status": "out-of-stock",
@@ -27885,9 +27885,9 @@
       "stockLevel": "재고 없음"
     },
     "EDFA/23dBm": {
-      "status": "out-of-stock",
-      "label": "재고 없음",
-      "stockLevel": "재고 없음"
+      "status": "in-stock",
+      "label": "재고 있음",
+      "stockLevel": "소량"
     },
     "EDFC-980-HP": {
       "status": "out-of-stock",
@@ -28840,9 +28840,9 @@
       "stockLevel": "100+"
     },
     "EST-1185S-2": {
-      "status": "out-of-stock",
-      "label": "재고 없음",
-      "stockLevel": "재고 없음"
+      "status": "in-stock",
+      "label": "재고 있음",
+      "stockLevel": "100+"
     },
     "EST-1185S-S": {
       "status": "out-of-stock",
@@ -33180,9 +33180,9 @@
       "stockLevel": "재고 없음"
     },
     "HV2225Y272KX6ATHV": {
-      "status": "out-of-stock",
-      "label": "재고 없음",
-      "stockLevel": "재고 없음"
+      "status": "in-stock",
+      "label": "재고 있음",
+      "stockLevel": "소량"
     },
     "HV732HTTE1004F": {
       "status": "in-stock",
@@ -40945,9 +40945,9 @@
       "stockLevel": "100+"
     },
     "MMBT2907ALT1G": {
-      "status": "out-of-stock",
-      "label": "재고 없음",
-      "stockLevel": "재고 없음"
+      "status": "in-stock",
+      "label": "재고 있음",
+      "stockLevel": "100+"
     },
     "MMBT2907LT1": {
       "status": "out-of-stock",
@@ -46000,9 +46000,9 @@
       "stockLevel": "재고 없음"
     },
     "QEDB501Q470J3GV001E": {
-      "status": "out-of-stock",
-      "label": "재고 없음",
-      "stockLevel": "재고 없음"
+      "status": "in-stock",
+      "label": "재고 있음",
+      "stockLevel": "1,000+"
     },
     "QEDB501Q4R7B1GV001E": {
       "status": "in-stock",
@@ -46445,9 +46445,9 @@
       "stockLevel": "1,000+"
     },
     "QSCP251Q2R4B1GV004T": {
-      "status": "out-of-stock",
-      "label": "재고 없음",
-      "stockLevel": "재고 없음"
+      "status": "in-stock",
+      "label": "재고 있음",
+      "stockLevel": "1,000+"
     },
     "QSCP251Q2R4C1GV001T": {
       "status": "in-stock",
@@ -61160,9 +61160,9 @@
       "stockLevel": "1,000+"
     },
     "WR06X471JTL": {
-      "status": "out-of-stock",
-      "label": "재고 없음",
-      "stockLevel": "재고 없음"
+      "status": "in-stock",
+      "label": "재고 있음",
+      "stockLevel": "1,000+"
     },
     "WR06X472JTL": {
       "status": "out-of-stock",
