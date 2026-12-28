@@ -72,6 +72,8 @@ import { groupStock, specKeys } from './spec-facets-core.mjs?v=20261224';
       url.searchParams.delete(key);
     }
     if (searchTerm) url.searchParams.set('q', searchTerm);
+    if (stockFilter.checked) url.searchParams.set('stock', '1');
+    else url.searchParams.delete('stock');
     if (facetSelection.family) {
       for (const [key, value] of Object.entries(facetSelection)) if (value) url.searchParams.set(key, value);
       if (facetPanel.hidden) url.searchParams.set('filters', 'closed');
@@ -783,13 +785,36 @@ import { groupStock, specKeys } from './spec-facets-core.mjs?v=20261224';
     detailLink.textContent = added ? msg('수량 입력하기', 'Enter quantity') : quoteListLink.textContent;
     detailLink.href = '/contact?mode=quote' + (added ? '#quote-item-' + (index + 1) : '');
   }
+  const stockFilter = $('mdStock');
+  stockFilter.checked = new URL(location.href).searchParams.get('stock') === '1';
+  let latestFacetRows = [];
+  function notifyDirectory(term) {
+    const inventory = new Map();
+    for (const item of currentMatches.slice(0, 500)) {
+      const brand = productMeta(item).manufacturer;
+      if (!brand) continue;
+      for (const part of item.partNumbers) inventory.set(part.toUpperCase(), { brand, status:item.status });
+    }
+    const detail = {term, inventory, stockOnly:stockFilter.checked};
+    $('maker-directory').catalogQuery = detail;
+    window.dispatchEvent(new CustomEvent('maxgain:catalogquery',{detail}));
+  }
+  window.addEventListener('maxgain:quotechange', updateQuoteListLink);
+  stockFilter.addEventListener('change', () => {
+    currentPage = 1;
+    if (facetSelection.family) showFacetResults(latestFacetRows, facetSelection);
+    else renderSearch(true);
+  });
   function showFacetResults(rows, conditions = {}, restore = false) {
+    latestFacetRows = rows;
+    notifyDirectory('');
     hideSourcingInquiry();
     searchTerm = keywordInput.value = '';
     if (!restore || !rows.length) toggleFacets(true);
     facetSelection = { ...conditions };
     const exactInventoryKeys = new Set(rows.flatMap(row => row.inventoryPartNumbers));
     currentMatches = inventoryItems.filter(item => item.inventoryPartNumbers.some(part => exactInventoryKeys.has(part)));
+    if (stockFilter.checked) currentMatches = currentMatches.filter(item => item.status === 'in-stock');
     if (!restore) { currentPage = 1; selectedPartNumber = ''; detailOpen = false; }
     renderMatchedResults();
     if (!currentMatches.length) summary.textContent = msg('조건에 맞는 품목이 없습니다. 필터 조건을 바꿔 보세요.', 'No parts match. Try changing the filter criteria.');
@@ -818,10 +843,11 @@ import { groupStock, specKeys } from './spec-facets-core.mjs?v=20261224';
       return;
     }
     if (!keyword) {
-      currentMatches = [];
+      notifyDirectory('');
+      currentMatches = stockFilter.checked ? inventoryItems.filter(item => item.status === 'in-stock') : [];
       selectedPartNumber = '';
       renderMatchedResults();
-      summary.textContent = msg(`품번·키워드 검색 대상 ${inventoryItems.length.toLocaleString()}건`, `Search across ${inventoryItems.length.toLocaleString()} part numbers.`);
+      if (!stockFilter.checked) summary.textContent = msg(`품번·키워드 검색 대상 ${inventoryItems.length.toLocaleString()}건`, `Search across ${inventoryItems.length.toLocaleString()} part numbers.`);
       return;
     }
     const maker = /^(ITF|SANLAND)$/i.test(raw.trim()) ? raw.trim().toUpperCase() : '';
@@ -863,9 +889,11 @@ import { groupStock, specKeys } from './spec-facets-core.mjs?v=20261224';
           item.searchTerms.some(term => term.includes(keyword)) ? 1 : 2;
         return rank(a) - rank(b) || a.partNumber.localeCompare(b.partNumber);
       });
+    if (stockFilter.checked) currentMatches = currentMatches.filter(item => item.status === 'in-stock');
     renderMatchedResults();
+    notifyDirectory(raw);
     if (!currentMatches.length) {
-      summary.textContent = guide
+      summary.textContent = stockFilter.checked ? msg('재고가 있는 일치 품목이 없습니다. 재고 조건을 해제해 보세요.', 'No in-stock matches. Clear the stock filter.') : guide
         ? msg('일치하는 등록 품번이 없습니다. 위 제품군에서 사양을 확인하고 문의하실 수 있습니다.',
           'No matching part numbers. Explore the product families above to review specifications and send an inquiry.')
         : msg(`“${raw}”에 맞는 품목을 찾지 못했습니다. 품번을 확인하거나 필요한 사양을 알려 주세요.`,
@@ -984,7 +1012,7 @@ import { groupStock, specKeys } from './spec-facets-core.mjs?v=20261224';
         ? msg(`견적 목록에는 최대 ${quoteList.limit}개 품목을 담을 수 있습니다.`, `The quote list holds up to ${quoteList.limit} parts.`)
         : msg('목록에 담을 수 없습니다. 이 품목 견적 문의를 이용해 주세요.', 'Could not add this part. Use the individual quote link.');
   });
-  keywordInput.addEventListener('input', hideSourcingInquiry);
+  keywordInput.addEventListener('input', () => {hideSourcingInquiry(); notifyDirectory('');});
   window.addEventListener('pageshow', updateQuoteListLink);
   updateQuoteListLink();
   results.addEventListener('click', event => {

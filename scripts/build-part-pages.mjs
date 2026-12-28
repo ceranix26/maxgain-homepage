@@ -1,3 +1,4 @@
+import {buildMakerPages} from './maker-pages.mjs';
 import fs from 'node:fs';
 import {createHash} from 'node:crypto';
 import {joinApprovedFacets,extraFilters,specKeys} from '../assets/js/spec-facets-core.mjs';
@@ -31,7 +32,7 @@ const link=(href,label)=>'<a href="'+e(href)+'">'+label+'</a>';
 const template=read('manufacturers/schott.html');
 const header=template.slice(template.indexOf('<body'),template.indexOf('<main ')).replaceAll(/ aria-current="[^"]*"/g,'')
   .replace('href="/product-search"','href="/product-search" aria-current="location"');
-const footer=template.slice(template.indexOf('<script src="/assets/js/home.js'));
+const footer=template.slice(template.indexOf('<script src="/assets/js/home.js')).replace(/<script[^>]*maker-directory[.]mjs[^>]*><\/script>/,'');
 if(!header.includes('makerPanel')||!footer.includes('site-footer')) throw Error('Check catalog layout');
 const labels={size:['크기','Size'],tolerance:['허용오차','Tolerance'],frequency:['주파수 범위','Frequency range'],...extraFilters};
 const output=new Map();
@@ -75,7 +76,7 @@ const groupLink=i=>link(partsUrl+guides[i][0],lang(guides[i][1],guides[i][2]));
 const itemList=items=>({'@type':'ItemList',itemListElement:items.map(([name,path],i)=>({'@type':'ListItem',position:i+1,name,url:origin+path}))});
 page(partsUrl,'전자부품 품번별 사양·기술 FAQ | MAXGAIN SYSTEMS','전자부품의 용량, 전압, 전류와 단위를 비교하고 제조사 품번별 사양과 재고를 확인하세요.',crumbs,
   '<h1>'+lang('품번별 사양 및 기술 FAQ','Part specifications and FAQs')+'</h1><p>'+lang('주요 사양이 확인된 품번을 모았습니다. 목록에 없는 부품은 제품 검색에서 확인하세요.','Browse parts with verified specifications. For other parts use Product Search.')+' '+link('/product-search',lang('제품 검색','Product search'))+'</p>'+
-  '<div class="part-groups">'+guides.map((_,i)=>groupLink(i)).join('')+'</div><h2>'+lang('사양을 비교할 때 자주 묻는 질문','Specification FAQs')+'</h2>'+guides.map(faq).join(''),
+  link('/parts/makers',lang('제조사별 제품 목록','Manufacturer catalog'))+'<div class="part-groups">'+guides.map((_,i)=>groupLink(i)).join('')+'</div><h2>'+lang('사양을 비교할 때 자주 묻는 질문','Specification FAQs')+'</h2>'+guides.map(faq).join(''),
   [itemList(guides.map(([slug,k])=>[k,partsUrl+slug]))]);
 const byFamily=new Map();
 for (const r of rows) {
@@ -130,6 +131,7 @@ for(const [i,list] of groups.entries()){
     page(r.path,title,desc,[...trail,[id,r.path]],content,[product]);
   }
 }
+const directory=buildMakerPages({read,page,link,lang,e,crumbs,itemList,used,rows,origin,inventory});
 // On a clean build, catalog and inventory timestamps come from their own feeds.
 const catalogDate=manifest.facet.header.generatedAt.slice(0,10);
 const inventoryDate=inventory.baseDate.replace(/^(\d{4})(\d\d)(\d\d)$/,'$1-$2-$3');
@@ -138,5 +140,6 @@ const xml=paths=>'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://
 if(output.size>15000||used.size<1)throw Error('Review page count');
 fs.mkdirSync('parts',{recursive:true});
 for(const [path,html] of output) fs.writeFileSync(path.slice(1)+(path===partsUrl?'index':'')+'.html',html);
+fs.writeFileSync('parts/maker-links.json',JSON.stringify(directory));
 fs.writeFileSync('parts/sitemap.xml',xml([...output.keys()]));
 console.log('Approved part pages',used.size,'Total pages',output.size,'Groups',groups.map(g=>g.length));

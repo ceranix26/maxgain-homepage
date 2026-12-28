@@ -5,6 +5,7 @@
 ## 제품과 기술 자료
 - [품번별 사양 및 기술 FAQ](https://www.maxgain.co.kr/parts/): 제품군별 전기적 사양과 단위 비교
 - [제품 검색](https://www.maxgain.co.kr/product-search): 제조사 품번, GPN, Legacy, 재고 및 규격 검색
+- [제조사별 제품 목록](https://www.maxgain.co.kr/parts/makers): 공개 사양과 제품명 기준. 재고 및 납기는 별도 확인이 필요합니다.
 - [제조사](https://www.maxgain.co.kr/manufacturers): 취급 제조사 및 제품군
 - [자료실](https://www.maxgain.co.kr/resources): 제조사 카탈로그와 기술 자료
 - [ITF](https://www.maxgain.co.kr/manufacturers/itf): SAW 필터·공진기와 세라믹 필터
