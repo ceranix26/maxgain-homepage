@@ -40,3 +40,17 @@ test('prefix search has ordered nonoverlapping segments and intact checksums',()
   }
   assert.equal(targets.size,0);
 });
+test('Viking catalog distinguishes verified units from missing or questionable fields',()=>{
+  const items = new Map(records('vk').map(([p,k,s])=>[p,s]));
+  assert.match(items.get('AR02BTCX0280A'), /Resistance \(Ohm\) 28 ·/);
+  assert.match(items.get('AR03TTSX97R6A'), /Resistance \(Ohm\) 97.6 ·/);
+  assert.match(items.get('PCD0302KT101'), /Inductance 100µH/);
+  assert.doesNotMatch(items.get('PCD0502MT1R4'), /Inductance/);
+  assert.match(items.get('WL02CTH1N0'), /Inductance 1nH/);
+  assert.doesNotMatch(items.get('WL02CTH1N0'), /DCR/);
+  assert.match(items.get('WL02JT22N'), /Inductance 22nH .*Q 25/);
+  const existing=new Set([...items.keys()].map(p=>p.toUpperCase()));
+  for(const [,,,file] of records('vkp')){
+    for(const p of read(file).trim().split('\n'))assert.ok(!existing.has(p),p);
+  }
+});
