@@ -1,0 +1,9 @@
+.maker-comparison { margin: 16px 0 8px; overflow-x: auto; border: 1px solid #bdcfdf }
+.maker-comparison table { width: 100%; border-collapse: collapse; font-size: 15px; font-variant-numeric: tabular-nums }
+.maker-comparison :is(th, td) { padding: 12px 14px; text-align: left; white-space: nowrap; border-bottom: 1px solid #d7e2eb }
+.maker-comparison thead { background: #e5eff8; color: #153e65 }
+.maker-comparison tbody th { position: sticky; left: 0; background: #f5f9fc; color: #164675; border-right: 1px solid #d7e2eb }
+.maker-comparison tbody tr:hover { background: #fff7ee }
+@media (max-width: 680px) {
+    .maker-comparison :is(th, td) { padding: 10px 8px; font-size: 13px }
+}

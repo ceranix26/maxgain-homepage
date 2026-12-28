@@ -7,11 +7,11 @@
       "type": "Product Guide",
       "description": "수신기의 중간주파수 단계에서 필요한 채널을 선택합니다.",
       "descriptionEn": "Select a channel at the intermediate frequency of a receiver.",
-      "file": "https://itf.co.kr/product/saw_devices.php?pd_category=IF+Filters&values=1",
-      "fileEn": "https://itf.co.kr/product/saw_devices.php?pd_category=IF+Filters&values=1",
-      "external": true,
-      "buttonLabel": "공식 자료 보기 ↗",
-      "buttonLabelEn": "View official resource ↗"
+      "file": "/manufacturers/itf/saw-if",
+      "fileEn": "/manufacturers/itf/saw-if",
+      "external": false,
+      "buttonLabel": "상세 사양 보기 →",
+      "buttonLabelEn": "View specifications →"
     },
     {
       "manufacturer": "ITF",
@@ -20,11 +20,11 @@
       "type": "Product Guide",
       "description": "무선 송수신 회로에서 원하는 신호를 통과시키고 대역 밖의 신호를 줄입니다.",
       "descriptionEn": "Pass the desired RF band and suppress out-of-band signals in transceivers.",
-      "file": "https://itf.co.kr/product/saw_devices.php?pd_category=RF+Filters&values=1",
-      "fileEn": "https://itf.co.kr/product/saw_devices.php?pd_category=RF+Filters&values=1",
-      "external": true,
-      "buttonLabel": "공식 자료 보기 ↗",
-      "buttonLabelEn": "View official resource ↗"
+      "file": "/manufacturers/itf/saw-rf",
+      "fileEn": "/manufacturers/itf/saw-rf",
+      "external": false,
+      "buttonLabel": "상세 사양 보기 →",
+      "buttonLabelEn": "View specifications →"
     },
     {
       "manufacturer": "ITF",
@@ -33,11 +33,11 @@
       "type": "Product Guide",
       "description": "표면탄성파의 공진 특성을 이용해 발진 회로의 주파수를 결정합니다.",
       "descriptionEn": "Use surface acoustic resonance to set the frequency of an oscillator.",
-      "file": "https://itf.co.kr/product/saw_devices.php?pd_category=Resonators",
-      "fileEn": "https://itf.co.kr/product/saw_devices.php?pd_category=Resonators",
-      "external": true,
-      "buttonLabel": "공식 자료 보기 ↗",
-      "buttonLabelEn": "View official resource ↗"
+      "file": "/manufacturers/itf/saw-resonators",
+      "fileEn": "/manufacturers/itf/saw-resonators",
+      "external": false,
+      "buttonLabel": "상세 사양 보기 →",
+      "buttonLabelEn": "View specifications →"
     },
     {
       "manufacturer": "ITF",
@@ -46,11 +46,11 @@
       "type": "Product Guide",
       "description": "모노블록 필터와 도파관 필터의 주파수 특성과 외형 치수를 비교할 수 있습니다.",
       "descriptionEn": "Compare frequency response and dimensions for monoblock and waveguide filters.",
-      "file": "https://itf.co.kr/product/ceramic_device.php",
-      "fileEn": "https://itf.co.kr/product/ceramic_device.php",
-      "external": true,
-      "buttonLabel": "공식 자료 보기 ↗",
-      "buttonLabelEn": "View official resource ↗"
+      "file": "/manufacturers/itf/ceramic-filters",
+      "fileEn": "/manufacturers/itf/ceramic-filters",
+      "external": false,
+      "buttonLabel": "상세 사양 보기 →",
+      "buttonLabelEn": "View specifications →"
     }
   ]
 }
