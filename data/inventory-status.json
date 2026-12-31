@@ -1,6 +1,6 @@
 {
-  "updatedAt": "2026-12-29T23:00:07.672798+00:00",
-  "baseDate": "20261230",
+  "updatedAt": "2026-12-31T00:28:30.089371+00:00",
+  "baseDate": "20261231",
   "source": "ECOUNT",
   "totalPartNumbers": 13166,
   "items": {
@@ -19620,9 +19620,9 @@
       "stockLevel": "재고 없음"
     },
     "CL31A106KAHNNNE": {
-      "status": "out-of-stock",
-      "label": "재고 없음",
-      "stockLevel": "재고 없음"
+      "status": "in-stock",
+      "label": "재고 있음",
+      "stockLevel": "1,000+"
     },
     "CL31A107MQHNNNE": {
       "status": "in-stock",
@@ -19645,9 +19645,9 @@
       "stockLevel": "재고 없음"
     },
     "CL31A226KPHNNNE": {
-      "status": "out-of-stock",
-      "label": "재고 없음",
-      "stockLevel": "재고 없음"
+      "status": "in-stock",
+      "label": "재고 있음",
+      "stockLevel": "1,000+"
     },
     "CL31A476MPHNNNE": {
       "status": "in-stock",
@@ -50947,7 +50947,7 @@
     "RY3740BT5": {
       "status": "in-stock",
       "label": "재고 있음",
-      "stockLevel": "500+"
+      "stockLevel": "1,000+"
     },
     "RY9120": {
       "status": "out-of-stock",
@@ -53830,9 +53830,9 @@
       "stockLevel": "재고 없음"
     },
     "SS12D02G4": {
-      "status": "out-of-stock",
-      "label": "재고 없음",
-      "stockLevel": "재고 없음"
+      "status": "in-stock",
+      "label": "재고 있음",
+      "stockLevel": "100+"
     },
     "SS12D10": {
       "status": "out-of-stock",
