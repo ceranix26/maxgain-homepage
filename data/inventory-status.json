@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-31T00:28:30.089371+00:00",
+  "updatedAt": "2026-12-31T04:00:08.133156+00:00",
   "baseDate": "20261231",
   "source": "ECOUNT",
   "totalPartNumbers": 13166,
@@ -12655,9 +12655,9 @@
       "stockLevel": "재고 없음"
     },
     "AL0410-102KT": {
-      "status": "out-of-stock",
-      "label": "재고 없음",
-      "stockLevel": "재고 없음"
+      "status": "in-stock",
+      "label": "재고 있음",
+      "stockLevel": "1,000+"
     },
     "AL04TB-101K": {
       "status": "out-of-stock",
@@ -31890,14 +31890,14 @@
       "stockLevel": "재고 없음"
     },
     "GT304L-QN": {
-      "status": "out-of-stock",
-      "label": "재고 없음",
-      "stockLevel": "재고 없음"
+      "status": "in-stock",
+      "label": "재고 있음",
+      "stockLevel": "100+"
     },
     "GT308L-QN": {
-      "status": "out-of-stock",
-      "label": "재고 없음",
-      "stockLevel": "재고 없음"
+      "status": "in-stock",
+      "label": "재고 있음",
+      "stockLevel": "100+"
     },
     "GT316L-QN": {
       "status": "out-of-stock",
@@ -50910,9 +50910,9 @@
       "stockLevel": "소량"
     },
     "RWFS 1T-J/10R": {
-      "status": "out-of-stock",
-      "label": "재고 없음",
-      "stockLevel": "재고 없음"
+      "status": "in-stock",
+      "label": "재고 있음",
+      "stockLevel": "1,000+"
     },
     "RWN 1N J 0R2": {
       "status": "out-of-stock",
