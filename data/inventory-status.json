@@ -1,6 +1,6 @@
 {
-  "updatedAt": "2026-12-31T09:00:06.539674+00:00",
-  "baseDate": "20261231",
+  "updatedAt": "2026-12-31T23:00:08.062418+00:00",
+  "baseDate": "20270101",
   "source": "ECOUNT",
   "totalPartNumbers": 13166,
   "items": {
@@ -4672,7 +4672,7 @@
     "1N4148WS": {
       "status": "in-stock",
       "label": "재고 있음",
-      "stockLevel": "100+"
+      "stockLevel": "1,000+"
     },
     "1N4148WT": {
       "status": "out-of-stock",
@@ -4885,9 +4885,9 @@
       "stockLevel": "1,000+"
     },
     "2.0 HEADER SMD 2*05P(C.T)": {
-      "status": "out-of-stock",
-      "label": "재고 없음",
-      "stockLevel": "재고 없음"
+      "status": "in-stock",
+      "label": "재고 있음",
+      "stockLevel": "500+"
     },
     "2.0 HEADER SMD 2*06P(C.T)": {
       "status": "out-of-stock",
@@ -4930,9 +4930,9 @@
       "stockLevel": "1,000+"
     },
     "2.0 SOCKET SMD 2*05P(C.T)": {
-      "status": "out-of-stock",
-      "label": "재고 없음",
-      "stockLevel": "재고 없음"
+      "status": "in-stock",
+      "label": "재고 있음",
+      "stockLevel": "500+"
     },
     "2.0 SOCKET SMD 2*07P (C.T)": {
       "status": "out-of-stock",
@@ -15642,12 +15642,12 @@
     "BS200D-4045-10G/2×05(C)": {
       "status": "in-stock",
       "label": "재고 있음",
-      "stockLevel": "100+"
+      "stockLevel": "1,000+"
     },
     "BS200D-4045-14G/2×07(C)": {
-      "status": "out-of-stock",
-      "label": "재고 없음",
-      "stockLevel": "재고 없음"
+      "status": "in-stock",
+      "label": "재고 있음",
+      "stockLevel": "1,000+"
     },
     "BS200D-4045-16G": {
       "status": "in-stock",
@@ -19940,9 +19940,9 @@
       "stockLevel": "재고 없음"
     },
     "CM315D 12.5pF": {
-      "status": "out-of-stock",
-      "label": "재고 없음",
-      "stockLevel": "재고 없음"
+      "status": "in-stock",
+      "label": "재고 있음",
+      "stockLevel": "500+"
     },
     "CM315D 9.0pF": {
       "status": "in-stock",
@@ -27220,9 +27220,9 @@
       "stockLevel": "재고 없음"
     },
     "DSC 103J3 SB": {
-      "status": "out-of-stock",
-      "label": "재고 없음",
-      "stockLevel": "재고 없음"
+      "status": "in-stock",
+      "label": "재고 있음",
+      "stockLevel": "100+"
     },
     "DSC 10D-11 MSFC": {
       "status": "in-stock",
@@ -32602,7 +32602,7 @@
     "HD06-T": {
       "status": "in-stock",
       "label": "재고 있음",
-      "stockLevel": "100+"
+      "stockLevel": "500+"
     },
     "HD74LS125AP": {
       "status": "out-of-stock",
@@ -44185,9 +44185,9 @@
       "stockLevel": "재고 없음"
     },
     "PBI11S": {
-      "status": "out-of-stock",
-      "label": "재고 없음",
-      "stockLevel": "재고 없음"
+      "status": "in-stock",
+      "label": "재고 있음",
+      "stockLevel": "소량"
     },
     "PBI41A": {
       "status": "out-of-stock",
@@ -45100,9 +45100,9 @@
       "stockLevel": "재고 없음"
     },
     "PH03-10DS": {
-      "status": "out-of-stock",
-      "label": "재고 없음",
-      "stockLevel": "재고 없음"
+      "status": "in-stock",
+      "label": "재고 있음",
+      "stockLevel": "1,000+"
     },
     "PH03-12SS": {
       "status": "in-stock",
@@ -45760,9 +45760,9 @@
       "stockLevel": "재고 없음"
     },
     "PW11A": {
-      "status": "out-of-stock",
-      "label": "재고 없음",
-      "stockLevel": "재고 없음"
+      "status": "in-stock",
+      "label": "재고 있음",
+      "stockLevel": "100+"
     },
     "PW125": {
       "status": "out-of-stock",
@@ -47180,9 +47180,9 @@
       "stockLevel": "재고 없음"
     },
     "RC0603JR-07100RL": {
-      "status": "out-of-stock",
-      "label": "재고 없음",
-      "stockLevel": "재고 없음"
+      "status": "in-stock",
+      "label": "재고 있음",
+      "stockLevel": "1,000+"
     },
     "RC0603JR-07200RL": {
       "status": "in-stock",
@@ -53900,9 +53900,9 @@
       "stockLevel": "재고 없음"
     },
     "SS34A": {
-      "status": "out-of-stock",
-      "label": "재고 없음",
-      "stockLevel": "재고 없음"
+      "status": "in-stock",
+      "label": "재고 있음",
+      "stockLevel": "500+"
     },
     "SS36-E3/57T": {
       "status": "out-of-stock",
@@ -57280,9 +57280,9 @@
       "stockLevel": "재고 없음"
     },
     "US1M": {
-      "status": "out-of-stock",
-      "label": "재고 없음",
-      "stockLevel": "재고 없음"
+      "status": "in-stock",
+      "label": "재고 있음",
+      "stockLevel": "1,000+"
     },
     "USB CONNECTOR": {
       "status": "out-of-stock",
