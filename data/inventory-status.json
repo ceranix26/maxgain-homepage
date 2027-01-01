@@ -1,6 +1,6 @@
 {
-  "updatedAt": "2027-01-01T09:00:07.355240+00:00",
-  "baseDate": "20270101",
+  "updatedAt": "2027-01-01T23:00:07.549202+00:00",
+  "baseDate": "20270102",
   "source": "ECOUNT",
   "totalPartNumbers": 13166,
   "items": {
@@ -845,9 +845,9 @@
       "stockLevel": "재고 없음"
     },
     "0520-0008": {
-      "status": "out-of-stock",
-      "label": "재고 없음",
-      "stockLevel": "재고 없음"
+      "status": "in-stock",
+      "label": "재고 있음",
+      "stockLevel": "100+"
     },
     "0530470210": {
       "status": "out-of-stock",
@@ -24290,9 +24290,9 @@
       "stockLevel": "재고 없음"
     },
     "CR-03JL7--130R": {
-      "status": "out-of-stock",
-      "label": "재고 없음",
-      "stockLevel": "재고 없음"
+      "status": "in-stock",
+      "label": "재고 있음",
+      "stockLevel": "1,000+"
     },
     "CR-03JL7--150R": {
       "status": "out-of-stock",
@@ -55770,9 +55770,9 @@
       "stockLevel": "재고 없음"
     },
     "TM0520-0040": {
-      "status": "out-of-stock",
-      "label": "재고 없음",
-      "stockLevel": "재고 없음"
+      "status": "in-stock",
+      "label": "재고 있음",
+      "stockLevel": "500+"
     },
     "TM1618": {
       "status": "out-of-stock",
